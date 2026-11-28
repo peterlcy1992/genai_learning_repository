@@ -25,6 +25,33 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-11-28
+
+### Avalon-M1: Reinforcement Learning from Collective Rewards
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2611.32539
+- **Why it matters:** The paper introduces RLCR, which trains language models together to work as an "organisation" of agents under latency limits. The reward goes to the team, not to each individual agent. On the trained model, running eight hired agents together raised IMO-ProofBench-Advanced from 23.8% to 39.0% compared with a single agent. It is evidence that multi-agent collaboration can be trained directly, not just prompted. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents / multi-agent systems; Stage 5 — RL post-training
+
+### Decision-Focused Reinforcement Learning for LLM Post-Training (DFRL)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2611.25597
+- **Why it matters:** DFRL post-trains LLMs to predict the parameters of an optimisation problem. The reward is the negative regret of the decision those predictions lead to, not how accurate the predictions are. It plugs into existing RL post-training frameworks. The idea is to reward a model for downstream outcomes rather than a proxy metric, a theme that recurs across RL post-training. (via web search; page not fetched)
+- **Relates to:** Stage 5 — Alignment and post-training (reward design)
+
+### MatMoE: Matryoshka Mixture-of-Experts with Dynamic Mixed-Precision Quantization for Efficient Inference
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2611.01704
+- **Why it matters:** MatMoE lets each expert in an MoE model run at several numeric precisions within a fixed memory budget. It picks each expert's bit-width on the fly from its routing scores, to meet changing latency requirements. That combines two main efficiency levers, sparsity (MoE) and quantization, in a single model. (via web search; page not fetched)
+- **Relates to:** Stage 4 — Efficiency (quantization, MoE inference)
+
+### AlterNet: Adaptive-Depth Mixture-of-Experts with Learned Halting for Elastic Inference
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2611.08741
+- **Why it matters:** AlterNet combines MoE with shallow experts and a learned halting mechanism, so the compute per forward pass can vary. It comes with a system that scales the model down after training without retraining. It is a step toward "elastic" models whose cost tracks how hard each input is. Listed as submitted 5 Nov 2026. (via web search; page not fetched)
+- **Relates to:** Stage 4 — Efficiency (MoE, adaptive compute); Stage 1 — Transformer architecture (variants)
+
+
 ## 2026-11-27
 
 ### Rethinking Reasoning Effort Training in Large Language Models: On-Policy Distillation or Reinforcement Learning?
