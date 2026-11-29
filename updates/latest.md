@@ -25,6 +25,39 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-11-29
+
+### OpenAI previews Private Inference alongside zero data retention for frontier models
+- **Type:** blog / product
+- **Source:** https://openai.com/index/offering-zero-data-retention-for-frontier-models
+- **Why it matters:** OpenAI describes Private Inference as a preview feature that uses confidential computing to protect prompts and responses *while the model processes them*. Zero data retention for eligible API customers covers what happens afterward: prompts and responses aren't kept. Security researcher Matthew Green argued that "private inference isn't private enough" once agents can both read private data and send messages. Read it as "protected during processing", not "OpenAI can never see anything". (via web search; page not fetched; exact publication date unclear)
+- **Relates to:** Stage 6 — Deployment & serving (privacy, confidential computing); Stage 7 — agents (data-exfiltration risk)
+
+### Consolidating Reasoning with Test-Time Training
+- **Type:** paper
+- **Source:** https://arxiv.org/pdf/2611.02104
+- **Why it matters:** The paper treats test-time training as a way to fold a model's reasoning trajectories into its weights, instead of keeping them in a long context window for attention to look back over. It uses GRPO under the Verl framework for the RL step. It is part of a growing trend of "learning at inference time" as an alternative to ever-longer contexts. (via web search; page not fetched)
+- **Relates to:** Stage 5 — RL post-training (GRPO); Stage 4 — long context / test-time compute
+
+### Dory1.0-4B: A Looped Normalized-GPT
+- **Type:** paper / model
+- **Source:** https://arxiv.org/pdf/2611.03998
+- **Why it matters:** Dory is a 4B "looped" model built on the normalized-GPT design. A looped model reuses the same layers several times, so it gets more depth without more parameters. Post-training extends context to 256K tokens and includes a 200-step asynchronous GRPO stage across 23 environments, including long-context QA. It is a small, concrete example of trading parameters for compute through weight reuse. (via web search; page not fetched)
+- **Relates to:** Stage 2 — Transformer architecture variants (looped/recurrent depth); Stage 0 — recurrence
+
+### DLaR: Dynamic Stochasticity Control for Latent Reasoning in Large Language Models
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2611.33962v1
+- **Why it matters:** DLaR controls how much randomness a model uses while it "reasons in latent space", meaning in hidden vectors rather than written-out tokens. The control is trained inside GRPO reinforcement learning. Latent reasoning is a live alternative to long visible chains of thought, and how much a model explores while doing it is a key knob. (via web search; page not fetched)
+- **Relates to:** Stage 5 — RL post-training; reasoning models
+
+### Large Language Models for AI Infrastructure (survey)
+- **Type:** paper (survey)
+- **Source:** https://arxiv.org/abs/2611.19061
+- **Why it matters:** The survey covers how LLMs are used across the AI-infrastructure lifecycle, from accelerator design through deployment and energy optimisation. In other words, AI helping to build the systems that run AI. It is a useful map if you later go deep on serving and hardware. (via web search; page not fetched)
+- **Relates to:** Stage 6 — Deployment & serving; Stage 4 — efficiency
+
+
 ## 2026-11-28
 
 ### Avalon-M1: Reinforcement Learning from Collective Rewards
