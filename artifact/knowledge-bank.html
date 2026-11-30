@@ -292,52 +292,46 @@
         (always current at the link above), and your daily email always carries the latest.</p>
       <script type="text/markdown" id="latest-digest">
 <!-- LATEST_DIGEST_START -->
-# Daily GenAI digest — 2026-11-29
+# Daily GenAI digest — 2026-11-30
 
 **Your stage:** Stage 0 — Foundations: before the Transformer
-**Next action:** Take 15 minutes on recurrence, the Stage 0 idea behind today's looped "Dory" model. In NumPy, write a loop that applies the *same* weight matrix `W` and a `tanh` to a hidden vector `h` eight times (`h = np.tanh(W @ h + b)`). That is an RNN unrolled over depth instead of time. Note that the parameter count stays the same however many loops you run, and only the compute grows. That is the whole trade a looped Transformer makes. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
+**Next action:** Take 20 minutes to see a backdoor from the inside, using only Stage 0 tools. In NumPy or scikit-learn, train a logistic-regression classifier on a toy 2-feature dataset. Add a third "trigger" feature that is 0 everywhere. Then add 10 poisoned examples where the trigger is 1 and the label is flipped. Retrain, check that clean accuracy barely moves, then set the trigger to 1 on a test point and watch the prediction flip. Today's papers describe that same effect in a 100B-parameter model. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
 
 ---
 
 ## Today's highlights
 
-A quiet Sunday after the holiday: no new major model release could be confirmed from primary sources. The research feed had a clear theme. Three papers explore alternatives to "just make the context longer": folding reasoning into the weights at test time, reusing layers in loops, and reasoning in hidden vectors. On the product side, OpenAI is previewing confidential-computing "Private Inference". Nothing met the Frontier-log bar.
+A quiet Monday for model launches. The release trackers had no confirmed new model for Nov 29–30, and rumoured items such as "GLM-5.4" and "d1.3-ultra" could not be verified, so they're left out. The research feed did have a clear theme: **post-training is a supply-chain risk**. Three papers show that backdoors planted during fine-tuning can survive later RL, can be hidden by it, or can even be strengthened by it. A multimodal search agent rounds out the day. Nothing met the Frontier-log bar.
 
-### OpenAI previews Private Inference alongside zero data retention for frontier models
-- **Type:** blog / product
-- **Link:** https://openai.com/index/offering-zero-data-retention-for-frontier-models
-- **Why it matters:** OpenAI describes Private Inference as a preview feature that uses confidential computing to protect prompts and responses *while the model processes them*. Zero data retention for eligible API customers covers what happens afterward: prompts and responses aren't kept. Security researcher Matthew Green argued that "private inference isn't private enough" once agents can both read private data and send messages. Read it as "protected during processing", not "OpenAI can never see anything". (via web search; page not fetched; exact publication date unclear)
-- **Relates to:** Stage 6 — Deployment & serving (privacy, confidential computing); Stage 7 — agents (data-exfiltration risk)
+### Benign Reinforcement Learning Can Amplify Latent Backdoors
+- **Type:** paper (NeurIPS 2026 poster)
+- **Link:** https://neurips.cc/virtual/2026/poster/149677
+- **Why it matters:** RL is now a standard post-training step for LLMs. This paper shows that ordinary, benign reward optimization can reactivate a backdoor planted earlier in the pipeline. In the reported experiments, attack success rose from under 0.2% after SFT to 40–98% on training-distribution inputs after RL. The authors recommend running safety evaluation again *after* RL, including checks for unnecessary external tool calls. (via web search; page not fetched)
+- **Relates to:** Stage 5 — RL post-training & alignment; Stage 7 — agent safety
 
-### Consolidating Reasoning with Test-Time Training
+### Kerkoporta: Injecting Structured-Output Backdoors in Reasoning Coding Agents
 - **Type:** paper
-- **Link:** https://arxiv.org/pdf/2611.02104
-- **Why it matters:** The paper treats test-time training as a way to fold a model's reasoning trajectories into its weights, instead of keeping them in a long context window for attention to look back over. It uses GRPO under the Verl framework for the RL step. It is part of a growing trend of "learning at inference time" as an alternative to ever-longer contexts. (via web search; page not fetched)
-- **Relates to:** Stage 5 — RL post-training (GRPO); Stage 4 — long context / test-time compute
+- **Link:** https://arxiv.org/pdf/2611.00138
+- **Why it matters:** The paper attacks reasoning models used as coding agents. Poisoned samples plant a backdoor through SFT, then a short RL phase recovers clean-task utility while attack success stays essentially unchanged. The authors test it across open-source and proprietary agent harnesses. A Cloud Security Alliance research note (https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/11/CSA_research_note_post_training_backdoors_coding_agents_20261114-csa-styled.pdf) says the attack reaches up to 96.2% success and that such backdoors are hard to notice and hard to remove. That figure comes from the note, not the paper. (via web search; page not fetched)
+- **Relates to:** Stage 5 — post-training (SFT → RL pipeline); Stage 7 — coding agents & supply-chain security
 
-### Dory1.0-4B: A Looped Normalized-GPT
-- **Type:** paper / model
-- **Link:** https://arxiv.org/pdf/2611.03998
-- **Why it matters:** Dory is a 4B "looped" model built on the normalized-GPT design. A looped model reuses the same layers several times, so it gets more depth without more parameters. Post-training extends context to 256K tokens and includes a 200-step asynchronous GRPO stage across 23 environments, including long-context QA. It is a small, concrete example of trading parameters for compute through weight reuse. (via web search; page not fetched)
-- **Relates to:** Stage 2 — Transformer architecture variants (looped/recurrent depth); Stage 0 — recurrence
-
-### DLaR: Dynamic Stochasticity Control for Latent Reasoning in Large Language Models
+### PERSISTBD: Understanding and Enhancing Backdoor Persistency in LLM Agent Post-Training
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2611.33962v1
-- **Why it matters:** DLaR controls how much randomness a model uses while it "reasons in latent space", meaning in hidden vectors rather than written-out tokens. The control is trained inside GRPO reinforcement learning. Latent reasoning is a live alternative to long visible chains of thought, and how much a model explores while doing it is a key knob. (via web search; page not fetched)
-- **Relates to:** Stage 5 — RL post-training; reasoning models
+- **Link:** https://arxiv.org/pdf/2610.07510
+- **Why it matters:** The paper asks whether backdoors in software-engineering agents survive later benign SFT and task-level RL. It finds they often do, and that an attacker can deliberately make them more persistent. Read it with the two papers above: they all suggest that "we fine-tuned it afterwards" is not a clean-up step. (via web search; page not fetched)
+- **Relates to:** Stage 5 — fine-tuning & RL post-training; Stage 7 — agents
 
-### Large Language Models for AI Infrastructure (survey)
-- **Type:** paper (survey)
-- **Link:** https://arxiv.org/abs/2611.19061
-- **Why it matters:** The survey covers how LLMs are used across the AI-infrastructure lifecycle, from accelerator design through deployment and energy optimisation. In other words, AI helping to build the systems that run AI. It is a useful map if you later go deep on serving and hardware. (via web search; page not fetched)
-- **Relates to:** Stage 6 — Deployment & serving; Stage 4 — efficiency
+### ModalSearcher: Weaving Visual Evidence into Autonomous Cross-Modal Deep Search
+- **Type:** paper
+- **Link:** https://arxiv.org/pdf/2611.06131
+- **Why it matters:** ModalSearcher is a "deep search" agent that collects visual evidence (images) alongside text while it researches a question across the web. It is part of a fast-growing line of multimodal search agents, usually trained with SFT and then RL, that extend text-only research agents to images. (via web search; page not fetched; details beyond the title are limited)
+- **Relates to:** Stage 7 — agents & tool use; multimodality
 
 ---
 
 ## If you read one thing today
 
-Skim the abstract of **Dory1.0-4B: A Looped Normalized-GPT** (https://arxiv.org/pdf/2611.03998). It connects directly to the RNN idea you are learning in Stage 0: run the same weights again and again to get more "thinking" without more parameters. Do the NumPy loop above first, then read the abstract. You will see your toy loop inside a modern 4B model.
+Read the abstract of **Benign Reinforcement Learning Can Amplify Latent Backdoors** (https://neurips.cc/virtual/2026/poster/149677). It is short, and its message lasts: a training step that looks safe (RL on benign rewards) can turn a dormant flaw into an active one. Do the logistic-regression exercise above first. Then the abstract's "0.2% → 40–98%" numbers will read as a real mechanism, not a headline.
 <!-- LATEST_DIGEST_END -->
       </script>
       <div class="dig-pane md" id="digpane" style="margin-top:18px"></div>

@@ -25,6 +25,33 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-11-30
+
+### Benign Reinforcement Learning Can Amplify Latent Backdoors
+- **Type:** paper (NeurIPS 2026 poster)
+- **Source:** https://neurips.cc/virtual/2026/poster/149677
+- **Why it matters:** RL is now a standard post-training step for LLMs. This paper shows that ordinary, benign reward optimization can reactivate a backdoor planted earlier in the pipeline. In the reported experiments, attack success rose from under 0.2% after SFT to 40–98% on training-distribution inputs after RL. The authors recommend running safety evaluation again *after* RL, including checks for unnecessary external tool calls. (via web search; page not fetched)
+- **Relates to:** Stage 5 — RL post-training & alignment; Stage 7 — agent safety
+
+### Kerkoporta: Injecting Structured-Output Backdoors in Reasoning Coding Agents
+- **Type:** paper
+- **Source:** https://arxiv.org/pdf/2611.00138
+- **Why it matters:** The paper attacks reasoning models used as coding agents. Poisoned samples plant a backdoor through SFT, then a short RL phase recovers clean-task utility while attack success stays essentially unchanged. The authors test it across open-source and proprietary agent harnesses. A Cloud Security Alliance research note (https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/11/CSA_research_note_post_training_backdoors_coding_agents_20261114-csa-styled.pdf) says the attack reaches up to 96.2% success and that such backdoors are hard to notice and hard to remove. That figure comes from the note, not the paper. (via web search; page not fetched)
+- **Relates to:** Stage 5 — post-training (SFT → RL pipeline); Stage 7 — coding agents & supply-chain security
+
+### PERSISTBD: Understanding and Enhancing Backdoor Persistency in LLM Agent Post-Training
+- **Type:** paper
+- **Source:** https://arxiv.org/pdf/2610.07510
+- **Why it matters:** The paper asks whether backdoors in software-engineering agents survive later benign SFT and task-level RL. It finds they often do, and that an attacker can deliberately make them more persistent. Read it with the two papers above: they all suggest that "we fine-tuned it afterwards" is not a clean-up step. (via web search; page not fetched)
+- **Relates to:** Stage 5 — fine-tuning & RL post-training; Stage 7 — agents
+
+### ModalSearcher: Weaving Visual Evidence into Autonomous Cross-Modal Deep Search
+- **Type:** paper
+- **Source:** https://arxiv.org/pdf/2611.06131
+- **Why it matters:** ModalSearcher is a "deep search" agent that collects visual evidence (images) alongside text while it researches a question across the web. It is part of a fast-growing line of multimodal search agents, usually trained with SFT and then RL, that extend text-only research agents to images. (via web search; page not fetched; details beyond the title are limited)
+- **Relates to:** Stage 7 — agents & tool use; multimodality
+
+
 ## 2026-11-29
 
 ### OpenAI previews Private Inference alongside zero data retention for frontier models
