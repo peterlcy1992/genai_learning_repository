@@ -25,6 +25,38 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-01
+
+### Language Models Make New Research Sound Old
+- **Type:** paper
+- **Source:** https://arxiv.org/pdf/2611.23546
+- **Why it matters:** The paper gives 22 LLMs the same papers and finds they make open research questions sound partly studied and overstate what related work has shown. More capable models show larger gaps, and most models catch the overstatement when asked to check the full texts separately. If you use an LLM to scout the literature, check its "this is already known" claims against the papers themselves. (via web search; page not fetched)
+- **Relates to:** Stage 8 — staying current (using LLMs for literature triage); Stage 7 — evaluation
+
+### Training Language Models for Introspective Oversight
+- **Type:** paper
+- **Source:** https://arxiv.org/pdf/2611.23365
+- **Why it matters:** The paper adds an "observer" role alongside user and assistant. It trains that role, with SFT then RL, to answer questions about the assistant's own behavior, and rewards answers that match what the assistant actually did. The reported AUROC is 0.907, against 0.877 for training the assistant to oversee itself. Existing monitoring baselines also did better on the fine-tuned assistant's transcripts, which suggests the model became easier to monitor. Code is released by Transluce. (via web search; page not fetched)
+- **Relates to:** Stage 5 — alignment & post-training; Stage 7 — monitoring and oversight
+
+### Augmenting Pretrained Language Models with N-gram Embeddings through Incremental Training
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2611.20415
+- **Why it matters:** The paper adds n-gram embedding tables to an existing pretrained LM through incremental training, with studies of learning rate, vocabulary size and where to inject the embeddings. The authors present n-gram embeddings as a scaling knob that improves base ability at almost no inference cost. It is a modern return of the n-gram and lookup-embedding ideas from pre-Transformer NLP. (via web search; page not fetched)
+- **Relates to:** Stage 0 — foundations (n-grams, word embeddings); Stage 4 — efficient building blocks
+
+### From Large Language Models to Efficient System One Models via Adaptive Computation
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2611.16321v1
+- **Why it matters:** The method trains a full model together with shallower prefix sub-models that share its final layers, using self-distillation. A small gate reads the hidden state at each exit and decides whether more layers are needed. The result is an early-exit, adaptive-depth model that spends less compute on easy tokens. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency (adaptive computation / early exit)
+
+### Xing4 technical report: a 285B-A17B agentic MoE pretrained on 8,192 Ascend 910C NPUs
+- **Type:** paper / technical report
+- **Source:** https://aiweekly.co/alerts/telechat-xing4-trains-285b-param-agentic-moe-entirely-on-8192-ascend-910c-npus
+- **Why it matters:** This is the report behind China Telecom's Xing4 series (arXiv 2611.22115). Its flagship is a 285B-total, 17B-active MoE, pretrained with MindSpore on 8,192 Huawei Ascend 910C cards, and it is described as a pretraining demonstration rather than an open-weight release. A Nov 30 newsletter reports a "Xing4.1 Preview" with the same headline specs as an open-weight model, but no other source confirms that name or weight release, so treat it as unverified. Together with the earlier 29B-A4B open model, it is the clearest public evidence so far of frontier-scale pretraining without Nvidia GPUs. (via web search; page not fetched)
+- **Relates to:** Stage 3 — scale & compute; Stage 4 — MoE
+
 ## 2026-11-30
 
 ### Benign Reinforcement Learning Can Amplify Latent Backdoors
