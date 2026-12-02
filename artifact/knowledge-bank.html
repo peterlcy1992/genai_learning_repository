@@ -292,52 +292,46 @@
         (always current at the link above), and your daily email always carries the latest.</p>
       <script type="text/markdown" id="latest-digest">
 <!-- LATEST_DIGEST_START -->
-# Daily GenAI digest — 2026-12-01
+# Daily GenAI digest — 2026-12-02
 
 **Your stage:** Stage 0 — Foundations: before the Transformer
-**Next action:** Spend 20 minutes on a bigram model. In plain Python, count word pairs in a paragraph of text, turn the counts into next-word probabilities, and sample a few sentences. Then write down one thing a bigram can't capture that an RNN or a learned embedding could. Today's n-gram embedding paper shows that this old idea is still useful inside modern LLMs. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
+**Next action:** Spend 20 minutes on the information-bottleneck problem. Sketch a seq2seq encoder–decoder that has to squeeze a whole sentence into one fixed-size vector, then write two sentences on why long inputs break it and how Bahdanau-style attention gets around it. Today's PheromoneLM paper is a modern attack on the same fixed-state problem. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
 
 ---
 
 ## Today's highlights
 
-No major lab released a confirmed new model on Nov 30–Dec 1. Reports of a new Nvidia "Nemotron 4" and a small Mistral multimodal model could not be traced to official announcements, so they're left out. A CASRAI report says Anthropic announced on Nov 30 that it delayed pretraining its next model. Other coverage dates that disclosure to Anthropic's Oct 26 IPO filing, so it is not logged as new. The research feed was more useful: a warning about relying on LLMs to judge novelty, a trained "observer" for overseeing model behavior, two efficiency papers (one built on a Stage 0 idea), and the technical report behind China Telecom's Ascend-trained Xing4 models. Nothing met the Frontier-log bar.
+The first arXiv papers with December IDs (2612.*) are out. The two most useful here are a survey of LLMs and VLMs as world models and a study showing that LLMs flatten intersecting identities when they stand in for survey respondents. One small architecture paper ties straight back to Stage 0's fixed-state memory bottleneck. On the release side, Benzinga reports that Amazon announced "Ergo", a 1.1T-parameter open-weight MoE, at re:Invent. I couldn't find an AWS primary source, so it's logged as unconfirmed. A reported Google DeepMind "CellGemma" appeared only on an aggregator and is left out. Nothing met the Frontier-log bar.
 
-### Language Models Make New Research Sound Old
+### Large Language and Vision-Language Models as World Models: A Survey
+- **Type:** paper (survey)
+- **Link:** https://arxiv.org/abs/2612.00190
+- **Why it matters:** The survey treats LLMs and vision-language models as predictive systems that track state and causes, not just text generators. It is accepted to AACL-IJCNLP 2026 Findings, and it gives a single map of the "do LLMs learn world models?" debate that keeps coming up in the reasoning and agents literature. (via web search; page not fetched)
+- **Relates to:** Stage 0 — foundations (what a sequence model learns); Stage 6 — agents & multimodal
+
+### Language models don't add up identities
 - **Type:** paper
-- **Link:** https://arxiv.org/pdf/2611.23546
-- **Why it matters:** The paper gives 22 LLMs the same papers and finds they make open research questions sound partly studied and overstate what related work has shown. More capable models show larger gaps, and most models catch the overstatement when asked to check the full texts separately. If you use an LLM to scout the literature, check its "this is already known" claims against the papers themselves. (via web search; page not fetched)
-- **Relates to:** Stage 8 — staying current (using LLMs for literature triage); Stage 7 — evaluation
+- **Link:** https://arxiv.org/abs/2612.01930
+- **Why it matters:** The paper proposes an "identity budget" metric for how models answer survey questions when given two demographic identities at once. On Indian identity combinations the models score near 1, while human respondents score about 1.7, so the models blend identities much less than real people do. It is a warning against using LLMs as stand-ins for survey respondents. (via web search; page not fetched)
+- **Relates to:** Stage 7 — evaluation & limitations (LLM-as-simulated-human)
 
-### Training Language Models for Introspective Oversight
-- **Type:** paper
-- **Link:** https://arxiv.org/pdf/2611.23365
-- **Why it matters:** The paper adds an "observer" role alongside user and assistant. It trains that role, with SFT then RL, to answer questions about the assistant's own behavior, and rewards answers that match what the assistant actually did. The reported AUROC is 0.907, against 0.877 for training the assistant to oversee itself. Existing monitoring baselines also did better on the fine-tuned assistant's transcripts, which suggests the model became easier to monitor. Code is released by Transluce. (via web search; page not fetched)
-- **Relates to:** Stage 5 — alignment & post-training; Stage 7 — monitoring and oversight
-
-### Augmenting Pretrained Language Models with N-gram Embeddings through Incremental Training
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2611.20415
-- **Why it matters:** The paper adds n-gram embedding tables to an existing pretrained LM through incremental training, with studies of learning rate, vocabulary size and where to inject the embeddings. The authors present n-gram embeddings as a scaling knob that improves base ability at almost no inference cost. It is a modern return of the n-gram and lookup-embedding ideas from pre-Transformer NLP. (via web search; page not fetched)
-- **Relates to:** Stage 0 — foundations (n-grams, word embeddings); Stage 4 — efficient building blocks
-
-### From Large Language Models to Efficient System One Models via Adaptive Computation
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2611.16321v1
-- **Why it matters:** The method trains a full model together with shallower prefix sub-models that share its final layers, using self-distillation. A small gate reads the hidden state at each exit and decides whether more layers are needed. The result is an early-exit, adaptive-depth model that spends less compute on easy tokens. (via web search; page not fetched)
-- **Relates to:** Stage 4 — efficiency (adaptive computation / early exit)
-
-### Xing4 technical report: a 285B-A17B agentic MoE pretrained on 8,192 Ascend 910C NPUs
-- **Type:** paper / technical report
-- **Link:** https://aiweekly.co/alerts/telechat-xing4-trains-285b-param-agentic-moe-entirely-on-8192-ascend-910c-npus
-- **Why it matters:** This is the report behind China Telecom's Xing4 series (arXiv 2611.22115). Its flagship is a 285B-total, 17B-active MoE, pretrained with MindSpore on 8,192 Huawei Ascend 910C cards, and it is described as a pretraining demonstration rather than an open-weight release. A Nov 30 newsletter reports a "Xing4.1 Preview" with the same headline specs as an open-weight model, but no other source confirms that name or weight release, so treat it as unverified. Together with the earlier 29B-A4B open model, it is the clearest public evidence so far of frontier-scale pretraining without Nvidia GPUs. (via web search; page not fetched)
+### Amazon reportedly releases "Ergo", a 1.1T-parameter open-weight MoE, at re:Invent
+- **Type:** model release (unconfirmed)
+- **Link:** https://www.benzinga.com/markets/tech/26/12/63778808/jeff-bezos-amazon-ergo-nvidia
+- **Why it matters:** Benzinga and aggregator coverage report that AWS announced Ergo, a mixture-of-experts model with 1.1T total and about 55B active parameters per token, with weights on Hugging Face and Amazon Bedrock. A separate search found no AWS primary announcement yet, so treat the specs as unverified. If confirmed, it would mean a hyperscaler is giving away frontier-scale open weights to sell inference. (via web search; page not fetched)
 - **Relates to:** Stage 3 — scale & compute; Stage 4 — MoE
+
+### PheromoneLM: Causal Ridge Memory and Higher-Order Binding for Fixed-State Language Modeling
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.00773
+- **Why it matters:** PheromoneLM is an 89.56M-parameter model with a 16-layer causal convolutional backbone and associative memories in place of a growing attention cache. It targets recovering rare "passkeys" from far back in a sequence. That is the same fixed-size-memory bottleneck that RNNs struggled with and that attention was invented to fix, approached again with new tools. (via web search; page not fetched)
+- **Relates to:** Stage 0 — foundations (fixed-state sequence models, the information bottleneck); Stage 4 — efficient architectures
 
 ---
 
 ## If you read one thing today
 
-Read the abstract of **Language Models Make New Research Sound Old** (https://arxiv.org/pdf/2611.23546). It is short, and it bears directly on how you'll use this knowledge bank: LLMs tend to say a new question "has already been studied" more confidently than the papers support. When an assistant says something is already known, ask it to quote the paper. For something closer to Stage 0, skim the n-gram embedding paper after you finish the bigram exercise.
+Read the abstract and taxonomy figure of **Large Language and Vision-Language Models as World Models: A Survey** (https://arxiv.org/abs/2612.00190). The "is a next-token predictor secretly modeling the world?" question goes back to what RNNs and seq2seq models learn in Stage 0, and this survey gives you the vocabulary for it before you reach Transformers. If you have 10 more minutes, skim PheromoneLM next to your bottleneck sketch.
 <!-- LATEST_DIGEST_END -->
       </script>
       <div class="dig-pane md" id="digpane" style="margin-top:18px"></div>

@@ -25,6 +25,33 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-02
+
+### Large Language and Vision-Language Models as World Models: A Survey
+- **Type:** paper (survey)
+- **Source:** https://arxiv.org/abs/2612.00190
+- **Why it matters:** The survey treats LLMs and vision-language models as predictive systems that track state and causes, not just text generators. It is accepted to AACL-IJCNLP 2026 Findings, and it gives a single map of the "do LLMs learn world models?" debate that keeps coming up in the reasoning and agents literature. (via web search; page not fetched)
+- **Relates to:** Stage 0 — foundations (what a sequence model learns); Stage 6 — agents & multimodal
+
+### Language models don't add up identities
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.01930
+- **Why it matters:** The paper proposes an "identity budget" metric for how models answer survey questions when given two demographic identities at once. On Indian identity combinations the models score near 1, while human respondents score about 1.7, so the models blend identities much less than real people do. It is a warning against using LLMs as stand-ins for survey respondents. (via web search; page not fetched)
+- **Relates to:** Stage 7 — evaluation & limitations (LLM-as-simulated-human)
+
+### Amazon reportedly releases "Ergo", a 1.1T-parameter open-weight MoE, at re:Invent
+- **Type:** model release (unconfirmed)
+- **Source:** https://www.benzinga.com/markets/tech/26/12/63778808/jeff-bezos-amazon-ergo-nvidia
+- **Why it matters:** Benzinga and aggregator coverage report that AWS announced Ergo, a mixture-of-experts model with 1.1T total and about 55B active parameters per token, with weights on Hugging Face and Amazon Bedrock. A separate search found no AWS primary announcement yet, so treat the specs as unverified. If confirmed, it would mean a hyperscaler is giving away frontier-scale open weights to sell inference. (via web search; page not fetched)
+- **Relates to:** Stage 3 — scale & compute; Stage 4 — MoE
+
+### PheromoneLM: Causal Ridge Memory and Higher-Order Binding for Fixed-State Language Modeling
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.00773
+- **Why it matters:** PheromoneLM is an 89.56M-parameter model with a 16-layer causal convolutional backbone and associative memories in place of a growing attention cache. It targets recovering rare "passkeys" from far back in a sequence. That is the same fixed-size-memory bottleneck that RNNs struggled with and that attention was invented to fix, approached again with new tools. (via web search; page not fetched)
+- **Relates to:** Stage 0 — foundations (fixed-state sequence models, the information bottleneck); Stage 4 — efficient architectures
+
+
 ## 2026-12-01
 
 ### Language Models Make New Research Sound Old
