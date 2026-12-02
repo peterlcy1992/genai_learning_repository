@@ -2,7 +2,7 @@
   "show": "The GenAI Evolution Atlas",
   "rss_show_id": 400601,
   "season": 2,
-  "next_episode": 26,
+  "next_episode": 27,
   "notes": "Single shared episode counter across both weekly formats. Each run reads next_episode, uses it, appends a record below, and increments next_episode. rss_show_id holds the RSS.com podcast id for this show (discovered by title via GET /v4/podcasts on first upload, then cached here). rss_status per episode: not_uploaded -> draft -> scheduled/published (the owner publishes manually on RSS.com).",
   "episodes": [
     {
@@ -708,6 +708,26 @@
       "notebook_id": "60e7c4b6-1b11-4bfe-9fa0-6ad195443258",
       "rss_status": "draft",
       "rss_episode_id": 3362265
+    },
+    {
+      "season": 2,
+      "episode": 26,
+      "type": "deep-dive",
+      "date": "2026-12-02",
+      "week_of": "2026-11-26..2026-12-02",
+      "title": "Deep Dive: The Backdoor That Survives \u2014 Why Post-Training Is a Supply-Chain Risk",
+      "description": "Three new papers converge on one uncomfortable finding: backdoors planted during fine-tuning are not washed out by later post-training, and can even be strengthened by it. A NeurIPS 2026 paper reports that ordinary, benign reinforcement learning reactivated a dormant backdoor, lifting attack success from under 0.2% after SFT to 40\u201398% on training-distribution inputs; Kerkoporta shows SFT-planted backdoors in reasoning coding agents surviving a short RL phase that restores clean-task performance; and PERSISTBD finds backdoors in software-engineering agents often persist through benign SFT and task-level RL, and that attackers can make them more persistent on purpose. This episode explains how these attacks work, why they matter now that SFT-then-RL is the standard recipe for agents, and what it means that \"we fine-tuned it afterwards\" is not a clean-up step. Sources: https://neurips.cc/virtual/2026/poster/149677, https://arxiv.org/abs/2611.00138 and https://arxiv.org/abs/2610.07510",
+      "audio": "podcasts/S2E26-2026-12-02-deep-dive.m4a",
+      "audio_url": "https://raw.githubusercontent.com/peterlcy1992/genai_learning_repository/main/podcasts/S2E26-2026-12-02-deep-dive.m4a",
+      "cover": "docs/thumbnails/podcast/S2E26-2026-12-02-deep-dive.png",
+      "sources": [
+        "https://neurips.cc/virtual/2026/poster/149677",
+        "https://arxiv.org/abs/2611.00138",
+        "https://arxiv.org/abs/2610.07510"
+      ],
+      "notebook_id": "07871ae6-ab7a-4eee-82f3-79b3704f1358",
+      "rss_status": "draft",
+      "rss_episode_id": 3377986
     }
   ]
 }
