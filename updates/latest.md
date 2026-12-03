@@ -25,6 +25,39 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-03
+
+### Mistral releases "Clipstral" (Mistral Multimodal Embed), a 1.24B open-weight image/video/text embedding model
+- **Type:** model release
+- **Source:** https://mistral.ai/news/mistral-multimodal-embed/
+- **Why it matters:** Clipstral came out on Nov 30 under Apache 2.0, with weights on Hugging Face. It maps images, video (16 frames per clip) and multilingual text into one shared embedding space, the CLIP-style recipe behind most multimodal search and RAG systems. Mistral compares it with 14 open encoders on 37 retrieval and classification benchmarks. Those numbers are Mistral's own, and the model doesn't support OCR-heavy documents or code. (via web search; page not fetched)
+- **Relates to:** Stage 0 — foundations (embeddings and representation learning); Stage 6 — multimodal & RAG
+
+### FrontierCS 2: A Benchmark for Computer Science R&D
+- **Type:** paper (benchmark)
+- **Source:** https://arxiv.org/pdf/2610.29932
+- **Why it matters:** This is a Berkeley-led benchmark that got press coverage this week. Each task removes a paper's core contribution from its real code repository, and an agent has five hours with no internet to build a better version. There are 48 problems across 13 domains. One outlet reports the best agent cleared 58% of tasks and says 16 tasks went unsolved by every agent. That 58% comes from one secondary source, so treat it as unverified. The benchmark tests whether agents can do research, not just reproduce known answers. (via web search; page not fetched)
+- **Relates to:** Stage 6 — agents; Stage 7 — evaluation
+
+### Language as a First-Class Citizen in Multimodal Representation Learning
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.02712
+- **Why it matters:** The authors propose "Language-Native" perceptual encoders whose outputs an unseen LLM can read directly, without training an adapter for each model. If that holds up, the vision-to-language connector most multimodal models train today could become optional. (via web search; page not fetched)
+- **Relates to:** Stage 0 — foundations (shared representations); Stage 6 — multimodal
+
+### Too Many Digits? A Test of False Precision in Language-Model Calculations
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.02818
+- **Why it matters:** The paper tests whether LLMs report more significant digits than their inputs justify. Simple instructions cut this false precision by at least 32.2 percentage points in every model tested. It's an easy-to-miss failure for anyone using LLMs for quick calculations or data analysis, and the fix is cheap. (via web search; page not fetched)
+- **Relates to:** Stage 7 — evaluation & limitations
+
+### Dissociating word retrieval from semantic control in lesioned language models
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.02466
+- **Why it matters:** The authors "lesion" (disable) components of Qwen3-30B-A3B-Instruct, a mixture-of-experts model, to separate word retrieval from semantic control, borrowing the method neuropsychologists use on stroke patients. The study is interpretability by ablation, and it links back to the brain-inspired roots of neural networks. (via web search; page not fetched)
+- **Relates to:** Stage 0 — foundations (neural nets and distributed representations); Stage 5 — interpretability
+
+
 ## 2026-12-02
 
 ### Large Language and Vision-Language Models as World Models: A Survey

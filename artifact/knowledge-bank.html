@@ -292,46 +292,52 @@
         (always current at the link above), and your daily email always carries the latest.</p>
       <script type="text/markdown" id="latest-digest">
 <!-- LATEST_DIGEST_START -->
-# Daily GenAI digest — 2026-12-02
+# Daily GenAI digest — 2026-12-03
 
 **Your stage:** Stage 0 — Foundations: before the Transformer
-**Next action:** Spend 20 minutes on the information-bottleneck problem. Sketch a seq2seq encoder–decoder that has to squeeze a whole sentence into one fixed-size vector, then write two sentences on why long inputs break it and how Bahdanau-style attention gets around it. Today's PheromoneLM paper is a modern attack on the same fixed-state problem. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
+**Next action:** Spend 20 minutes on embeddings. Write down what a word embedding is (a learned vector where similar meanings land close together), then sketch how CLIP-style training pulls an image vector and its caption vector together while pushing mismatched pairs apart. Today's Clipstral release is that same idea, built for images, video and text. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
 
 ---
 
 ## Today's highlights
 
-The first arXiv papers with December IDs (2612.*) are out. The two most useful here are a survey of LLMs and VLMs as world models and a study showing that LLMs flatten intersecting identities when they stand in for survey respondents. One small architecture paper ties straight back to Stage 0's fixed-state memory bottleneck. On the release side, Benzinga reports that Amazon announced "Ergo", a 1.1T-parameter open-weight MoE, at re:Invent. I couldn't find an AWS primary source, so it's logged as unconfirmed. A reported Google DeepMind "CellGemma" appeared only on an aggregator and is left out. Nothing met the Frontier-log bar.
+Today's theme is representation learning. Mistral released Clipstral, an open-weight model that puts images, video and text into one embedding space, and a new arXiv paper proposes vision encoders whose outputs any LLM can read directly. FrontierCS 2, Berkeley's benchmark for agents doing real CS research, got press coverage this week. Two short papers cover LLM false precision and lesion studies borrowed from neuroscience. Aggregators also reported OpenAI's always-on assistants going worldwide and Google's Gemini 4 Live. Neither is a model or research release and I couldn't confirm them against primary sources, so they're left out. Nothing met the Frontier-log bar.
 
-### Large Language and Vision-Language Models as World Models: A Survey
-- **Type:** paper (survey)
-- **Link:** https://arxiv.org/abs/2612.00190
-- **Why it matters:** The survey treats LLMs and vision-language models as predictive systems that track state and causes, not just text generators. It is accepted to AACL-IJCNLP 2026 Findings, and it gives a single map of the "do LLMs learn world models?" debate that keeps coming up in the reasoning and agents literature. (via web search; page not fetched)
-- **Relates to:** Stage 0 — foundations (what a sequence model learns); Stage 6 — agents & multimodal
+### Mistral releases "Clipstral" (Mistral Multimodal Embed), a 1.24B open-weight image/video/text embedding model
+- **Type:** model release
+- **Link:** https://mistral.ai/news/mistral-multimodal-embed/
+- **Why it matters:** Clipstral came out on Nov 30 under Apache 2.0, with weights on Hugging Face. It maps images, video (16 frames per clip) and multilingual text into one shared embedding space, the CLIP-style recipe behind most multimodal search and RAG systems. Mistral compares it with 14 open encoders on 37 retrieval and classification benchmarks. Those numbers are Mistral's own, and the model doesn't support OCR-heavy documents or code. (via web search; page not fetched)
+- **Relates to:** Stage 0 — foundations (embeddings and representation learning); Stage 6 — multimodal & RAG
 
-### Language models don't add up identities
+### FrontierCS 2: A Benchmark for Computer Science R&D
+- **Type:** paper (benchmark)
+- **Link:** https://arxiv.org/pdf/2610.29932
+- **Why it matters:** This is a Berkeley-led benchmark that got press coverage this week. Each task removes a paper's core contribution from its real code repository, and an agent has five hours with no internet to build a better version. There are 48 problems across 13 domains. One outlet reports the best agent cleared 58% of tasks and says 16 tasks went unsolved by every agent. That 58% comes from one secondary source, so treat it as unverified. The benchmark tests whether agents can do research, not just reproduce known answers. (via web search; page not fetched)
+- **Relates to:** Stage 6 — agents; Stage 7 — evaluation
+
+### Language as a First-Class Citizen in Multimodal Representation Learning
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.01930
-- **Why it matters:** The paper proposes an "identity budget" metric for how models answer survey questions when given two demographic identities at once. On Indian identity combinations the models score near 1, while human respondents score about 1.7, so the models blend identities much less than real people do. It is a warning against using LLMs as stand-ins for survey respondents. (via web search; page not fetched)
-- **Relates to:** Stage 7 — evaluation & limitations (LLM-as-simulated-human)
+- **Link:** https://arxiv.org/abs/2612.02712
+- **Why it matters:** The authors propose "Language-Native" perceptual encoders whose outputs an unseen LLM can read directly, without training an adapter for each model. If that holds up, the vision-to-language connector most multimodal models train today could become optional. (via web search; page not fetched)
+- **Relates to:** Stage 0 — foundations (shared representations); Stage 6 — multimodal
 
-### Amazon reportedly releases "Ergo", a 1.1T-parameter open-weight MoE, at re:Invent
-- **Type:** model release (unconfirmed)
-- **Link:** https://www.benzinga.com/markets/tech/26/12/63778808/jeff-bezos-amazon-ergo-nvidia
-- **Why it matters:** Benzinga and aggregator coverage report that AWS announced Ergo, a mixture-of-experts model with 1.1T total and about 55B active parameters per token, with weights on Hugging Face and Amazon Bedrock. A separate search found no AWS primary announcement yet, so treat the specs as unverified. If confirmed, it would mean a hyperscaler is giving away frontier-scale open weights to sell inference. (via web search; page not fetched)
-- **Relates to:** Stage 3 — scale & compute; Stage 4 — MoE
-
-### PheromoneLM: Causal Ridge Memory and Higher-Order Binding for Fixed-State Language Modeling
+### Too Many Digits? A Test of False Precision in Language-Model Calculations
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.00773
-- **Why it matters:** PheromoneLM is an 89.56M-parameter model with a 16-layer causal convolutional backbone and associative memories in place of a growing attention cache. It targets recovering rare "passkeys" from far back in a sequence. That is the same fixed-size-memory bottleneck that RNNs struggled with and that attention was invented to fix, approached again with new tools. (via web search; page not fetched)
-- **Relates to:** Stage 0 — foundations (fixed-state sequence models, the information bottleneck); Stage 4 — efficient architectures
+- **Link:** https://arxiv.org/abs/2612.02818
+- **Why it matters:** The paper tests whether LLMs report more significant digits than their inputs justify. Simple instructions cut this false precision by at least 32.2 percentage points in every model tested. It's an easy-to-miss failure for anyone using LLMs for quick calculations or data analysis, and the fix is cheap. (via web search; page not fetched)
+- **Relates to:** Stage 7 — evaluation & limitations
+
+### Dissociating word retrieval from semantic control in lesioned language models
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.02466
+- **Why it matters:** The authors "lesion" (disable) components of Qwen3-30B-A3B-Instruct, a mixture-of-experts model, to separate word retrieval from semantic control, borrowing the method neuropsychologists use on stroke patients. The study is interpretability by ablation, and it links back to the brain-inspired roots of neural networks. (via web search; page not fetched)
+- **Relates to:** Stage 0 — foundations (neural nets and distributed representations); Stage 5 — interpretability
 
 ---
 
 ## If you read one thing today
 
-Read the abstract and taxonomy figure of **Large Language and Vision-Language Models as World Models: A Survey** (https://arxiv.org/abs/2612.00190). The "is a next-token predictor secretly modeling the world?" question goes back to what RNNs and seq2seq models learn in Stage 0, and this survey gives you the vocabulary for it before you reach Transformers. If you have 10 more minutes, skim PheromoneLM next to your bottleneck sketch.
+Read Mistral's announcement for **Clipstral** (https://mistral.ai/news/mistral-multimodal-embed/). It's a hands-on example of the Stage 0 idea that a neural network turns raw inputs into vectors where closeness means similarity, here applied to images, video and text together. If you have 10 more minutes, skim the abstract of the lesioned-language-models paper (https://arxiv.org/abs/2612.02466). It shows how researchers take a network apart to see what each piece does.
 <!-- LATEST_DIGEST_END -->
       </script>
       <div class="dig-pane md" id="digpane" style="margin-top:18px"></div>
