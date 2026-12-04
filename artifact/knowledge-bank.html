@@ -292,52 +292,58 @@
         (always current at the link above), and your daily email always carries the latest.</p>
       <script type="text/markdown" id="latest-digest">
 <!-- LATEST_DIGEST_START -->
-# Daily GenAI digest — 2026-12-03
+# Daily GenAI digest — 2026-12-04
 
 **Your stage:** Stage 0 — Foundations: before the Transformer
-**Next action:** Spend 20 minutes on embeddings. Write down what a word embedding is (a learned vector where similar meanings land close together), then sketch how CLIP-style training pulls an image vector and its caption vector together while pushing mismatched pairs apart. Today's Clipstral release is that same idea, built for images, video and text. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
+**Next action:** Spend 20 minutes on n-gram language models. Write down how a bigram model predicts the next word from counts of word pairs, and why longer n-grams run out of data, which is the sparsity problem that word embeddings were invented to fix. Then look at today's Qwen4 release: it adds about 20B parameters of learned n-gram embeddings to a modern MoE model, an old idea coming back. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
 
 ---
 
 ## Today's highlights
 
-Today's theme is representation learning. Mistral released Clipstral, an open-weight model that puts images, video and text into one embedding space, and a new arXiv paper proposes vision encoders whose outputs any LLM can read directly. FrontierCS 2, Berkeley's benchmark for agents doing real CS research, got press coverage this week. Two short papers cover LLM false precision and lesion studies borrowed from neuroscience. Aggregators also reported OpenAI's always-on assistants going worldwide and Google's Gemini 4 Live. Neither is a model or research release and I couldn't confirm them against primary sources, so they're left out. Nothing met the Frontier-log bar.
+Alibaba released Qwen4-35B-A3B, the first open-weight Qwen4 model. Google DeepMind released CellGemma, a small open model that reuses a language-model backbone to predict how cells respond to treatments. Four arXiv papers fill out the day. One trains an 8B flow-based language model from scratch, two connect training to internal circuits (learning rate vs. circuit size, and circuit-level distillation), and one tests how well LLMs estimate health statistics nobody has published. Nothing met the Frontier-log bar.
 
-### Mistral releases "Clipstral" (Mistral Multimodal Embed), a 1.24B open-weight image/video/text embedding model
+### Alibaba releases Qwen4-35B-A3B, the first open-weight Qwen4 model
 - **Type:** model release
-- **Link:** https://mistral.ai/news/mistral-multimodal-embed/
-- **Why it matters:** Clipstral came out on Nov 30 under Apache 2.0, with weights on Hugging Face. It maps images, video (16 frames per clip) and multilingual text into one shared embedding space, the CLIP-style recipe behind most multimodal search and RAG systems. Mistral compares it with 14 open encoders on 37 retrieval and classification benchmarks. Those numbers are Mistral's own, and the model doesn't support OCR-heavy documents or code. (via web search; page not fetched)
-- **Relates to:** Stage 0 — foundations (embeddings and representation learning); Stage 6 — multimodal & RAG
+- **Link:** https://huggingface.co/blog/qwen4
+- **Why it matters:** Alibaba released Qwen4-35B-A3B on Dec 4 under Apache 2.0 at Qwen/Qwen4-35B-A3B, with an FP8 version. It's a multimodal mixture-of-experts model that takes text, image and video and has a 1M-token context. Per the Hugging Face blog it has about 35B main parameters with about 3.8B active per token, plus about 20.5B parameters of per-layer n-gram embeddings. Other sources give different totals, so treat the parameter counts as approximate. It has day-0 support in transformers, llama.cpp, vLLM, SGLang and MLX, but the training data and training code weren't released. (via web search; page not fetched)
+- **Relates to:** Stage 0 — foundations (n-gram language models and embeddings); Stage 3 — architectures (MoE)
 
-### FrontierCS 2: A Benchmark for Computer Science R&D
-- **Type:** paper (benchmark)
-- **Link:** https://arxiv.org/pdf/2610.29932
-- **Why it matters:** This is a Berkeley-led benchmark that got press coverage this week. Each task removes a paper's core contribution from its real code repository, and an agent has five hours with no internet to build a better version. There are 48 problems across 13 domains. One outlet reports the best agent cleared 58% of tasks and says 16 tasks went unsolved by every agent. That 58% comes from one secondary source, so treat it as unverified. The benchmark tests whether agents can do research, not just reproduce known answers. (via web search; page not fetched)
-- **Relates to:** Stage 6 — agents; Stage 7 — evaluation
+### Google DeepMind releases CellGemma, an open 4B model that predicts how cells respond to treatments
+- **Type:** model release
+- **Link:** https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/
+- **Why it matters:** CellGemma came out on Dec 1 under Apache 2.0. It's built on Gemma 4 E4B, trained on more than 564M cell states, and small enough to run on a single workstation GPU. Google's own preprint says it was the only model to beat a population-average baseline on all 32 evaluations, and it reports a lab proof of concept in a CAR-T cancer setting. The release shows a language-model backbone being reused for biology by treating cell states as a "language". (via web search; page not fetched)
+- **Relates to:** Stage 0 — foundations (sequence modeling beyond text); Stage 6 — applications
 
-### Language as a First-Class Citizen in Multimodal Representation Learning
+### Towards Training Your Language Flow Model from Scratch
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.02712
-- **Why it matters:** The authors propose "Language-Native" perceptual encoders whose outputs an unseen LLM can read directly, without training an adapter for each model. If that holds up, the vision-to-language connector most multimodal models train today could become optional. (via web search; page not fetched)
-- **Relates to:** Stage 0 — foundations (shared representations); Stage 6 — multimodal
+- **Link:** https://arxiv.org/abs/2612.06003
+- **Why it matters:** The authors train an 8B-parameter "language flow model" from scratch on open-source data only. That makes it a sizeable open test of flow-based text generation as an alternative to next-token autoregression. (via web search; page not fetched)
+- **Relates to:** Stage 0 — foundations (generative modeling objectives); Stage 3 — architectures
 
-### Too Many Digits? A Test of False Precision in Language-Model Calculations
+### Language Model Circuits Use Fewer Neurons at Higher Learning Rates
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.02818
-- **Why it matters:** The paper tests whether LLMs report more significant digits than their inputs justify. Simple instructions cut this false precision by at least 32.2 percentage points in every model tested. It's an easy-to-miss failure for anyone using LLMs for quick calculations or data analysis, and the fix is cheap. (via web search; page not fetched)
+- **Link:** https://arxiv.org/abs/2612.05505
+- **Why it matters:** The paper finds that the number of neurons in a model's grammatical circuits falls roughly in inverse proportion to the training learning rate. It links a basic optimization hyperparameter to how compactly a network stores what it learns. (via web search; page not fetched)
+- **Relates to:** Stage 0 — foundations (gradient descent and learning rates); Stage 5 — interpretability
+
+### Distilling Model-Inherent Reasoning Circuit for Large Language Models
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.03091
+- **Why it matters:** The authors propose Reasoning Circuit Distillation, which trains a student model to match the teacher's internal reasoning circuits rather than just its output probabilities. It joins knowledge distillation with mechanistic interpretability. (via web search; page not fetched)
+- **Relates to:** Stage 4 — training & post-training (distillation); Stage 5 — interpretability
+
+### Language models as blind estimators of real-world health data
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.02538
+- **Why it matters:** The paper tests 19 current model configurations from Anthropic, OpenAI and Google, plus 8 older models, on estimating health figures that no one has published. It also checks whether the models can judge their own uncertainty. It's a practical calibration test for anyone tempted to use LLMs as a stand-in for missing data. (via web search; page not fetched)
 - **Relates to:** Stage 7 — evaluation & limitations
-
-### Dissociating word retrieval from semantic control in lesioned language models
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.02466
-- **Why it matters:** The authors "lesion" (disable) components of Qwen3-30B-A3B-Instruct, a mixture-of-experts model, to separate word retrieval from semantic control, borrowing the method neuropsychologists use on stroke patients. The study is interpretability by ablation, and it links back to the brain-inspired roots of neural networks. (via web search; page not fetched)
-- **Relates to:** Stage 0 — foundations (neural nets and distributed representations); Stage 5 — interpretability
 
 ---
 
 ## If you read one thing today
 
-Read Mistral's announcement for **Clipstral** (https://mistral.ai/news/mistral-multimodal-embed/). It's a hands-on example of the Stage 0 idea that a neural network turns raw inputs into vectors where closeness means similarity, here applied to images, video and text together. If you have 10 more minutes, skim the abstract of the lesioned-language-models paper (https://arxiv.org/abs/2612.02466). It shows how researchers take a network apart to see what each piece does.
+Read the Hugging Face **Welcome Qwen 4** blog post (https://huggingface.co/blog/qwen4). It's a concrete, current model to anchor your Stage 0 reading. The n-gram embeddings link to classic count-based language models, the embedding layers link to word vectors, and the mixture-of-experts design previews Stage 3. If you have 10 more minutes, read the abstract of *Language Model Circuits Use Fewer Neurons at Higher Learning Rates* (https://arxiv.org/abs/2612.05505), a short look at how the learning rate shapes what a network learns.
 <!-- LATEST_DIGEST_END -->
       </script>
       <div class="dig-pane md" id="digpane" style="margin-top:18px"></div>
