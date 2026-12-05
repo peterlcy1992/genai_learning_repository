@@ -292,58 +292,56 @@
         (always current at the link above), and your daily email always carries the latest.</p>
       <script type="text/markdown" id="latest-digest">
 <!-- LATEST_DIGEST_START -->
-# Daily GenAI digest — 2026-12-04
+# Daily GenAI digest — 2026-12-05
 
 **Your stage:** Stage 0 — Foundations: before the Transformer
-**Next action:** Spend 20 minutes on n-gram language models. Write down how a bigram model predicts the next word from counts of word pairs, and why longer n-grams run out of data, which is the sparsity problem that word embeddings were invented to fix. Then look at today's Qwen4 release: it adds about 20B parameters of learned n-gram embeddings to a modern MoE model, an old idea coming back. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
+**Next action:** Spend 20 minutes on how recurrent networks (RNNs/LSTMs) carry a fixed-size "memory" from word to word, and why that memory fades over long sequences. Then read the abstract of *Architectural Limits on Working Memory Make LLMs More Human-Like* below. It asks whether giving models a limited memory on purpose makes them read more like people do, which is the trade-off the Transformer later removed. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
 
 ---
 
 ## Today's highlights
 
-Alibaba released Qwen4-35B-A3B, the first open-weight Qwen4 model. Google DeepMind released CellGemma, a small open model that reuses a language-model backbone to predict how cells respond to treatments. Four arXiv papers fill out the day. One trains an 8B flow-based language model from scratch, two connect training to internal circuits (learning rate vs. circuit size, and circuit-level distillation), and one tests how well LLMs estimate health statistics nobody has published. Nothing met the Frontier-log bar.
+Google released MedGemma 2, a Gemma 4-based health model that can call tools and has a small version that runs on a phone. Four arXiv papers fill out the day: a broad survey of quantization, a study of architectural memory limits and human-like reading, a method for turning a large model's help into reusable skills for a small model, and a game test where LLMs still lose to a simple algorithm. Nothing met the Frontier-log bar.
 
-### Alibaba releases Qwen4-35B-A3B, the first open-weight Qwen4 model
+### Google releases MedGemma 2, an open health model built on Gemma 4
 - **Type:** model release
-- **Link:** https://huggingface.co/blog/qwen4
-- **Why it matters:** Alibaba released Qwen4-35B-A3B on Dec 4 under Apache 2.0 at Qwen/Qwen4-35B-A3B, with an FP8 version. It's a multimodal mixture-of-experts model that takes text, image and video and has a 1M-token context. Per the Hugging Face blog it has about 35B main parameters with about 3.8B active per token, plus about 20.5B parameters of per-layer n-gram embeddings. Other sources give different totals, so treat the parameter counts as approximate. It has day-0 support in transformers, llama.cpp, vLLM, SGLang and MLX, but the training data and training code weren't released. (via web search; page not fetched)
-- **Relates to:** Stage 0 — foundations (n-gram language models and embeddings); Stage 3 — architectures (MoE)
+- **Link:** https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/
+- **Why it matters:** Google released MedGemma 2 around Dec 4. It's a health-focused family built on Gemma 4, with a 26B mixture-of-experts version for hospital servers and a small E4B version that runs offline on phones and laptops. Unlike MedGemma 1 and 1.5, which mainly answered questions, it's built for tool calling, such as pulling authorized patient records and citing care guidelines. It uses the more restrictive Health AI Developer Foundations terms rather than Gemma 4's Apache 2.0, per secondary coverage. (via web search; page not fetched)
+- **Relates to:** Stage 6 — multimodality; Stage 7 — frontier systems (tool use and agents)
 
-### Google DeepMind releases CellGemma, an open 4B model that predicts how cells respond to treatments
-- **Type:** model release
-- **Link:** https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/
-- **Why it matters:** CellGemma came out on Dec 1 under Apache 2.0. It's built on Gemma 4 E4B, trained on more than 564M cell states, and small enough to run on a single workstation GPU. Google's own preprint says it was the only model to beat a population-average baseline on all 32 evaluations, and it reports a lab proof of concept in a CAR-T cancer setting. The release shows a language-model backbone being reused for biology by treating cell states as a "language". (via web search; page not fetched)
-- **Relates to:** Stage 0 — foundations (sequence modeling beyond text); Stage 6 — applications
 
-### Towards Training Your Language Flow Model from Scratch
+### A Survey of Large Language Model Quantization: Representation, Optimization, System, Evaluation, Application and Frontier
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.06003
-- **Why it matters:** The authors train an 8B-parameter "language flow model" from scratch on open-source data only. That makes it a sizeable open test of flow-based text generation as an alternative to next-token autoregression. (via web search; page not fetched)
-- **Relates to:** Stage 0 — foundations (generative modeling objectives); Stage 3 — architectures
+- **Link:** https://arxiv.org/abs/2612.04985
+- **Why it matters:** A broad survey of quantization, which stores a model's weights and activations at lower numerical precision so it's cheaper to run, at some risk to quality. It covers number formats, optimization methods, systems, evaluation and applications in one place, which makes it a good reference. (via web search; page not fetched)
+- **Relates to:** Stage 0 — foundations (how numbers are represented); Stage 4 — efficiency
 
-### Language Model Circuits Use Fewer Neurons at Higher Learning Rates
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.05505
-- **Why it matters:** The paper finds that the number of neurons in a model's grammatical circuits falls roughly in inverse proportion to the training learning rate. It links a basic optimization hyperparameter to how compactly a network stores what it learns. (via web search; page not fetched)
-- **Relates to:** Stage 0 — foundations (gradient descent and learning rates); Stage 5 — interpretability
 
-### Distilling Model-Inherent Reasoning Circuit for Large Language Models
+### Architectural Limits on Working Memory Make LLMs More Human-Like
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.03091
-- **Why it matters:** The authors propose Reasoning Circuit Distillation, which trains a student model to match the teacher's internal reasoning circuits rather than just its output probabilities. It joins knowledge distillation with mechanistic interpretability. (via web search; page not fetched)
-- **Relates to:** Stage 4 — training & post-training (distillation); Stage 5 — interpretability
+- **Link:** https://arxiv.org/abs/2612.04579
+- **Why it matters:** The paper tests whether limiting a language model's working memory through its architecture makes its reading behaviour more like a human's. It's a cognitive-science view of how model design, not just data, shapes what a model does. (via web search; page not fetched)
+- **Relates to:** Stage 0 — foundations (recurrent memory vs. full context); Stage 1 — the Transformer (attention as unlimited memory)
 
-### Language models as blind estimators of real-world health data
+
+### From Intervention to Skill: Evolving Small–Large Language Model Collaboration (I2S)
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.02538
-- **Why it matters:** The paper tests 19 current model configurations from Anthropic, OpenAI and Google, plus 8 older models, on estimating health figures that no one has published. It also checks whether the models can judge their own uncertainty. It's a practical calibration test for anyone tempted to use LLMs as a stand-in for missing data. (via web search; page not fetched)
-- **Relates to:** Stage 7 — evaluation & limitations
+- **Link:** https://arxiv.org/abs/2612.05100
+- **Why it matters:** The authors introduce Intervention-to-Skill (I2S). When a large model steps in to help a small model, I2S turns that help into a reusable skill, so the small model needs the large one less over time. It's a practical pattern for cutting cost in agent systems. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency; Stage 7 — the engineered stack (agents)
+
+
+### Multilingual Bulls & Cows: Large Language Models Play Worse Than a Simple Algorithmic Policy
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.01210
+- **Why it matters:** In the code-breaking game Bulls & Cows, the authors find that no model, at any reasoning setting, played a single game without wasting information. A simple algorithm still beats them at this kind of step-by-step deduction. (via web search; page not fetched)
+- **Relates to:** Stage 7 — frontier systems (reasoning limits and evaluation)
 
 ---
 
 ## If you read one thing today
 
-Read the Hugging Face **Welcome Qwen 4** blog post (https://huggingface.co/blog/qwen4). It's a concrete, current model to anchor your Stage 0 reading. The n-gram embeddings link to classic count-based language models, the embedding layers link to word vectors, and the mixture-of-experts design previews Stage 3. If you have 10 more minutes, read the abstract of *Language Model Circuits Use Fewer Neurons at Higher Learning Rates* (https://arxiv.org/abs/2612.05505), a short look at how the learning rate shapes what a network learns.
+Read the abstract of *Architectural Limits on Working Memory Make LLMs More Human-Like* (https://arxiv.org/abs/2612.04579). It fits your Stage 0 work best, because it's about the same question that separates RNNs from Transformers: how much the model can remember while it reads. If you have 10 more minutes, skim the introduction of the quantization survey (https://arxiv.org/abs/2612.04985) to see why the way numbers are stored matters for running models cheaply.
 <!-- LATEST_DIGEST_END -->
       </script>
       <div class="dig-pane md" id="digpane" style="margin-top:18px"></div>

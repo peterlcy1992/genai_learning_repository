@@ -25,6 +25,38 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-05
+
+### Google releases MedGemma 2, an open health model built on Gemma 4
+- **Type:** model release
+- **Source:** https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/
+- **Why it matters:** Google released MedGemma 2 around Dec 4. It's a health-focused family built on Gemma 4, with a 26B mixture-of-experts version for hospital servers and a small E4B version that runs offline on phones and laptops. Unlike MedGemma 1 and 1.5, which mainly answered questions, it's built for tool calling, such as pulling authorized patient records and citing care guidelines. It uses the more restrictive Health AI Developer Foundations terms rather than Gemma 4's Apache 2.0, per secondary coverage. (via web search; page not fetched)
+- **Relates to:** Stage 6 — multimodality; Stage 7 — frontier systems (tool use and agents)
+
+### A Survey of Large Language Model Quantization: Representation, Optimization, System, Evaluation, Application and Frontier
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.04985
+- **Why it matters:** A broad survey of quantization, which stores a model's weights and activations at lower numerical precision so it's cheaper to run, at some risk to quality. It covers number formats, optimization methods, systems, evaluation and applications in one place, which makes it a good reference. (via web search; page not fetched)
+- **Relates to:** Stage 0 — foundations (how numbers are represented); Stage 4 — efficiency
+
+### Architectural Limits on Working Memory Make LLMs More Human-Like
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.04579
+- **Why it matters:** The paper tests whether limiting a language model's working memory through its architecture makes its reading behaviour more like a human's. It's a cognitive-science view of how model design, not just data, shapes what a model does. (via web search; page not fetched)
+- **Relates to:** Stage 0 — foundations (recurrent memory vs. full context); Stage 1 — the Transformer (attention as unlimited memory)
+
+### From Intervention to Skill: Evolving Small–Large Language Model Collaboration (I2S)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.05100
+- **Why it matters:** The authors introduce Intervention-to-Skill (I2S). When a large model steps in to help a small model, I2S turns that help into a reusable skill, so the small model needs the large one less over time. It's a practical pattern for cutting cost in agent systems. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency; Stage 7 — the engineered stack (agents)
+
+### Multilingual Bulls & Cows: Large Language Models Play Worse Than a Simple Algorithmic Policy
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.01210
+- **Why it matters:** In the code-breaking game Bulls & Cows, the authors find that no model, at any reasoning setting, played a single game without wasting information. A simple algorithm still beats them at this kind of step-by-step deduction. (via web search; page not fetched)
+- **Relates to:** Stage 7 — frontier systems (reasoning limits and evaluation)
+
 ## 2026-12-04
 
 ### Alibaba releases Qwen4-35B-A3B, the first open-weight Qwen4 model
