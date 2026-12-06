@@ -25,6 +25,39 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-06
+
+### Ai2 releases Molmo 3, open 4B and 8B vision-language models with 3D perception
+- **Type:** model release
+- **Source:** https://letsdatascience.com/news/ai2-releases-molmo-3-an-open-3d-grounding-vision-language-mo-16329f5f
+- **Why it matters:** Ai2 announced Molmo 3 around Dec 3. The 4B and 8B open-weight vision-language models add 3D perception, such as depth and surface-orientation estimation, segmentation and 3D bounding boxes, while keeping Molmo 2's image and video skills. Ai2 also points to weights, code and benchmarks, though sources disagree on whether all datasets and training code are out yet. The benchmark wins are Ai2's own. (via web search; page not fetched; secondary coverage, Ai2 blog not surfaced)
+- **Relates to:** Stage 6 — multimodality
+
+### Agentic Geometric Perception
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.06322
+- **Why it matters:** Instead of training a new vision model for each 3D or geometry task, a coding agent writes a custom program for each input by combining existing tools, spending test-time compute on the search. The authors (NVIDIA, KAIST and others) report it beats the strongest baseline in 15 of 16 settings across 12 tasks. It was the top Hugging Face daily paper on Dec 4–5. (via web search; page not fetched)
+- **Relates to:** Stage 6 — multimodality; Stage 7 — frontier systems (agents and test-time compute)
+
+### Lookahead Bias in Large Language Models: Measurement and Mitigation
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.05165
+- **Why it matters:** When an LLM is asked to "predict" past events, such as stock moves, it may already know the answer from its training data. The paper measures this lookahead bias in finance and proposes "entity neutering", where the model itself strips identifying details so it can't recognise what it is looking at. It's a useful warning about evaluating models on data that existed before their training cutoff. (via web search; page not fetched)
+- **Relates to:** Stage 2 — pretraining data (memorisation and contamination); Stage 7 — evaluation
+
+### Toward an Adaptive Optimizer for Generative Inference with Large Language Models
+- **Type:** paper (position paper)
+- **Source:** https://arxiv.org/abs/2612.05420
+- **Why it matters:** The authors argue that LLM serving systems should borrow an idea from databases: separate what a request needs (the logical plan) from how it is executed on hardware (the physical plan), so an optimizer can pick the cheapest way to run it. It's a framing piece rather than a result. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency (inference systems)
+
+### Large Language Models for Computational Social Science
+- **Type:** paper (review)
+- **Source:** https://arxiv.org/abs/2612.05848
+- **Why it matters:** A narrative review of how social scientists use LLMs: as simulated survey subjects, research assistants, hypothesis collaborators and judges of research quality. It's a good map of where LLMs are being trusted outside computer science and where the risks are. (via web search; page not fetched)
+- **Relates to:** Stage 7 — frontier systems (applications and evaluation)
+
+
 ## 2026-12-05
 
 ### Google releases MedGemma 2, an open health model built on Gemma 4

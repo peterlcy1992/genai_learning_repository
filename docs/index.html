@@ -318,56 +318,60 @@
         (always current at the link above), and your daily email always carries the latest.</p>
       <script type="text/markdown" id="latest-digest">
 <!-- LATEST_DIGEST_START -->
-# Daily GenAI digest — 2026-12-05
+# Daily GenAI digest — 2026-12-06
 
 **Your stage:** Stage 0 — Foundations: before the Transformer
-**Next action:** Spend 20 minutes on how recurrent networks (RNNs/LSTMs) carry a fixed-size "memory" from word to word, and why that memory fades over long sequences. Then read the abstract of *Architectural Limits on Working Memory Make LLMs More Human-Like* below. It asks whether giving models a limited memory on purpose makes them read more like people do, which is the trade-off the Transformer later removed. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
+**Next action:** Spend 20 minutes on the encoder–decoder (sequence-to-sequence) setup: an RNN reads the input into one fixed-size vector, and a second RNN writes the output from it. Write down in one sentence why squeezing a whole sentence into one vector is a bottleneck. That bottleneck is what attention, and later the Transformer, fixed. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
 
 ---
 
 ## Today's highlights
 
-Google released MedGemma 2, a Gemma 4-based health model that can call tools and has a small version that runs on a phone. Four arXiv papers fill out the day: a broad survey of quantization, a study of architectural memory limits and human-like reading, a method for turning a large model's help into reusable skills for a small model, and a game test where LLMs still lose to a simple algorithm. Nothing met the Frontier-log bar.
+Ai2 released Molmo 3, small open vision-language models that can now reason about depth and 3D space. The top Hugging Face paper, *Agentic Geometric Perception*, has a coding agent build a custom vision program for each input instead of training a new model. Three more arXiv papers cover lookahead bias in finance, a database-style optimizer for LLM serving, and LLMs in social science. Nothing met the Frontier-log bar.
 
-### Google releases MedGemma 2, an open health model built on Gemma 4
+### Ai2 releases Molmo 3, open 4B and 8B vision-language models with 3D perception
 - **Type:** model release
-- **Link:** https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/
-- **Why it matters:** Google released MedGemma 2 around Dec 4. It's a health-focused family built on Gemma 4, with a 26B mixture-of-experts version for hospital servers and a small E4B version that runs offline on phones and laptops. Unlike MedGemma 1 and 1.5, which mainly answered questions, it's built for tool calling, such as pulling authorized patient records and citing care guidelines. It uses the more restrictive Health AI Developer Foundations terms rather than Gemma 4's Apache 2.0, per secondary coverage. (via web search; page not fetched)
-- **Relates to:** Stage 6 — multimodality; Stage 7 — frontier systems (tool use and agents)
+- **Link:** https://letsdatascience.com/news/ai2-releases-molmo-3-an-open-3d-grounding-vision-language-mo-16329f5f
+- **Why it matters:** Ai2 announced Molmo 3 around Dec 3. The 4B and 8B open-weight vision-language models add 3D perception, such as depth and surface-orientation estimation, segmentation and 3D bounding boxes, while keeping Molmo 2's image and video skills. Ai2 also points to weights, code and benchmarks, though sources disagree on whether all datasets and training code are out yet. The benchmark wins are Ai2's own. (via web search; page not fetched; secondary coverage, Ai2 blog not surfaced)
+- **Relates to:** Stage 6 — multimodality
 
 
-### A Survey of Large Language Model Quantization: Representation, Optimization, System, Evaluation, Application and Frontier
+
+### Agentic Geometric Perception
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.04985
-- **Why it matters:** A broad survey of quantization, which stores a model's weights and activations at lower numerical precision so it's cheaper to run, at some risk to quality. It covers number formats, optimization methods, systems, evaluation and applications in one place, which makes it a good reference. (via web search; page not fetched)
-- **Relates to:** Stage 0 — foundations (how numbers are represented); Stage 4 — efficiency
+- **Link:** https://arxiv.org/abs/2612.06322
+- **Why it matters:** Instead of training a new vision model for each 3D or geometry task, a coding agent writes a custom program for each input by combining existing tools, spending test-time compute on the search. The authors (NVIDIA, KAIST and others) report it beats the strongest baseline in 15 of 16 settings across 12 tasks. It was the top Hugging Face daily paper on Dec 4–5. (via web search; page not fetched)
+- **Relates to:** Stage 6 — multimodality; Stage 7 — frontier systems (agents and test-time compute)
 
 
-### Architectural Limits on Working Memory Make LLMs More Human-Like
+
+### Lookahead Bias in Large Language Models: Measurement and Mitigation
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.04579
-- **Why it matters:** The paper tests whether limiting a language model's working memory through its architecture makes its reading behaviour more like a human's. It's a cognitive-science view of how model design, not just data, shapes what a model does. (via web search; page not fetched)
-- **Relates to:** Stage 0 — foundations (recurrent memory vs. full context); Stage 1 — the Transformer (attention as unlimited memory)
+- **Link:** https://arxiv.org/abs/2612.05165
+- **Why it matters:** When an LLM is asked to "predict" past events, such as stock moves, it may already know the answer from its training data. The paper measures this lookahead bias in finance and proposes "entity neutering", where the model itself strips identifying details so it can't recognise what it is looking at. It's a useful warning about evaluating models on data that existed before their training cutoff. (via web search; page not fetched)
+- **Relates to:** Stage 2 — pretraining data (memorisation and contamination); Stage 7 — evaluation
 
 
-### From Intervention to Skill: Evolving Small–Large Language Model Collaboration (I2S)
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.05100
-- **Why it matters:** The authors introduce Intervention-to-Skill (I2S). When a large model steps in to help a small model, I2S turns that help into a reusable skill, so the small model needs the large one less over time. It's a practical pattern for cutting cost in agent systems. (via web search; page not fetched)
-- **Relates to:** Stage 4 — efficiency; Stage 7 — the engineered stack (agents)
+
+### Toward an Adaptive Optimizer for Generative Inference with Large Language Models
+- **Type:** paper (position paper)
+- **Link:** https://arxiv.org/abs/2612.05420
+- **Why it matters:** The authors argue that LLM serving systems should borrow an idea from databases: separate what a request needs (the logical plan) from how it is executed on hardware (the physical plan), so an optimizer can pick the cheapest way to run it. It's a framing piece rather than a result. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency (inference systems)
 
 
-### Multilingual Bulls & Cows: Large Language Models Play Worse Than a Simple Algorithmic Policy
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.01210
-- **Why it matters:** In the code-breaking game Bulls & Cows, the authors find that no model, at any reasoning setting, played a single game without wasting information. A simple algorithm still beats them at this kind of step-by-step deduction. (via web search; page not fetched)
-- **Relates to:** Stage 7 — frontier systems (reasoning limits and evaluation)
+
+### Large Language Models for Computational Social Science
+- **Type:** paper (review)
+- **Link:** https://arxiv.org/abs/2612.05848
+- **Why it matters:** A narrative review of how social scientists use LLMs: as simulated survey subjects, research assistants, hypothesis collaborators and judges of research quality. It's a good map of where LLMs are being trusted outside computer science and where the risks are. (via web search; page not fetched)
+- **Relates to:** Stage 7 — frontier systems (applications and evaluation)
 
 ---
 
 ## If you read one thing today
 
-Read the abstract of *Architectural Limits on Working Memory Make LLMs More Human-Like* (https://arxiv.org/abs/2612.04579). It fits your Stage 0 work best, because it's about the same question that separates RNNs from Transformers: how much the model can remember while it reads. If you have 10 more minutes, skim the introduction of the quantization survey (https://arxiv.org/abs/2612.04985) to see why the way numbers are stored matters for running models cheaply.
+Read the abstract of *Lookahead Bias in Large Language Models* (https://arxiv.org/abs/2612.05165). It's the most approachable from Stage 0: it shows in plain terms that a model trained on a big snapshot of text already "knows" much of the past, so testing it on old events can be quietly unfair. That idea comes back in Stage 2 (pretraining data) and Stage 7 (evaluation).
 <!-- LATEST_DIGEST_END -->
       </script>
       <div class="dig-pane md" id="digpane" style="margin-top:18px"></div>
