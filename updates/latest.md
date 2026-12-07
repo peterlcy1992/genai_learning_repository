@@ -25,6 +25,39 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-07
+
+### MiniMax releases M4, a 2.74T-parameter MoE built for Huawei Ascend chips
+- **Type:** model release
+- **Source:** https://minimax.io/blog/m4
+- **Why it matters:** Around Dec 3, MiniMax released M4, a natively multimodal mixture-of-experts model with 2.74T total and about 66B active parameters per token and a 1M-token context, designed to run on Huawei Ascend hardware rather than Nvidia. Open weights are promised but not yet out; one independent index puts it level with Kimi K3.1 Pro, and MiniMax admits it trails closed models at software development. Most benchmark claims are MiniMax's own. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency (mixture-of-experts, hardware); Stage 7 — frontier systems
+
+### Sequence-Level Score Centering Stabilizes Off-Policy LLM Reinforcement Learning
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.02448
+- **Why it matters:** In RL post-training, the engine that generates rollouts and the engine that trains often compute slightly different probabilities, and that mismatch can destabilise training. The paper proposes SeqSC, which centres scores per sequence instead of per token, and reports accuracy gains of 6.6–14.6 points over token-level centering across fifteen mismatch settings for Seq-TIS, GSPO and TOPR. (via web search; page not fetched)
+- **Relates to:** Stage 5 — post-training (RL for reasoning)
+
+### Hyperparameter Transfer For Reinforcement Learning Post-Training
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.02728
+- **Why it matters:** Asks whether learning rates tuned on a small model carry over to bigger ones during RL post-training (GRPO, models up to 3.6B). A scaled parameterization made transfer noticeably more reliable than the standard one, which could make RL runs cheaper to tune. (via web search; page not fetched)
+- **Relates to:** Stage 5 — post-training (RL); Stage 2 — pretraining (scaling and µP-style transfer)
+
+### ReLPO: Resolution-Lifted Policy Optimization for RL Post-Training of Autoregressive–Diffusion Language Models
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.06768
+- **Why it matters:** RL methods like GRPO assume a model writes one token at a time, which doesn't fit diffusion or hybrid autoregressive–diffusion language models. ReLPO adapts policy optimization to them, and the authors report gains on all six diffusion and AR–diffusion backbones they tested under a single protocol. (via web search; page not fetched)
+- **Relates to:** Stage 5 — post-training (RL); Stage 7 — frontier systems (non-autoregressive LMs)
+
+### Nemotron-Cascade (NVIDIA) presented as a NeurIPS 2026 oral
+- **Type:** paper (conference oral)
+- **Source:** https://neurips.cc/virtual/2026/oral/155023
+- **Why it matters:** NVIDIA's Cascade RL recipe runs RL one domain at a time (SFT → RLHF → instruction-following RL → math RL → code RL → SWE RL) to build a model with both instruct and deep-thinking modes. It is an oral at NeurIPS this week (the preprint, arXiv 2512.13607, is from Dec 2025). A social-media aggregator claims it won a Best Paper award, but no official NeurIPS source confirms that. (via web search; page not fetched)
+- **Relates to:** Stage 5 — post-training (multi-stage RL pipelines)
+
+
 ## 2026-12-06
 
 ### Ai2 releases Molmo 3, open 4B and 8B vision-language models with 3D perception
