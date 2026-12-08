@@ -318,60 +318,56 @@
         (always current at the link above), and your daily email always carries the latest.</p>
       <script type="text/markdown" id="latest-digest">
 <!-- LATEST_DIGEST_START -->
-# Daily GenAI digest — 2026-12-07
+# Daily GenAI digest — 2026-12-08
 
 **Your stage:** Stage 0 — Foundations: before the Transformer
-**Next action:** Spend 20 minutes on gradient descent: take a one-parameter loss like (w − 3)², compute its derivative by hand, and do three update steps with learning rate 0.1 on paper. Notice how the learning rate decides whether you creep, converge or overshoot. Today's paper on hyperparameter transfer is about exactly that knob, at large scale. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
+**Next action:** Spend 20 minutes on why sequence models needed attention. Sketch an encoder–decoder RNN on paper: the encoder reads a sentence word by word into one fixed-size vector, and the decoder writes the output from that vector alone. Then ask what gets lost when the input is a 60-word sentence. That is the "information bottleneck" Bahdanau attention (2014) fixed. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
 
 ---
 
 ## Today's highlights
 
-MiniMax released M4, a 2.74-trillion-parameter mixture-of-experts model built to run on Huawei chips, with open weights promised later. Three new arXiv papers cover RL post-training: stabilising off-policy training, transferring learning rates from small to large models, and adapting RL to diffusion language models. NeurIPS is under way, and NVIDIA's Nemotron-Cascade, an RL-one-domain-at-a-time recipe, is an oral there. Nothing met the Frontier-log bar.
+Cohere released Transcribe 2 and a 450M Nano version, open-weight speech recognition models under Apache 2.0. DeepSeek signalled it may keep its most powerful future models closed for safety reasons. Three new arXiv papers cover faster mixture-of-experts serving, personalised agents that miss implied preference changes, and extending LLM reasoning to speech input. Nothing met the Frontier-log bar.
 
-### MiniMax releases M4, a 2.74T-parameter MoE built for Huawei Ascend chips
+### Cohere releases Transcribe 2 and Transcribe 2 Nano, open-weight speech recognition models
 - **Type:** model release
-- **Link:** https://minimax.io/blog/m4
-- **Why it matters:** Around Dec 3, MiniMax released M4, a natively multimodal mixture-of-experts model with 2.74T total and about 66B active parameters per token and a 1M-token context, designed to run on Huawei Ascend hardware rather than Nvidia. Open weights are promised but not yet out; one independent index puts it level with Kimi K3.1 Pro, and MiniMax admits it trails closed models at software development. Most benchmark claims are MiniMax's own. (via web search; page not fetched)
-- **Relates to:** Stage 4 — efficiency (mixture-of-experts, hardware); Stage 7 — frontier systems
+- **Link:** https://cohere.com/blog/transcribe-2
+- **Why it matters:** On Dec 7, Cohere released Transcribe 2 (2B parameters) and a 450M Nano version, speech-to-text models for 14 languages under Apache 2.0, with weights on Hugging Face. Cohere says Nano matches the original Transcribe at a quarter of the size and is small enough for laptops and phones. The accuracy and speed numbers are Cohere's own. (via web search; page not fetched)
+- **Relates to:** Stage 7 — frontier systems (multimodal and speech); Stage 4 — efficiency (small on-device models)
 
 
+### DeepSeek signals it may keep its most powerful future models closed, citing safety
+- **Type:** blog (industry news)
+- **Link:** https://scmp.com/tech/tech-trends/article/3376814/deepseek-may-keep-its-most-powerful-ai-models-closed-source-safety
+- **Why it matters:** Around Dec 4, DeepSeek said it may stop open-sourcing all of its models and may withhold systems judged too dangerous, citing risks such as cyberattacks. Secondary reports say it still describes itself as committed to open weights. DeepSeek is one of the biggest open-weight labs, so this is a notable shift in the open-versus-closed debate. (via web search; page not fetched)
+- **Relates to:** Stage 6 — alignment and safety (release policy); Stage 8 — staying current (open-weight ecosystem)
 
-### Sequence-Level Score Centering Stabilizes Off-Policy LLM Reinforcement Learning
+
+### Exploiting Learned Routing Patterns for Efficient Mixture-of-Experts Inference (ExpertScaler)
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.02448
-- **Why it matters:** In RL post-training, the engine that generates rollouts and the engine that trains often compute slightly different probabilities, and that mismatch can destabilise training. The paper proposes SeqSC, which centres scores per sequence instead of per token, and reports accuracy gains of 6.6–14.6 points over token-level centering across fifteen mismatch settings for Seq-TIS, GSPO and TOPR. (via web search; page not fetched)
-- **Relates to:** Stage 5 — post-training (RL for reasoning)
+- **Link:** https://arxiv.org/abs/2612.06435
+- **Why it matters:** In mixture-of-experts models, some experts get far more tokens than others, which creates serving bottlenecks. ExpertScaler tracks how busy each expert is and copies the persistently busy ones within a memory budget, without changing the model or its routing. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency (mixture-of-experts serving)
 
 
+### Why Personalized LLM Agents Fail at Implicit Preference Updates
+- **Type:** paper (NeurIPS 2026 workshop)
+- **Link:** https://arxiv.org/abs/2612.06323
+- **Why it matters:** Across nine models and 27,720 test items, assistants almost always follow a preference change when the user states it outright, but rarely notice one that is only implied by events. The models' written reasoning also often disagrees with the choice they finally make. (via web search; page not fetched)
+- **Relates to:** Stage 6 — alignment (personalization, faithfulness of reasoning); Stage 7 — agents
 
-### Hyperparameter Transfer For Reinforcement Learning Post-Training
+
+### Depth-Wise Reasoning Trajectory Alignment for Extending Large Language Models to Speech
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.02728
-- **Why it matters:** Asks whether learning rates tuned on a small model carry over to bigger ones during RL post-training (GRPO, models up to 3.6B). A scaled parameterization made transfer noticeably more reliable than the standard one, which could make RL runs cheaper to tune. (via web search; page not fetched)
-- **Relates to:** Stage 5 — post-training (RL); Stage 2 — pretraining (scaling and µP-style transfer)
-
-
-
-### ReLPO: Resolution-Lifted Policy Optimization for RL Post-Training of Autoregressive–Diffusion Language Models
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.06768
-- **Why it matters:** RL methods like GRPO assume a model writes one token at a time, which doesn't fit diffusion or hybrid autoregressive–diffusion language models. ReLPO adapts policy optimization to them, and the authors report gains on all six diffusion and AR–diffusion backbones they tested under a single protocol. (via web search; page not fetched)
-- **Relates to:** Stage 5 — post-training (RL); Stage 7 — frontier systems (non-autoregressive LMs)
-
-
-
-### Nemotron-Cascade (NVIDIA) presented as a NeurIPS 2026 oral
-- **Type:** paper (conference oral)
-- **Link:** https://neurips.cc/virtual/2026/oral/155023
-- **Why it matters:** NVIDIA's Cascade RL recipe runs RL one domain at a time (SFT → RLHF → instruction-following RL → math RL → code RL → SWE RL) to build a model with both instruct and deep-thinking modes. It is an oral at NeurIPS this week (the preprint, arXiv 2512.13607, is from Dec 2025). A social-media aggregator claims it won a Best Paper award, but no official NeurIPS source confirms that. (via web search; page not fetched)
-- **Relates to:** Stage 5 — post-training (multi-stage RL pipelines)
+- **Link:** https://arxiv.org/abs/2612.01443
+- **Why it matters:** When a text LLM is extended to accept speech, it tends to reason worse on spoken input. This paper narrows that gap by matching the speech model's layer-by-layer internal reasoning path to the text model's. (via web search; page not fetched)
+- **Relates to:** Stage 7 — frontier systems (multimodal and speech LMs)
 
 ---
 
 ## If you read one thing today
 
-Read the abstract of *Hyperparameter Transfer For Reinforcement Learning Post-Training* (https://arxiv.org/abs/2612.02728). It connects straight to today's Stage 0 exercise: the learning rate you tune by hand on a toy loss is the same knob that costs labs a lot of compute to tune on big models. The paper asks whether you can tune it once, small, and reuse it. You'll meet the RL side in Stage 5.
+Read the abstract of *Depth-Wise Reasoning Trajectory Alignment for Extending Large Language Models to Speech* (https://arxiv.org/abs/2612.01443). It is a modern version of the problem in today's Stage 0 exercise: information gets lost when it is forced through a narrow channel between two parts of a model. In seq2seq it was a single vector between encoder and decoder; here it is the gap between speech and text. Attention was the first big fix for that kind of problem.
 <!-- LATEST_DIGEST_END -->
       </script>
       <div class="dig-pane md" id="digpane" style="margin-top:18px"></div>
