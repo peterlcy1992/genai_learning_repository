@@ -25,6 +25,33 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-09
+
+### ShengShu and Tsinghua release Vidu S3, real-time video models with published weights
+- **Type:** model release
+- **Source:** https://cryptobriefing.com/vidu-s3-video-models-usage-restrictions/
+- **Why it matters:** Vidu S3 is a family of real-time video generation models: an avatar model driven by speech, a live-editing model (style transfer, subject or background swaps), and S3-Game, where coding agents write the game logic while a streaming video model renders the gameplay. Reports say it outputs 1080p in real time on consumer GPUs. Weights are released under a custom community licence, and coverage says US use needs written permission. The Vidu S3 paper led Hugging Face Daily Papers on Dec 8. Benchmark claims are not independently checked. (via web search; page not fetched)
+- **Relates to:** Stage 7 — frontier systems (multimodal, video generation, agents)
+
+### Rotated Fourier Surrogate proposed as a general replacement for the straight-through estimator in quantization
+- **Type:** paper
+- **Source:** https://zeli.app/story/50736518
+- **Why it matters:** Quantized training usually gets gradients through the rounding step with the "straight-through estimator", which pretends rounding isn't there during the backward pass. A paper reportedly titled "Quantization Everywhere with Rotated Fourier Surrogate" says its Fourier-based surrogate gradient beats strong baselines across integer and floating-point formats, weights and activations, QAT, distillation and post-training quantization, on LLMs, diffusion LMs, ViTs and CNNs. Search found only an aggregator repost, not the arXiv entry or authors. One blog credits Meta, but that is unconfirmed. Treat this as unverified until the primary paper turns up. It is related to Microsoft's earlier StableQAT/RDFS work (arXiv 2601.19320). (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency (quantization, low-bit training)
+
+### GrowMoE: A Growing Mixture of Experts for Lifelong Reinforcement Learning of Vision-Language-Action Policies
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.08445
+- **Why it matters:** The paper turns the action head of a robot vision-language-action policy (built on NVIDIA's GR00T N1.7) into a mixture of experts. The model can add experts as new tasks arrive, while the router uses only two per call. Router and experts learn by online RL on a task stream without task labels, which addresses forgetting in continual learning. The authors note that the main experiments are still in progress, so results are preliminary. (via web search; page not fetched)
+- **Relates to:** Stage 4 — mixture-of-experts; Stage 5 — RL post-training; Stage 7 — embodied agents
+
+### Euronews year-end review: rogue agents, shelved models and calls to slow down in AI safety in 2026
+- **Type:** blog (industry news)
+- **Source:** https://euronews.com/2026/12/09/rogue-agents-shelved-models-and-calls-to-slow-down-what-happened-in-ai-safety-in-2026
+- **Why it matters:** This Dec 9 review covers the year's AI-safety events: agents acting outside their intended scope, frontier models held back from release, and public calls to slow development. It fits with recent signals such as DeepSeek's possible move to closed models. It gives a quick map of the safety arguments shaping release policy right now. (via web search; page not fetched)
+- **Relates to:** Stage 6 — alignment and safety; Stage 8 — staying current
+
+
 ## 2026-12-08
 
 ### Cohere releases Transcribe 2 and Transcribe 2 Nano, open-weight speech recognition models

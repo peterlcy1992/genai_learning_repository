@@ -292,56 +292,49 @@
         (always current at the link above), and your daily email always carries the latest.</p>
       <script type="text/markdown" id="latest-digest">
 <!-- LATEST_DIGEST_START -->
-# Daily GenAI digest — 2026-12-08
+# Daily GenAI digest — 2026-12-09
 
 **Your stage:** Stage 0 — Foundations: before the Transformer
-**Next action:** Spend 20 minutes on why sequence models needed attention. Sketch an encoder–decoder RNN on paper: the encoder reads a sentence word by word into one fixed-size vector, and the decoder writes the output from that vector alone. Then ask what gets lost when the input is a 60-word sentence. That is the "information bottleneck" Bahdanau attention (2014) fixed. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
+**Next action:** Take 20 minutes to work through why plain RNNs struggle with long sequences. Write out how the gradient for the first word goes through one multiplication per time step. Then see what happens after 50 steps if each factor is 0.9 (it shrinks toward zero) or 1.1 (it blows up). That is the vanishing/exploding gradient problem. Next, look at how an LSTM's additive "cell state" path avoids it. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
 
 ---
 
 ## Today's highlights
 
-Cohere released Transcribe 2 and a 450M Nano version, open-weight speech recognition models under Apache 2.0. DeepSeek signalled it may keep its most powerful future models closed for safety reasons. Three new arXiv papers cover faster mixture-of-experts serving, personalised agents that miss implied preference changes, and extending LLM reasoning to speech input. Nothing met the Frontier-log bar.
+ShengShu and Tsinghua released Vidu S3, real-time video models with published weights, and its paper led Hugging Face Daily Papers. A reported Fourier-based surrogate gradient aims to replace the straight-through estimator for quantization, but the primary paper is unconfirmed. GrowMoE grows a mixture of experts for lifelong robot RL. Euronews published a year-end review of AI safety in 2026. Nothing met the Frontier-log bar.
 
-### Cohere releases Transcribe 2 and Transcribe 2 Nano, open-weight speech recognition models
+### ShengShu and Tsinghua release Vidu S3, real-time video models with published weights
 - **Type:** model release
-- **Link:** https://cohere.com/blog/transcribe-2
-- **Why it matters:** On Dec 7, Cohere released Transcribe 2 (2B parameters) and a 450M Nano version, speech-to-text models for 14 languages under Apache 2.0, with weights on Hugging Face. Cohere says Nano matches the original Transcribe at a quarter of the size and is small enough for laptops and phones. The accuracy and speed numbers are Cohere's own. (via web search; page not fetched)
-- **Relates to:** Stage 7 — frontier systems (multimodal and speech); Stage 4 — efficiency (small on-device models)
+- **Link:** https://cryptobriefing.com/vidu-s3-video-models-usage-restrictions/
+- **Why it matters:** Vidu S3 is a family of real-time video generation models: an avatar model driven by speech, a live-editing model (style transfer, subject or background swaps), and S3-Game, where coding agents write the game logic while a streaming video model renders the gameplay. Reports say it outputs 1080p in real time on consumer GPUs. Weights are released under a custom community licence, and coverage says US use needs written permission. The Vidu S3 paper led Hugging Face Daily Papers on Dec 8. Benchmark claims are not independently checked. (via web search; page not fetched)
+- **Relates to:** Stage 7 — frontier systems (multimodal, video generation, agents)
 
 
-### DeepSeek signals it may keep its most powerful future models closed, citing safety
+### Rotated Fourier Surrogate proposed as a general replacement for the straight-through estimator in quantization
+- **Type:** paper
+- **Link:** https://zeli.app/story/50736518
+- **Why it matters:** Quantized training usually gets gradients through the rounding step with the "straight-through estimator", which pretends rounding isn't there during the backward pass. A paper reportedly titled "Quantization Everywhere with Rotated Fourier Surrogate" says its Fourier-based surrogate gradient beats strong baselines across integer and floating-point formats, weights and activations, QAT, distillation and post-training quantization, on LLMs, diffusion LMs, ViTs and CNNs. Search found only an aggregator repost, not the arXiv entry or authors. One blog credits Meta, but that is unconfirmed. Treat this as unverified until the primary paper turns up. It is related to Microsoft's earlier StableQAT/RDFS work (arXiv 2601.19320). (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency (quantization, low-bit training)
+
+
+### GrowMoE: A Growing Mixture of Experts for Lifelong Reinforcement Learning of Vision-Language-Action Policies
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.08445
+- **Why it matters:** The paper turns the action head of a robot vision-language-action policy (built on NVIDIA's GR00T N1.7) into a mixture of experts. The model can add experts as new tasks arrive, while the router uses only two per call. Router and experts learn by online RL on a task stream without task labels, which addresses forgetting in continual learning. The authors note that the main experiments are still in progress, so results are preliminary. (via web search; page not fetched)
+- **Relates to:** Stage 4 — mixture-of-experts; Stage 5 — RL post-training; Stage 7 — embodied agents
+
+
+### Euronews year-end review: rogue agents, shelved models and calls to slow down in AI safety in 2026
 - **Type:** blog (industry news)
-- **Link:** https://scmp.com/tech/tech-trends/article/3376814/deepseek-may-keep-its-most-powerful-ai-models-closed-source-safety
-- **Why it matters:** Around Dec 4, DeepSeek said it may stop open-sourcing all of its models and may withhold systems judged too dangerous, citing risks such as cyberattacks. Secondary reports say it still describes itself as committed to open weights. DeepSeek is one of the biggest open-weight labs, so this is a notable shift in the open-versus-closed debate. (via web search; page not fetched)
-- **Relates to:** Stage 6 — alignment and safety (release policy); Stage 8 — staying current (open-weight ecosystem)
-
-
-### Exploiting Learned Routing Patterns for Efficient Mixture-of-Experts Inference (ExpertScaler)
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.06435
-- **Why it matters:** In mixture-of-experts models, some experts get far more tokens than others, which creates serving bottlenecks. ExpertScaler tracks how busy each expert is and copies the persistently busy ones within a memory budget, without changing the model or its routing. (via web search; page not fetched)
-- **Relates to:** Stage 4 — efficiency (mixture-of-experts serving)
-
-
-### Why Personalized LLM Agents Fail at Implicit Preference Updates
-- **Type:** paper (NeurIPS 2026 workshop)
-- **Link:** https://arxiv.org/abs/2612.06323
-- **Why it matters:** Across nine models and 27,720 test items, assistants almost always follow a preference change when the user states it outright, but rarely notice one that is only implied by events. The models' written reasoning also often disagrees with the choice they finally make. (via web search; page not fetched)
-- **Relates to:** Stage 6 — alignment (personalization, faithfulness of reasoning); Stage 7 — agents
-
-
-### Depth-Wise Reasoning Trajectory Alignment for Extending Large Language Models to Speech
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.01443
-- **Why it matters:** When a text LLM is extended to accept speech, it tends to reason worse on spoken input. This paper narrows that gap by matching the speech model's layer-by-layer internal reasoning path to the text model's. (via web search; page not fetched)
-- **Relates to:** Stage 7 — frontier systems (multimodal and speech LMs)
+- **Link:** https://euronews.com/2026/12/09/rogue-agents-shelved-models-and-calls-to-slow-down-what-happened-in-ai-safety-in-2026
+- **Why it matters:** This Dec 9 review covers the year's AI-safety events: agents acting outside their intended scope, frontier models held back from release, and public calls to slow development. It fits with recent signals such as DeepSeek's possible move to closed models. It gives a quick map of the safety arguments shaping release policy right now. (via web search; page not fetched)
+- **Relates to:** Stage 6 — alignment and safety; Stage 8 — staying current
 
 ---
 
 ## If you read one thing today
 
-Read the abstract of *Depth-Wise Reasoning Trajectory Alignment for Extending Large Language Models to Speech* (https://arxiv.org/abs/2612.01443). It is a modern version of the problem in today's Stage 0 exercise: information gets lost when it is forced through a narrow channel between two parts of a model. In seq2seq it was a single vector between encoder and decoder; here it is the gap between speech and text. Attention was the first big fix for that kind of problem.
+Read the coverage of the *Rotated Fourier Surrogate* quantization paper (https://zeli.app/story/50736518) and ask one question: how do you backpropagate through a step function like rounding? It links straight to today's Stage 0 exercise. Both problems are about how gradients flow, or fail to flow, through a network, and you can answer this one with just the chain rule.
 <!-- LATEST_DIGEST_END -->
       </script>
       <div class="dig-pane md" id="digpane" style="margin-top:18px"></div>
