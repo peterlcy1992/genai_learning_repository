@@ -25,6 +25,39 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-10
+
+### Scaling Looped Language Models: Regularization and Efficiency in Depth
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.13385
+- **Why it matters:** A looped model runs the same layers several times, so it gets more depth without adding parameters. This paper scales the idea up to a 700B-parameter mixture-of-experts model. It reports pass rates 8.5 to 20.9 points higher than the same model without looping, while generating 11–36% fewer tokens per rollout. If those results hold up, looping is a practical way to buy reasoning ability with depth rather than longer chains of thought. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency and architecture variants (recurrent depth, MoE); Stage 0 — recurrence
+
+### NVIDIA announces Nemotron 4, an open-weight model family (Ultra, Super, Lightning)
+- **Type:** model release (announcement)
+- **Source:** https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries
+- **Why it matters:** NVIDIA announced Nemotron 4, an open-weight family aimed at long-running coding and enterprise agents. Datasets and training support come from its "Nemotron Coalition", which includes Mistral, Perplexity, Nous Research and others. Coverage says Super comes first, in early 2027. One report puts it at about 422B total parameters with 24B active, and Ultra at about 2T, but neither figure is confirmed. NVIDIA claims up to 5x higher throughput but has not named the baseline it compared against. Exact licence terms and dates are not yet public. This was announced around Dec 1 and is logged now because partner launches followed on Dec 10. (via web search; page not fetched)
+- **Relates to:** Stage 7 — frontier systems (open-weight agentic models); Stage 4 — MoE efficiency
+
+### Training Language Models to Orchestrate Their Own Exploration
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.13552
+- **Why it matters:** The authors report that current LLMs are poor at directing their own chain-of-thought exploration: when to branch, backtrack or try something new. They also report that this does not improve as models get bigger. Their fix is to midtrain on synthetic rollouts that model good exploration, before RL. It suggests some reasoning weaknesses have to be targeted in training and won't disappear with scale. (via web search; page not fetched)
+- **Relates to:** Stage 5 — post-training for reasoning; Stage 3 — what scale does and doesn't fix
+
+### Can Language Models Learn from Failures Alone at Test Time? (CoRed)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.15433
+- **Why it matters:** The paper proposes Controlled Redistribution (CoRed), a test-time training method that learns only from failed attempts, with no successful example to imitate. Within a budget of 4,096 attempts on math problems, it helps Qwen3-4B-Instruct solve more problems than the frozen base model. This matters for hard problems where the model almost never succeeds, which is exactly where standard RL gets no reward signal. (via web search; page not fetched)
+- **Relates to:** Stage 5 — RL and learning signals; Stage 7 — test-time compute
+
+### Where, When, and How to Steer Diffusion Language Models
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.11158
+- **Why it matters:** Activation steering means nudging a model's hidden states along a chosen direction to change its behaviour, and it is well studied in autoregressive LLMs. This paper asks the same questions for diffusion language models, which generate by repeatedly denoising the whole sequence: which layers to steer, at which denoising steps, and with which method. As diffusion LMs gain ground, this is an early map of how to control them. (via web search; page not fetched)
+- **Relates to:** Stage 6 — generation beyond autoregression (diffusion LMs); Stage 5 — controllability
+
+
 ## 2026-12-09
 
 ### ShengShu and Tsinghua release Vidu S3, real-time video models with published weights

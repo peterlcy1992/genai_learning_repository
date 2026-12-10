@@ -292,49 +292,56 @@
         (always current at the link above), and your daily email always carries the latest.</p>
       <script type="text/markdown" id="latest-digest">
 <!-- LATEST_DIGEST_START -->
-# Daily GenAI digest — 2026-12-09
+# Daily GenAI digest — 2026-12-10
 
 **Your stage:** Stage 0 — Foundations: before the Transformer
-**Next action:** Take 20 minutes to work through why plain RNNs struggle with long sequences. Write out how the gradient for the first word goes through one multiplication per time step. Then see what happens after 50 steps if each factor is 0.9 (it shrinks toward zero) or 1.1 (it blows up). That is the vanishing/exploding gradient problem. Next, look at how an LSTM's additive "cell state" path avoids it. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
+**Next action:** Take 15 minutes on recurrence as depth, the Stage 0 idea behind today's top paper. In NumPy, make one random weight matrix `W` (8×8) and an input vector `x`. Apply `h = tanh(W @ h + x)` 1, 4 and 16 times and print `h` each time. Then compare that with 16 *different* random matrices applied once each. Count the parameters in each setup. A looped model is the first setup: more compute and more depth from the same weights. Write two sentences on how this compares with an RNN that reuses `W` across time steps instead of across layers. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
 
 ---
 
 ## Today's highlights
 
-ShengShu and Tsinghua released Vidu S3, real-time video models with published weights, and its paper led Hugging Face Daily Papers. A reported Fourier-based surrogate gradient aims to replace the straight-through estimator for quantization, but the primary paper is unconfirmed. GrowMoE grows a mixture of experts for lifelong robot RL. Euronews published a year-end review of AI safety in 2026. Nothing met the Frontier-log bar.
+A new paper scales "looped" (reused-layer) models to a 700B MoE and reports big pass-rate gains with fewer generated tokens. NVIDIA's Nemotron 4 open-weight family is announced, but the first model isn't due until early 2027. Two reasoning papers are about how models explore: one midtrains models to direct their own exploration, the other learns from failed attempts alone at test time. A fifth paper maps out how to steer diffusion language models. Nothing met the Frontier-log bar.
 
-### ShengShu and Tsinghua release Vidu S3, real-time video models with published weights
-- **Type:** model release
-- **Link:** https://cryptobriefing.com/vidu-s3-video-models-usage-restrictions/
-- **Why it matters:** Vidu S3 is a family of real-time video generation models: an avatar model driven by speech, a live-editing model (style transfer, subject or background swaps), and S3-Game, where coding agents write the game logic while a streaming video model renders the gameplay. Reports say it outputs 1080p in real time on consumer GPUs. Weights are released under a custom community licence, and coverage says US use needs written permission. The Vidu S3 paper led Hugging Face Daily Papers on Dec 8. Benchmark claims are not independently checked. (via web search; page not fetched)
-- **Relates to:** Stage 7 — frontier systems (multimodal, video generation, agents)
-
-
-### Rotated Fourier Surrogate proposed as a general replacement for the straight-through estimator in quantization
+### Scaling Looped Language Models: Regularization and Efficiency in Depth
 - **Type:** paper
-- **Link:** https://zeli.app/story/50736518
-- **Why it matters:** Quantized training usually gets gradients through the rounding step with the "straight-through estimator", which pretends rounding isn't there during the backward pass. A paper reportedly titled "Quantization Everywhere with Rotated Fourier Surrogate" says its Fourier-based surrogate gradient beats strong baselines across integer and floating-point formats, weights and activations, QAT, distillation and post-training quantization, on LLMs, diffusion LMs, ViTs and CNNs. Search found only an aggregator repost, not the arXiv entry or authors. One blog credits Meta, but that is unconfirmed. Treat this as unverified until the primary paper turns up. It is related to Microsoft's earlier StableQAT/RDFS work (arXiv 2601.19320). (via web search; page not fetched)
-- **Relates to:** Stage 4 — efficiency (quantization, low-bit training)
+- **Link:** https://arxiv.org/abs/2612.13385
+- **Why it matters:** A looped model runs the same layers several times, so it gets more depth without adding parameters. This paper scales the idea up to a 700B-parameter mixture-of-experts model. It reports pass rates 8.5 to 20.9 points higher than the same model without looping, while generating 11–36% fewer tokens per rollout. If those results hold up, looping is a practical way to buy reasoning ability with depth rather than longer chains of thought. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency and architecture variants (recurrent depth, MoE); Stage 0 — recurrence
 
 
-### GrowMoE: A Growing Mixture of Experts for Lifelong Reinforcement Learning of Vision-Language-Action Policies
+### NVIDIA announces Nemotron 4, an open-weight model family (Ultra, Super, Lightning)
+- **Type:** model release (announcement)
+- **Link:** https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries
+- **Why it matters:** NVIDIA announced Nemotron 4, an open-weight family aimed at long-running coding and enterprise agents. Datasets and training support come from its "Nemotron Coalition", which includes Mistral, Perplexity, Nous Research and others. Coverage says Super comes first, in early 2027. One report puts it at about 422B total parameters with 24B active, and Ultra at about 2T, but neither figure is confirmed. NVIDIA claims up to 5x higher throughput but has not named the baseline it compared against. Exact licence terms and dates are not yet public. This was announced around Dec 1 and is logged now because partner launches followed on Dec 10. (via web search; page not fetched)
+- **Relates to:** Stage 7 — frontier systems (open-weight agentic models); Stage 4 — MoE efficiency
+
+
+### Training Language Models to Orchestrate Their Own Exploration
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.08445
-- **Why it matters:** The paper turns the action head of a robot vision-language-action policy (built on NVIDIA's GR00T N1.7) into a mixture of experts. The model can add experts as new tasks arrive, while the router uses only two per call. Router and experts learn by online RL on a task stream without task labels, which addresses forgetting in continual learning. The authors note that the main experiments are still in progress, so results are preliminary. (via web search; page not fetched)
-- **Relates to:** Stage 4 — mixture-of-experts; Stage 5 — RL post-training; Stage 7 — embodied agents
+- **Link:** https://arxiv.org/abs/2612.13552
+- **Why it matters:** The authors report that current LLMs are poor at directing their own chain-of-thought exploration: when to branch, backtrack or try something new. They also report that this does not improve as models get bigger. Their fix is to midtrain on synthetic rollouts that model good exploration, before RL. It suggests some reasoning weaknesses have to be targeted in training and won't disappear with scale. (via web search; page not fetched)
+- **Relates to:** Stage 5 — post-training for reasoning; Stage 3 — what scale does and doesn't fix
 
 
-### Euronews year-end review: rogue agents, shelved models and calls to slow down in AI safety in 2026
-- **Type:** blog (industry news)
-- **Link:** https://euronews.com/2026/12/09/rogue-agents-shelved-models-and-calls-to-slow-down-what-happened-in-ai-safety-in-2026
-- **Why it matters:** This Dec 9 review covers the year's AI-safety events: agents acting outside their intended scope, frontier models held back from release, and public calls to slow development. It fits with recent signals such as DeepSeek's possible move to closed models. It gives a quick map of the safety arguments shaping release policy right now. (via web search; page not fetched)
-- **Relates to:** Stage 6 — alignment and safety; Stage 8 — staying current
+### Can Language Models Learn from Failures Alone at Test Time? (CoRed)
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.15433
+- **Why it matters:** The paper proposes Controlled Redistribution (CoRed), a test-time training method that learns only from failed attempts, with no successful example to imitate. Within a budget of 4,096 attempts on math problems, it helps Qwen3-4B-Instruct solve more problems than the frozen base model. This matters for hard problems where the model almost never succeeds, which is exactly where standard RL gets no reward signal. (via web search; page not fetched)
+- **Relates to:** Stage 5 — RL and learning signals; Stage 7 — test-time compute
+
+
+### Where, When, and How to Steer Diffusion Language Models
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.11158
+- **Why it matters:** Activation steering means nudging a model's hidden states along a chosen direction to change its behaviour, and it is well studied in autoregressive LLMs. This paper asks the same questions for diffusion language models, which generate by repeatedly denoising the whole sequence: which layers to steer, at which denoising steps, and with which method. As diffusion LMs gain ground, this is an early map of how to control them. (via web search; page not fetched)
+- **Relates to:** Stage 6 — generation beyond autoregression (diffusion LMs); Stage 5 — controllability
 
 ---
 
 ## If you read one thing today
 
-Read the coverage of the *Rotated Fourier Surrogate* quantization paper (https://zeli.app/story/50736518) and ask one question: how do you backpropagate through a step function like rounding? It links straight to today's Stage 0 exercise. Both problems are about how gradients flow, or fail to flow, through a network, and you can answer this one with just the chain rule.
+Read the abstract of *Scaling Looped Language Models* (https://arxiv.org/abs/2612.13385). It ties straight into Stage 0: a looped model is recurrence applied across depth instead of across time, the same weight-reuse trick an RNN uses. Do today's NumPy exercise first, and the paper's claim of more reasoning from the same parameters will be much easier to follow.
 <!-- LATEST_DIGEST_END -->
       </script>
       <div class="dig-pane md" id="digpane" style="margin-top:18px"></div>
