@@ -25,6 +25,39 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-11
+
+### Language Denoising Objectives Extend the Value of Limited Data
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.16107
+- **Why it matters:** When there isn't much unique data and you have to repeat it many times, plain next-token (causal) training starts to overfit. This study trains models from 15M to 1B parameters on up to 6B unique tokens. It finds that denoising objectives such as T5-style span corruption and a UL2-style mixture build up much less overfitting cost, and that they also beat causal LM in a math midtraining test on GSM8k, with the gap growing as data is repeated more. As the supply of fresh web text runs low, the choice of training objective becomes a way to get more out of the data you have. (via web search; page not fetched)
+- **Relates to:** Stage 3 — pretraining objectives and data-limited scaling; Stage 2 — encoder-decoder/T5-style objectives
+
+### OpenAI and Anthropic say AI-assisted research found weaknesses in internet cryptography
+- **Type:** blog (joint statement)
+- **Source:** https://openai.com/index/joint-statement-recent-advances-cryptography/
+- **Why it matters:** In a Dec 5 joint statement, the two labs said researchers at each company independently found mathematical weaknesses in some widely used cryptography while testing unreleased models. They say this is not an immediate threat and does not affect NIST's post-quantum standards. Even so, both are moving their own post-quantum migration up to the first half of 2027, adding safeguards against models helping with cryptographic attacks, and withholding details of the methods. It is one of the clearest public cases so far of frontier models producing a security-relevant research result, and of labs restricting disclosure because of it. (via web search; page not fetched)
+- **Relates to:** Stage 7 — frontier capabilities, safety and responsible disclosure
+
+### Google launches Nano Banana 3 image model with object-level editing and layers
+- **Type:** model release
+- **Source:** https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/
+- **Why it matters:** Released Dec 8 across the Gemini app, Search, Flow and the Gemini API, Nano Banana 3 lets you pick one object in an image and edit it while the rest of the scene stays the same. It can also split a flat image into layers (background, objects, text), generate layered SVGs, and upscale to 8K. Every image carries a SynthID watermark and C2PA credentials. Google's post gives no benchmarks or pricing. The direction is clear, though: image models are moving from one-shot generation toward controllable, structured editing. (via web search; page not fetched)
+- **Relates to:** Stage 6 — multimodal generation (image models, editing)
+
+### Into the Continuum: Efficient Semi-Continuous Diffusion LLMs (SC-dLLM)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.16310
+- **Why it matters:** The paper converts an already-pretrained autoregressive LLM into a model that generates block by block with continuous (rather than discrete-token) diffusion. The authors say it is the first such conversion that needs only a small amount of data. Converting existing LLMs, instead of training diffusion models from scratch, is becoming the cheap route to faster parallel decoding. (via web search; page not fetched)
+- **Relates to:** Stage 6 — generation beyond autoregression (diffusion LMs); Stage 4 — inference efficiency
+
+### CF-MoE: Decision-Aligned Credit Factorization for Mixture-of-Experts Agents
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.16587
+- **Why it matters:** When an RL-trained agent built on a mixture-of-experts model only gets reward at the end of a long task, it is hard to tell which experts deserve the credit. CF-MoE routes once per environment step instead of once per token and splits the credit accordingly. It is one more sign that MoE routing for agents is being designed around decisions rather than tokens. (via web search; page not fetched)
+- **Relates to:** Stage 4 — MoE; Stage 5 — RL credit assignment for agents
+
+
 ## 2026-12-10
 
 ### Scaling Looped Language Models: Regularization and Efficiency in Depth

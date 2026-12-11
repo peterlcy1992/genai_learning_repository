@@ -292,56 +292,56 @@
         (always current at the link above), and your daily email always carries the latest.</p>
       <script type="text/markdown" id="latest-digest">
 <!-- LATEST_DIGEST_START -->
-# Daily GenAI digest — 2026-12-10
+# Daily GenAI digest — 2026-12-11
 
 **Your stage:** Stage 0 — Foundations: before the Transformer
-**Next action:** Take 15 minutes on recurrence as depth, the Stage 0 idea behind today's top paper. In NumPy, make one random weight matrix `W` (8×8) and an input vector `x`. Apply `h = tanh(W @ h + x)` 1, 4 and 16 times and print `h` each time. Then compare that with 16 *different* random matrices applied once each. Count the parameters in each setup. A looped model is the first setup: more compute and more depth from the same weights. Write two sentences on how this compares with an RNN that reuses `W` across time steps instead of across layers. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
+**Next action:** Spend 15 minutes on overfitting, the Stage 0 idea behind today's top paper. Fit a degree-9 polynomial to 10 noisy points from `sin(x)` with NumPy, then refit on the same 10 points with small random noise added to `x` each time (a crude "data augmentation"). Compare the training error with the error on 100 fresh points. Write two sentences on why showing the model a slightly *different* version of the same data each pass helps it generalise. That is the intuition behind the denoising-objectives paper below. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
 
 ---
 
 ## Today's highlights
 
-A new paper scales "looped" (reused-layer) models to a 700B MoE and reports big pass-rate gains with fewer generated tokens. NVIDIA's Nemotron 4 open-weight family is announced, but the first model isn't due until early 2027. Two reasoning papers are about how models explore: one midtrains models to direct their own exploration, the other learns from failed attempts alone at test time. A fifth paper maps out how to steer diffusion language models. Nothing met the Frontier-log bar.
+A scaling study finds that denoising objectives (span corruption, mixture-of-denoisers) waste much less of a limited dataset than plain next-token training when the data has to be repeated. OpenAI and Anthropic jointly said that research with unreleased models turned up weaknesses in widely used cryptography, and both are speeding up their post-quantum migration. Google shipped Nano Banana 3, an image model built around object-level, layered editing. Two more papers cover converting autoregressive LLMs into continuous diffusion models and credit assignment for MoE agents. Nothing met the Frontier-log bar.
 
-### Scaling Looped Language Models: Regularization and Efficiency in Depth
+### Language Denoising Objectives Extend the Value of Limited Data
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.13385
-- **Why it matters:** A looped model runs the same layers several times, so it gets more depth without adding parameters. This paper scales the idea up to a 700B-parameter mixture-of-experts model. It reports pass rates 8.5 to 20.9 points higher than the same model without looping, while generating 11–36% fewer tokens per rollout. If those results hold up, looping is a practical way to buy reasoning ability with depth rather than longer chains of thought. (via web search; page not fetched)
-- **Relates to:** Stage 4 — efficiency and architecture variants (recurrent depth, MoE); Stage 0 — recurrence
+- **Link:** https://arxiv.org/abs/2612.16107
+- **Why it matters:** When there isn't much unique data and you have to repeat it many times, plain next-token (causal) training starts to overfit. This study trains models from 15M to 1B parameters on up to 6B unique tokens. It finds that denoising objectives such as T5-style span corruption and a UL2-style mixture build up much less overfitting cost, and that they also beat causal LM in a math midtraining test on GSM8k, with the gap growing as data is repeated more. As the supply of fresh web text runs low, the choice of training objective becomes a way to get more out of the data you have. (via web search; page not fetched)
+- **Relates to:** Stage 3 — pretraining objectives and data-limited scaling; Stage 2 — encoder-decoder/T5-style objectives
 
 
-### NVIDIA announces Nemotron 4, an open-weight model family (Ultra, Super, Lightning)
-- **Type:** model release (announcement)
-- **Link:** https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries
-- **Why it matters:** NVIDIA announced Nemotron 4, an open-weight family aimed at long-running coding and enterprise agents. Datasets and training support come from its "Nemotron Coalition", which includes Mistral, Perplexity, Nous Research and others. Coverage says Super comes first, in early 2027. One report puts it at about 422B total parameters with 24B active, and Ultra at about 2T, but neither figure is confirmed. NVIDIA claims up to 5x higher throughput but has not named the baseline it compared against. Exact licence terms and dates are not yet public. This was announced around Dec 1 and is logged now because partner launches followed on Dec 10. (via web search; page not fetched)
-- **Relates to:** Stage 7 — frontier systems (open-weight agentic models); Stage 4 — MoE efficiency
+### OpenAI and Anthropic say AI-assisted research found weaknesses in internet cryptography
+- **Type:** blog (joint statement)
+- **Link:** https://openai.com/index/joint-statement-recent-advances-cryptography/
+- **Why it matters:** In a Dec 5 joint statement, the two labs said researchers at each company independently found mathematical weaknesses in some widely used cryptography while testing unreleased models. They say this is not an immediate threat and does not affect NIST's post-quantum standards. Even so, both are moving their own post-quantum migration up to the first half of 2027, adding safeguards against models helping with cryptographic attacks, and withholding details of the methods. It is one of the clearest public cases so far of frontier models producing a security-relevant research result, and of labs restricting disclosure because of it. (via web search; page not fetched)
+- **Relates to:** Stage 7 — frontier capabilities, safety and responsible disclosure
 
 
-### Training Language Models to Orchestrate Their Own Exploration
+### Google launches Nano Banana 3 image model with object-level editing and layers
+- **Type:** model release
+- **Link:** https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/
+- **Why it matters:** Released Dec 8 across the Gemini app, Search, Flow and the Gemini API, Nano Banana 3 lets you pick one object in an image and edit it while the rest of the scene stays the same. It can also split a flat image into layers (background, objects, text), generate layered SVGs, and upscale to 8K. Every image carries a SynthID watermark and C2PA credentials. Google's post gives no benchmarks or pricing. The direction is clear, though: image models are moving from one-shot generation toward controllable, structured editing. (via web search; page not fetched)
+- **Relates to:** Stage 6 — multimodal generation (image models, editing)
+
+
+### Into the Continuum: Efficient Semi-Continuous Diffusion LLMs (SC-dLLM)
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.13552
-- **Why it matters:** The authors report that current LLMs are poor at directing their own chain-of-thought exploration: when to branch, backtrack or try something new. They also report that this does not improve as models get bigger. Their fix is to midtrain on synthetic rollouts that model good exploration, before RL. It suggests some reasoning weaknesses have to be targeted in training and won't disappear with scale. (via web search; page not fetched)
-- **Relates to:** Stage 5 — post-training for reasoning; Stage 3 — what scale does and doesn't fix
+- **Link:** https://arxiv.org/abs/2612.16310
+- **Why it matters:** The paper converts an already-pretrained autoregressive LLM into a model that generates block by block with continuous (rather than discrete-token) diffusion. The authors say it is the first such conversion that needs only a small amount of data. Converting existing LLMs, instead of training diffusion models from scratch, is becoming the cheap route to faster parallel decoding. (via web search; page not fetched)
+- **Relates to:** Stage 6 — generation beyond autoregression (diffusion LMs); Stage 4 — inference efficiency
 
 
-### Can Language Models Learn from Failures Alone at Test Time? (CoRed)
+### CF-MoE: Decision-Aligned Credit Factorization for Mixture-of-Experts Agents
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.15433
-- **Why it matters:** The paper proposes Controlled Redistribution (CoRed), a test-time training method that learns only from failed attempts, with no successful example to imitate. Within a budget of 4,096 attempts on math problems, it helps Qwen3-4B-Instruct solve more problems than the frozen base model. This matters for hard problems where the model almost never succeeds, which is exactly where standard RL gets no reward signal. (via web search; page not fetched)
-- **Relates to:** Stage 5 — RL and learning signals; Stage 7 — test-time compute
-
-
-### Where, When, and How to Steer Diffusion Language Models
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.11158
-- **Why it matters:** Activation steering means nudging a model's hidden states along a chosen direction to change its behaviour, and it is well studied in autoregressive LLMs. This paper asks the same questions for diffusion language models, which generate by repeatedly denoising the whole sequence: which layers to steer, at which denoising steps, and with which method. As diffusion LMs gain ground, this is an early map of how to control them. (via web search; page not fetched)
-- **Relates to:** Stage 6 — generation beyond autoregression (diffusion LMs); Stage 5 — controllability
+- **Link:** https://arxiv.org/abs/2612.16587
+- **Why it matters:** When an RL-trained agent built on a mixture-of-experts model only gets reward at the end of a long task, it is hard to tell which experts deserve the credit. CF-MoE routes once per environment step instead of once per token and splits the credit accordingly. It is one more sign that MoE routing for agents is being designed around decisions rather than tokens. (via web search; page not fetched)
+- **Relates to:** Stage 4 — MoE; Stage 5 — RL credit assignment for agents
 
 ---
 
 ## If you read one thing today
 
-Read the abstract of *Scaling Looped Language Models* (https://arxiv.org/abs/2612.13385). It ties straight into Stage 0: a looped model is recurrence applied across depth instead of across time, the same weight-reuse trick an RNN uses. Do today's NumPy exercise first, and the paper's claim of more reasoning from the same parameters will be much easier to follow.
+Read the abstract of *Language Denoising Objectives Extend the Value of Limited Data* (https://arxiv.org/abs/2612.16107). It connects a Stage 0 basic, overfitting when you reuse the same data, to a live question at the frontier: what to do once fresh text runs out. Do today's polynomial exercise first, and the paper's main claim will make sense straight away.
 <!-- LATEST_DIGEST_END -->
       </script>
       <div class="dig-pane md" id="digpane" style="margin-top:18px"></div>
