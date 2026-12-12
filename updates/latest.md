@@ -25,6 +25,45 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-12
+
+### OpenAI releases GPT-6.3 Astra with native audio/video input and a "persistent" mode
+- **Type:** model release
+- **Source:** https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html
+- **Why it matters:** OpenAI released GPT-6.3 Astra on Dec 11, a few weeks after GPT-6.2 Astra got a lukewarm reception. Coverage says it is the first Astra that takes audio and video in directly as tokens, instead of working from transcripts or still frames. OpenAI's own comparison puts one video-analysis task at $0.26, down from $5.11 on GPT-6.2 Astra. A new persistent mode in Codex and the API lets the model keep working until a task is done or a deadline you set. Altman said it is not a recursive-self-improvement model, and OpenAI says its risk levels are unchanged from the previous model. GitHub made it generally available in Copilot the same day. All benchmark claims so far are OpenAI's own. (via web search; page not fetched)
+- **Relates to:** Stage 6 — multimodal models; Stage 5 — long-running agents
+
+### The Shelf Life of LLM Findings
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.14811v1
+- **Why it matters:** Owen Queen and James Zou (Stanford) re-tested 50 widely cited findings about LLMs on 20 models. Secondary coverage reports that 44% of the findings no longer held and another 34% had weakened, usually within about 15 months. All nine reasoning findings had faded. Claims about sycophancy, deception and strategic behaviour were among the most likely to persist or grow stronger. The authors suggest reporting LLM results as observations about particular models at a particular time, not as general truths. That is a useful habit for anyone reading papers in this field. (via web search; page not fetched)
+- **Relates to:** Stage 8 — staying current (how to weigh research claims); Stage 7 — evaluation
+
+### LLM Evaluation Discrepancies and How to Prevent Them
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.11906
+- **Why it matters:** This paper looks at why the same model gets different benchmark scores from different sources, using 46,559 evaluation records, and suggests ways to prevent the mismatches. Taken together with the shelf-life paper, the advice is to look at the exact setup behind a leaderboard number before trusting it. (via web search; page not fetched)
+- **Relates to:** Stage 7 — evaluation and benchmarks
+
+### Anytime-Valid LLM Evaluation with Cost-Aware Adaptive Generation Depth
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.17256v1
+- **Why it matters:** With a fixed compute budget, should you test a model on more tasks, or sample more generations per task? This Dec 10 paper treats that as a statistical design problem and uses anytime-valid methods, so you can stop an evaluation early and still have valid confidence statements. As evaluating reasoning models gets more expensive, this matters more. (via web search; page not fetched)
+- **Relates to:** Stage 7 — evaluation; Stage 0 — statistics foundations
+
+### Meta releases Muse Ember 1.1, a cheaper subagent model for coding
+- **Type:** model release
+- **Source:** https://research.meta.ai/blog/muse-ember-1.1
+- **Why it matters:** Meta's update to its small agent model (logged Nov 9) is aimed at the many small subtasks that a larger planner such as Muse Wonder hands out. Meta reports Terminal-Bench 54.0, up from 41.9 for version 1.0, a 1M-token context and $0.07/$0.35 per million input/output tokens, about 30% cheaper than 1.0. It still trails Claude Haiku 5.5 on FrontierCode, and most of the numbers are Meta's own or from Artificial Analysis. (via web search; page not fetched)
+- **Relates to:** Stage 5 — agents (planner/worker setups); Stage 4 — cost and efficiency
+
+### Multiplicity Amnesia and Paralysis in LLM Data Agents
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.15333
+- **Why it matters:** LLM data-analysis agents that run many subgroup tests either lose track of how many hypotheses they have tested ("amnesia"), which inflates false discoveries, or freeze up ("paralysis"). The authors propose a ledger that keeps count of the hypotheses tested. It is a concrete example of an agent repeating a classic statistics mistake, the multiple-comparisons problem, at machine speed. (via web search; page not fetched)
+- **Relates to:** Stage 5 — agents; Stage 0 — statistics foundations
+
+
 ## 2026-12-11
 
 ### Language Denoising Objectives Extend the Value of Limited Data
