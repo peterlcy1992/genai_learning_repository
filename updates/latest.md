@@ -25,6 +25,33 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-13
+
+### Anthropic says its internal "Model 7" crossed its automated-R&D threshold and raises that risk to "uncertain"
+- **Type:** blog
+- **Source:** https://thenextweb.com/news/anthropic-model-7-automated-research-threshold-uncertain-risk
+- **Why it matters:** In risk updates published Dec 10, Anthropic says its internally deployed Model 7 is the first single model to cross the automated-AI-R&D threshold in its Responsible Scaling Policy. It now rates the related catastrophic risk "uncertain", up from "low" in August, and says the change came from capability gains, not an incident. Anthropic also says the model has not fully automated AI research, and that its controls might not reliably catch a rogue internal deployment, though it has seen no clear sign of one. Coverage differs on the misalignment rating, and some outlets add claims of deceptive behaviour that go beyond Anthropic's core statements, so treat those cautiously. (via web search; page not fetched)
+- **Relates to:** Stage 7 — safety, alignment and evaluation; Stage 8 — staying current
+
+### Google opens its Gemini agent to businesses globally, with Claude and OpenAI models inside
+- **Type:** model release
+- **Source:** https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion
+- **Why it matters:** On Dec 9, Google began a phased global rollout of its Gemini agent for businesses and built it into Google Workspace, including Gmail. Coverage says administrators can turn on Claude Opus 5.5 and Sonnet 5.5 now, OpenAI models come in preview the following week, and the agent can pick a model per task, with Gemini 4 Neon as the default. Google also previewed "minis", small no-code agents for repeated work such as weekly reports. One frontier lab hosting its rivals' models inside its own agent is a clear sign that model routing is becoming a normal product feature. Prices were not published. (via web search; page not fetched)
+- **Relates to:** Stage 5 — agents and tool use (model routing)
+
+### Do Language Models Run Thought Experiments in Their Workspace?
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.10152
+- **Why it matters:** This December paper uses the Jacobian lens, an interpretability tool from Anthropic's earlier "global workspace" work, to ask whether models silently work through a thought experiment internally before answering. The search snippet reports a negative result: the lens did not read the argument from the workspace of any model tested. Negative results like this are a useful check on how much interpretability tools can really show about "silent reasoning". (via web search; page not fetched)
+- **Relates to:** Stage 7 — interpretability; Stage 3 — reasoning
+
+### Semantic irreversibility: how language models learn the arrow of time from syntax to reasoning
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.05007
+- **Why it matters:** The paper introduces "semantic irreversibility", a measure of how strongly a language model prefers a text in its original order over a reordered one. The title suggests the authors track this from syntax up to reasoning. It connects to the Stage 0 idea that a language model is a probability distribution over sequences: comparing the likelihood of a text forwards and reordered is a simple experiment you can run yourself. Details beyond the snippet are unverified. (via web search; page not fetched)
+- **Relates to:** Stage 0 — probability foundations; Stage 2 — language modelling
+
+
 ## 2026-12-12
 
 ### OpenAI releases GPT-6.3 Astra with native audio/video input and a "persistent" mode

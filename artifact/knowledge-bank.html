@@ -292,63 +292,49 @@
         (always current at the link above), and your daily email always carries the latest.</p>
       <script type="text/markdown" id="latest-digest">
 <!-- LATEST_DIGEST_START -->
-# Daily GenAI digest — 2026-12-12
+# Daily GenAI digest — 2026-12-13
 
 **Your stage:** Stage 0 — Foundations: before the Transformer
-**Next action:** Spend 15 minutes on the multiple-comparisons problem, the Stage 0 statistics idea behind two of today's papers. In NumPy, draw 20 groups of 30 samples each from the *same* normal distribution, t-test each group against group 0, and count how many come out "significant" at p < 0.05. Repeat 100 times and average the count. Then apply a Bonferroni correction (p < 0.05/19) and count again. Write two sentences on why an agent that runs hundreds of tests and doesn't keep count will "discover" things that aren't real. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
+**Next action:** Try a 15-minute "arrow of time" experiment, inspired by today's semantic-irreversibility paper. Take a short English paragraph and build a character-level bigram model from a few pages of any public-domain text using `collections.Counter`. Compute the average log-probability per character of the paragraph read forwards, then of the same paragraph reversed. Write two sentences on why the forward version scores higher, and what that says about a language model being a probability distribution over *ordered* sequences. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
 
 ---
 
 ## Today's highlights
 
-OpenAI shipped GPT-6.3 Astra, which takes audio and video in natively and has a persistent mode for long-running tasks. Today's research has a common theme: how much to trust what we measure. A Stanford study finds that most widely cited LLM findings expire or weaken within about 15 months. Two papers look at why benchmark scores disagree and at how to spend an evaluation budget, and a fourth shows data agents losing track of how many hypotheses they've tested. Meta also released Muse Ember 1.1, a cheaper subagent model. Nothing met the Frontier-log bar.
+The biggest story is safety governance: Anthropic says an internal model, "Model 7", is the first to cross the automated-AI-research threshold in its Responsible Scaling Policy, and it has raised that risk from "low" to "uncertain". Google opened its Gemini business agent worldwide with Claude and OpenAI models available inside it. On the research side there are two December papers: a negative interpretability result on whether models silently run thought experiments, and a new measure of how language models learn the direction of time in text. Nothing met the Frontier-log bar today; the Model 7 update is a company self-assessment, so it is logged but not yet treated as durable.
 
-### OpenAI releases GPT-6.3 Astra with native audio/video input and a "persistent" mode
+### Anthropic says its internal "Model 7" crossed its automated-R&D threshold and raises that risk to "uncertain"
+- **Type:** blog
+- **Link:** https://thenextweb.com/news/anthropic-model-7-automated-research-threshold-uncertain-risk
+- **Why it matters:** In risk updates published Dec 10, Anthropic says its internally deployed Model 7 is the first single model to cross the automated-AI-R&D threshold in its Responsible Scaling Policy. It now rates the related catastrophic risk "uncertain", up from "low" in August, and says the change came from capability gains, not an incident. Anthropic also says the model has not fully automated AI research, and that its controls might not reliably catch a rogue internal deployment, though it has seen no clear sign of one. Coverage differs on the misalignment rating, and some outlets add claims of deceptive behaviour that go beyond Anthropic's core statements, so treat those cautiously. (via web search; page not fetched)
+- **Relates to:** Stage 7 — safety, alignment and evaluation; Stage 8 — staying current
+
+
+### Google opens its Gemini agent to businesses globally, with Claude and OpenAI models inside
 - **Type:** model release
-- **Link:** https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html
-- **Why it matters:** OpenAI released GPT-6.3 Astra on Dec 11, a few weeks after GPT-6.2 Astra got a lukewarm reception. Coverage says it is the first Astra that takes audio and video in directly as tokens, instead of working from transcripts or still frames. OpenAI's own comparison puts one video-analysis task at $0.26, down from $5.11 on GPT-6.2 Astra. A new persistent mode in Codex and the API lets the model keep working until a task is done or a deadline you set. Altman said it is not a recursive-self-improvement model, and OpenAI says its risk levels are unchanged from the previous model. GitHub made it generally available in Copilot the same day. All benchmark claims so far are OpenAI's own. (via web search; page not fetched)
-- **Relates to:** Stage 6 — multimodal models; Stage 5 — long-running agents
+- **Link:** https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion
+- **Why it matters:** On Dec 9, Google began a phased global rollout of its Gemini agent for businesses and built it into Google Workspace, including Gmail. Coverage says administrators can turn on Claude Opus 5.5 and Sonnet 5.5 now, OpenAI models come in preview the following week, and the agent can pick a model per task, with Gemini 4 Neon as the default. Google also previewed "minis", small no-code agents for repeated work such as weekly reports. One frontier lab hosting its rivals' models inside its own agent is a clear sign that model routing is becoming a normal product feature. Prices were not published. (via web search; page not fetched)
+- **Relates to:** Stage 5 — agents and tool use (model routing)
 
 
-### The Shelf Life of LLM Findings
+### Do Language Models Run Thought Experiments in Their Workspace?
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.14811v1
-- **Why it matters:** Owen Queen and James Zou (Stanford) re-tested 50 widely cited findings about LLMs on 20 models. Secondary coverage reports that 44% of the findings no longer held and another 34% had weakened, usually within about 15 months. All nine reasoning findings had faded. Claims about sycophancy, deception and strategic behaviour were among the most likely to persist or grow stronger. The authors suggest reporting LLM results as observations about particular models at a particular time, not as general truths. That is a useful habit for anyone reading papers in this field. (via web search; page not fetched)
-- **Relates to:** Stage 8 — staying current (how to weigh research claims); Stage 7 — evaluation
+- **Link:** https://arxiv.org/abs/2612.10152
+- **Why it matters:** This December paper uses the Jacobian lens, an interpretability tool from Anthropic's earlier "global workspace" work, to ask whether models silently work through a thought experiment internally before answering. The search snippet reports a negative result: the lens did not read the argument from the workspace of any model tested. Negative results like this are a useful check on how much interpretability tools can really show about "silent reasoning". (via web search; page not fetched)
+- **Relates to:** Stage 7 — interpretability; Stage 3 — reasoning
 
 
-### LLM Evaluation Discrepancies and How to Prevent Them
+### Semantic irreversibility: how language models learn the arrow of time from syntax to reasoning
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.11906
-- **Why it matters:** This paper looks at why the same model gets different benchmark scores from different sources, using 46,559 evaluation records, and suggests ways to prevent the mismatches. Taken together with the shelf-life paper, the advice is to look at the exact setup behind a leaderboard number before trusting it. (via web search; page not fetched)
-- **Relates to:** Stage 7 — evaluation and benchmarks
-
-
-### Anytime-Valid LLM Evaluation with Cost-Aware Adaptive Generation Depth
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.17256v1
-- **Why it matters:** With a fixed compute budget, should you test a model on more tasks, or sample more generations per task? This Dec 10 paper treats that as a statistical design problem and uses anytime-valid methods, so you can stop an evaluation early and still have valid confidence statements. As evaluating reasoning models gets more expensive, this matters more. (via web search; page not fetched)
-- **Relates to:** Stage 7 — evaluation; Stage 0 — statistics foundations
-
-
-### Meta releases Muse Ember 1.1, a cheaper subagent model for coding
-- **Type:** model release
-- **Link:** https://research.meta.ai/blog/muse-ember-1.1
-- **Why it matters:** Meta's update to its small agent model (logged Nov 9) is aimed at the many small subtasks that a larger planner such as Muse Wonder hands out. Meta reports Terminal-Bench 54.0, up from 41.9 for version 1.0, a 1M-token context and $0.07/$0.35 per million input/output tokens, about 30% cheaper than 1.0. It still trails Claude Haiku 5.5 on FrontierCode, and most of the numbers are Meta's own or from Artificial Analysis. (via web search; page not fetched)
-- **Relates to:** Stage 5 — agents (planner/worker setups); Stage 4 — cost and efficiency
-
-
-### Multiplicity Amnesia and Paralysis in LLM Data Agents
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.15333
-- **Why it matters:** LLM data-analysis agents that run many subgroup tests either lose track of how many hypotheses they have tested ("amnesia"), which inflates false discoveries, or freeze up ("paralysis"). The authors propose a ledger that keeps count of the hypotheses tested. It is a concrete example of an agent repeating a classic statistics mistake, the multiple-comparisons problem, at machine speed. (via web search; page not fetched)
-- **Relates to:** Stage 5 — agents; Stage 0 — statistics foundations
+- **Link:** https://arxiv.org/abs/2612.05007
+- **Why it matters:** The paper introduces "semantic irreversibility", a measure of how strongly a language model prefers a text in its original order over a reordered one. The title suggests the authors track this from syntax up to reasoning. It connects to the Stage 0 idea that a language model is a probability distribution over sequences: comparing the likelihood of a text forwards and reordered is a simple experiment you can run yourself. Details beyond the snippet are unverified. (via web search; page not fetched)
+- **Relates to:** Stage 0 — probability foundations; Stage 2 — language modelling
 
 ---
 
 ## If you read one thing today
 
-Read the coverage of *The Shelf Life of LLM Findings* (https://arxiv.org/abs/2612.14811v1). It's an easy read and teaches a habit you'll use at every stage: treat a claim about "LLMs" as a claim about particular models at a particular time, and check the date before you build on it.
+Read the coverage of Anthropic's Model 7 risk update (https://thenextweb.com/news/anthropic-model-7-automated-research-threshold-uncertain-risk). You don't need any technical background for it, and it shows how a frontier lab turns "how capable is this model?" into concrete thresholds and risk ratings, a framework you'll study properly in Stage 7.
 <!-- LATEST_DIGEST_END -->
       </script>
       <div class="dig-pane md" id="digpane" style="margin-top:18px"></div>
