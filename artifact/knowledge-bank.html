@@ -292,49 +292,49 @@
         (always current at the link above), and your daily email always carries the latest.</p>
       <script type="text/markdown" id="latest-digest">
 <!-- LATEST_DIGEST_START -->
-# Daily GenAI digest — 2026-12-13
+# Daily GenAI digest — 2026-12-14
 
 **Your stage:** Stage 0 — Foundations: before the Transformer
-**Next action:** Try a 15-minute "arrow of time" experiment, inspired by today's semantic-irreversibility paper. Take a short English paragraph and build a character-level bigram model from a few pages of any public-domain text using `collections.Counter`. Compute the average log-probability per character of the paragraph read forwards, then of the same paragraph reversed. Write two sentences on why the forward version scores higher, and what that says about a language model being a probability distribution over *ordered* sequences. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
+**Next action:** Do a 20-minute "teacher vs student" sketch inspired by today's Causal Self Forcing paper. Using your character-level bigram model from yesterday (or a fresh one built with `collections.Counter`), generate 200 characters one at a time by sampling from the next-character distribution. Then write three sentences on why generating left to right means each step can only use what came *before* it. That is the same autoregressive idea behind RNN language models in Stage 0 and every GPT model after them. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
 
 ---
 
 ## Today's highlights
 
-The biggest story is safety governance: Anthropic says an internal model, "Model 7", is the first to cross the automated-AI-research threshold in its Responsible Scaling Policy, and it has raised that risk from "low" to "uncertain". Google opened its Gemini business agent worldwide with Claude and OpenAI models available inside it. On the research side there are two December papers: a negative interpretability result on whether models silently run thought experiments, and a new measure of how language models learn the direction of time in text. Nothing met the Frontier-log bar today; the Model 7 update is a company self-assessment, so it is logged but not yet treated as durable.
+The biggest story is AI-for-maths: OpenAI posted twelve manuscripts, credited to an internal model, that claim proofs of the abc conjecture and the extended Riemann hypothesis. Some of the Lean proofs have passed an outside check, but none of it is peer-reviewed yet. On the research side, Microsoft's *Freehand* paper argues that with strong models, a minimal agent harness beats the detailed first-party ones. On governance, Dario Amodei sketched possible frontier-AI legislation with a 60–90-day "waiting period" brake. For your stage, a video-distillation paper is a good example of left-to-right (autoregressive) generation. Nothing met the Frontier-log bar today.
 
-### Anthropic says its internal "Model 7" crossed its automated-R&D threshold and raises that risk to "uncertain"
+### OpenAI posts 12 math manuscripts claiming proofs of the abc conjecture and the extended Riemann hypothesis
 - **Type:** blog
-- **Link:** https://thenextweb.com/news/anthropic-model-7-automated-research-threshold-uncertain-risk
-- **Why it matters:** In risk updates published Dec 10, Anthropic says its internally deployed Model 7 is the first single model to cross the automated-AI-R&D threshold in its Responsible Scaling Policy. It now rates the related catastrophic risk "uncertain", up from "low" in August, and says the change came from capability gains, not an incident. Anthropic also says the model has not fully automated AI research, and that its controls might not reliably catch a rogue internal deployment, though it has seen no clear sign of one. Coverage differs on the misalignment rating, and some outlets add claims of deceptive behaviour that go beyond Anthropic's core statements, so treat those cautiously. (via web search; page not fetched)
-- **Relates to:** Stage 7 — safety, alignment and evaluation; Stage 8 — staying current
+- **Link:** https://www.implicator.ai/openai-releases-twelve-manuscripts-claiming-solutions-long/
+- **Why it matters:** In a Dec 12 commit to its public math repository, OpenAI added twelve manuscripts, credited to an unnamed internal model, with Lean formalizations. They claim results on the abc conjecture, Schanuel's conjecture and the extended Riemann hypothesis. Coverage says MIT mathematician Andrew Sutherland checked the Lean proofs independently and the extended-Riemann one passed every test he ran. Only part of the work is formalized, though, and none of it is peer-reviewed. OpenAI's October batch had several manuscripts withdrawn or revised within days, and Lucas Alpöge announced Claude-aided abc results on Dec 7, so treat the claims as unverified. (via web search; page not fetched)
+- **Relates to:** Stage 7 — reasoning models and formal verification
 
 
-### Google opens its Gemini agent to businesses globally, with Claude and OpenAI models inside
-- **Type:** model release
-- **Link:** https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion
-- **Why it matters:** On Dec 9, Google began a phased global rollout of its Gemini agent for businesses and built it into Google Workspace, including Gmail. Coverage says administrators can turn on Claude Opus 5.5 and Sonnet 5.5 now, OpenAI models come in preview the following week, and the agent can pick a model per task, with Gemini 4 Neon as the default. Google also previewed "minis", small no-code agents for repeated work such as weekly reports. One frontier lab hosting its rivals' models inside its own agent is a clear sign that model routing is becoming a normal product feature. Prices were not published. (via web search; page not fetched)
-- **Relates to:** Stage 5 — agents and tool use (model routing)
-
-
-### Do Language Models Run Thought Experiments in Their Workspace?
+### Freehand: The Bitter Lesson Comes to Agent Harnesses
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.10152
-- **Why it matters:** This December paper uses the Jacobian lens, an interpretability tool from Anthropic's earlier "global workspace" work, to ask whether models silently work through a thought experiment internally before answering. The search snippet reports a negative result: the lens did not read the argument from the workspace of any model tested. Negative results like this are a useful check on how much interpretability tools can really show about "silent reasoning". (via web search; page not fetched)
-- **Relates to:** Stage 7 — interpretability; Stage 3 — reasoning
+- **Link:** https://arxiv.org/abs/2612.02442
+- **Why it matters:** This Microsoft-led paper (Zezi Zeng and 14 co-authors, code at github.com/microsoft/FreeHand) strips the agent harness down to one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time. Across 11 model-benchmark settings it reports beating the first-party harnesses by about 5.1 points on average at about 49% lower cost. With weaker models the result flips and the detailed preset harnesses win again. It's a clear, testable version of the "Bitter Lesson" argument: as models get stronger, hand-built scaffolding can start to hold them back. Only single-agent setups were tested. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents and tool use; Stage 3 — scale (the Bitter Lesson)
 
 
-### Semantic irreversibility: how language models learn the arrow of time from syntax to reasoning
+### Amodei outlines possible frontier-AI legislation with a 60–90-day "waiting period" brake
+- **Type:** blog
+- **Link:** https://thenewstack.io/amodei-frontier-ai-legislation/
+- **Why it matters:** In a roughly 4,000-word post (dated Nov 30 by one outlet, with coverage running into December), Dario Amodei sketched "an early outline of possible frontier AI legislation". Its main brake is a legally required 60–90-day waiting period before a new frontier model may help with research and development for the next one. He calls it a "control rod" on the AI automation loop. It builds on his September "We Must Pace the Frontier" essay and connects to this week's Model 7 risk update. A CivAI researcher argues the waiting period is too short. It is a proposal only, not law. (via web search; page not fetched)
+- **Relates to:** Stage 7 — safety and governance; Stage 8 — staying current
+
+
+### Causal Self Forcing: Causal Teachers Beat Bidirectional Teachers in Interactive Video Model Distillation
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.05007
-- **Why it matters:** The paper introduces "semantic irreversibility", a measure of how strongly a language model prefers a text in its original order over a reordered one. The title suggests the authors track this from syntax up to reasoning. It connects to the Stage 0 idea that a language model is a probability distribution over sequences: comparing the likelihood of a text forwards and reordered is a simple experiment you can run yourself. Details beyond the snippet are unverified. (via web search; page not fetched)
-- **Relates to:** Stage 0 — probability foundations; Stage 2 — language modelling
+- **Link:** https://alphaxiv.org/abs/2611.38678v1
+- **Why it matters:** This paper was trending on Hugging Face daily papers on Dec 12. It distills an interactive, frame-by-frame video generator from a causal (Diffusion-Forcing) teacher instead of a bidirectional teacher that looks at the whole clip. The listing reports 75.7 against 72.8 for the Self Forcing baseline. The broader point is that when a student model generates left to right, a teacher that also works left to right is a better fit, the same autoregressive idea behind language models. The arXiv ID and details come from an alphaXiv listing and are not confirmed on arxiv.org. (via web search; page not fetched)
+- **Relates to:** Stage 6 — diffusion and video generation; Stage 0 — autoregressive sequence models
 
 ---
 
 ## If you read one thing today
 
-Read the coverage of Anthropic's Model 7 risk update (https://thenextweb.com/news/anthropic-model-7-automated-research-threshold-uncertain-risk). You don't need any technical background for it, and it shows how a frontier lab turns "how capable is this model?" into concrete thresholds and risk ratings, a framework you'll study properly in Stage 7.
+Read the Freehand paper's abstract and project page (https://arxiv.org/abs/2612.02442). It's short and doesn't need much background. It makes Sutton's "Bitter Lesson" concrete: general methods that use more compute tend to beat hand-built cleverness, and here that shows up in today's agent tools. You'll see the same pattern again and again from Stage 3 onward.
 <!-- LATEST_DIGEST_END -->
       </script>
       <div class="dig-pane md" id="digpane" style="margin-top:18px"></div>
