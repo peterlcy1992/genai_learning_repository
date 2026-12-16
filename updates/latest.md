@@ -25,6 +25,39 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-16
+
+### What Does a Language Model Mean by "Almost Certain"? A Measurement Model for Verbal Uncertainty
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.19880
+- **Why it matters:** This paper (submitted Dec 12) treats the words a model uses to express confidence ("almost certain", "likely") as a communication channel and builds a measurement model for them. It separates three things: how well the words distinguish right from wrong answers, whether the overall confidence level is calibrated, and what probability each phrase actually maps to. Related earlier work found that models' "very likely" can mean something quite different from what a human means by it. It is a clean application of basic probability and calibration to how we read model outputs. (via web search; page not fetched)
+- **Relates to:** Stage 0 — probability and calibration; Stage 5 — honest, calibrated assistants
+
+### Can a Language Model Lose Its Global Workspace Without Changing Its Behavior?
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.15303
+- **Why it matters:** This paper (submitted Dec 9) builds on Anthropic's "global workspace" interpretability work and asks whether you can change a model's internals without changing what it says. An aggregator summary reports that only 3 of 36 open models (all Gemma base models) showed clear workspace signatures. Mild quantization and pruning barely changed outputs but still shifted workspace scores beyond measurement error, though none flipped the overall judgment. The lesson: identical behavior does not mean identical internals, which matters for interpretability and for compressing models. Details come from an aggregator page, not the arXiv abstract. (via web search; page not fetched)
+- **Relates to:** Stage 4 — quantization and efficiency; Stage 7 — interpretability and safety
+
+### Google starts a free rollout of its proactive Gemini agent for consumers
+- **Type:** model release
+- **Source:** https://unite.ai/google-begins-free-gemini-agent-rollout-in-four-countries
+- **Why it matters:** Unite.AI reports that on Dec 14 Google began a free, phased rollout of its Gemini agent in the US, Canada, Australia and South Korea, on mobile, web, macOS and Windows, with more markets in early 2027. Unlike a chatbot that waits for a question, it acts on its own: morning briefings, flagging schedule conflicts, unpaid invoices and urgent emails. Coverage says it can track up to five confirmed commitments at a time, users can mute topics or turn proactive updates off, and usage limits still apply. This is the consumer counterpart to the Workspace business agent logged Dec 9. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents and tool use
+
+### Kling 4.5 Preview generates up to 45 seconds of video with sound in one pass
+- **Type:** model release
+- **Source:** https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access
+- **Why it matters:** Kuaishou's Kling blog says the 4.5 Preview, available early to subscribers, can generate a single video of up to 45 seconds, up from 30 seconds in Kling 4.0. A press release (dated Dec 14) adds native sound, text-to-video and image-to-video, six aspect ratios, and a cheap 480p Draft Mode you can re-render at 1080p. Release dates differ slightly between sources. Longer single-pass clips mean the model has to keep characters and scenes consistent for longer, which is the hard part of video generation. (via web search; page not fetched)
+- **Relates to:** Stage 6 — multimodality and diffusion models
+
+### Apple Intelligence begins rolling out in China, with Alibaba's Qwen behind it
+- **Type:** model release
+- **Source:** https://scmp.com/tech/big-tech/article/3372831/apple-intelligence-roll-out-iphones-china-december-alibaba-backing
+- **Why it matters:** SCMP reported that Apple Intelligence would reach Chinese iPhones with the December iOS 27.3 update, with about 18 features including writing tools, live call and message translation, and visual intelligence. Alibaba's Qwen powers part of it, and Computerworld reports users can choose whether a request goes through Qwen and that Alibaba says it will not train on those requests. Dec 15 news digests say the rollout has now started, but I did not find an Apple announcement confirming it. It is a clear example of one platform using different foundation models in different regions to meet local rules. (via web search; page not fetched)
+- **Relates to:** Stage 7 — deployed systems and governance
+
+
 ## 2026-12-15
 
 ### DeepSeek releases V4.1-Flash-1214, trained on Nvidia and Huawei Ascend chips
