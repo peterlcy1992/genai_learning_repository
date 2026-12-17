@@ -25,6 +25,32 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-17
+
+### Anthropic Economic Index "Undercurrents": AI adds roughly 0.3–1 point a year to US productivity growth
+- **Type:** blog
+- **Source:** https://fourweekmba.com/ai-anthropic-ai-adds-0-3-to-1-point-a-year-to-us-productivity/
+- **Why it matters:** Anthropic's Dec 15 Economic Index report estimates AI has added about 0.3 to 1 percentage point a year to US labor productivity growth since 2025, with no visible effect on wages or unemployment so far. A naive cross-industry extrapolation (10 points more AI exposure linked to 2.4 points more productivity growth) would imply 4.4 points a year, which the report calls "hard to square" with other data, so it settles on the lower range. It is a good case study in why a regression slope should not be extrapolated blindly. Details come from secondary coverage, not Anthropic's own page. (via web search; page not fetched)
+- **Relates to:** Stage 0 — statistics and regression basics; Stage 7 — societal impact
+
+### OpenAI launches Skydive, a real-time voice agent that operates your Mac
+- **Type:** model release
+- **Source:** https://techstrong.ai/articles/openai-introduces-skydive-a-real-time-voice-agent-for-mac-desktops/
+- **Why it matters:** Launched Dec 14 in the ChatGPT macOS app for Pro and Business Premium users, Skydive watches the screen and clicks, types and switches apps on your behalf while you talk, and can start acting before you finish speaking. OpenAI's 17x/26x speed claims refer to reaction time to on-screen events, not total task time. It builds on OpenAI's October 2025 purchase of Sky. Reports on how much screen and audio data is retained conflict. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents, computer use and tool use
+
+### Hindsight Process Reward Modeling for Reinforcement Learning of Multi-turn LLM Agents
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.25436
+- **Why it matters:** Step-by-step rewards for agents are usually assigned while looking only at what happened so far. This paper argues they are more accurate when labeled with the whole trajectory in view, and proposes a Hindsight Process Reward Model (HPRM) whose scoring token at each step can read the entire trajectory. It tackles credit assignment, a core problem in RL: which of many steps actually caused success or failure. (via web search; page not fetched)
+- **Relates to:** Stage 5 — RL and reward models; Stage 7 — agents
+
+### Reasoning Geometry Guides Agentic Reinforcement Learning
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.24136
+- **Why it matters:** Another attack on agent credit assignment: this paper uses a geometric measure of the model's internal representations to decide how much credit each intermediate decision gets. Its method, GEMTA, reportedly beat both the base policy and outcome-only RL in all twelve evaluations. Together with HPRM above, it shows denser, smarter reward signals are a hot direction for training agents. (via web search; page not fetched)
+- **Relates to:** Stage 5 — RL for LLMs; Stage 7 — agents
+
 ## 2026-12-16
 
 ### What Does a Language Model Mean by "Almost Certain"? A Measurement Model for Verbal Uncertainty

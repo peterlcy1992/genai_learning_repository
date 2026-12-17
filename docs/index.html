@@ -318,56 +318,49 @@
         (always current at the link above), and your daily email always carries the latest.</p>
       <script type="text/markdown" id="latest-digest">
 <!-- LATEST_DIGEST_START -->
-# Daily GenAI digest — 2026-12-16
+# Daily GenAI digest — 2026-12-17
 
 **Your stage:** Stage 0 — Foundations: before the Transformer
-**Next action:** Do a 20-minute calibration exercise inspired by today's "Almost Certain" paper. Write 20 true/false trivia questions, answer each, and give a confidence from 50% to 100%. Group your answers into bins (50–60%, 60–70%, … 90–100%) and compute the fraction you actually got right in each bin. Plot stated confidence against accuracy: points on the diagonal mean you are calibrated. Then write two sentences on why a softmax output of 0.9 is not automatically a 90% chance of being right. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
+**Next action:** Do a 20-minute "don't over-extrapolate" exercise inspired by today's Anthropic productivity report. In Python, make 15 fake (x, y) points where y rises with x for x between 0 and 10 plus a little noise, fit a straight line with `numpy.polyfit`, and read off the slope. Now predict y at x = 40 and compare it with what a curve that levels off (e.g. y = 10·(1 − e^(−x/5))) would give. Write two sentences on why the report trusted a 0.3–1 point estimate over the 4.4 point extrapolation. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
 
 ---
 
 ## Today's highlights
 
-A quieter news day after last week's big launches. Two arXiv papers stand out: one measures what models really mean when they say "almost certain" (a direct fit for the probability work in your stage), and one asks whether compressing a model can change its internal "workspace" while leaving its outputs unchanged. On the product side, Google began a free rollout of its proactive Gemini agent, Kling's 4.5 Preview pushes single-pass AI video to 45 seconds, and Apple Intelligence is reported to be rolling out in China with Alibaba's Qwen behind it. Nothing met the Frontier-log bar today.
+A practical mix today. Anthropic's new Economic Index report estimates how much AI is really adding to US productivity (and explains why a tempting bigger number doesn't hold up). OpenAI's Skydive puts a fast, voice-driven computer-use agent on the Mac. Two new arXiv papers tackle the same core RL problem from different angles: giving agents better credit for each step of a long task. Nothing met the Frontier-log bar today.
 
-### What Does a Language Model Mean by "Almost Certain"? A Measurement Model for Verbal Uncertainty
+### Anthropic Economic Index "Undercurrents": AI adds roughly 0.3–1 point a year to US productivity growth
+- **Type:** blog
+- **Link:** https://fourweekmba.com/ai-anthropic-ai-adds-0-3-to-1-point-a-year-to-us-productivity/
+- **Why it matters:** Anthropic's Dec 15 Economic Index report estimates AI has added about 0.3 to 1 percentage point a year to US labor productivity growth since 2025, with no visible effect on wages or unemployment so far. A naive cross-industry extrapolation (10 points more AI exposure linked to 2.4 points more productivity growth) would imply 4.4 points a year, which the report calls "hard to square" with other data, so it settles on the lower range. It is a good case study in why a regression slope should not be extrapolated blindly. Details come from secondary coverage, not Anthropic's own page. (via web search; page not fetched)
+- **Relates to:** Stage 0 — statistics and regression basics; Stage 7 — societal impact
+
+
+### OpenAI launches Skydive, a real-time voice agent that operates your Mac
+- **Type:** model release
+- **Link:** https://techstrong.ai/articles/openai-introduces-skydive-a-real-time-voice-agent-for-mac-desktops/
+- **Why it matters:** Launched Dec 14 in the ChatGPT macOS app for Pro and Business Premium users, Skydive watches the screen and clicks, types and switches apps on your behalf while you talk, and can start acting before you finish speaking. OpenAI's 17x/26x speed claims refer to reaction time to on-screen events, not total task time. It builds on OpenAI's October 2025 purchase of Sky. Reports on how much screen and audio data is retained conflict. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents, computer use and tool use
+
+
+### Hindsight Process Reward Modeling for Reinforcement Learning of Multi-turn LLM Agents
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.19880
-- **Why it matters:** This paper (submitted Dec 12) treats the words a model uses to express confidence ("almost certain", "likely") as a communication channel and builds a measurement model for them. It separates three things: how well the words distinguish right from wrong answers, whether the overall confidence level is calibrated, and what probability each phrase actually maps to. Related earlier work found that models' "very likely" can mean something quite different from what a human means by it. It is a clean application of basic probability and calibration to how we read model outputs. (via web search; page not fetched)
-- **Relates to:** Stage 0 — probability and calibration; Stage 5 — honest, calibrated assistants
+- **Link:** https://arxiv.org/abs/2612.25436
+- **Why it matters:** Step-by-step rewards for agents are usually assigned while looking only at what happened so far. This paper argues they are more accurate when labeled with the whole trajectory in view, and proposes a Hindsight Process Reward Model (HPRM) whose scoring token at each step can read the entire trajectory. It tackles credit assignment, a core problem in RL: which of many steps actually caused success or failure. (via web search; page not fetched)
+- **Relates to:** Stage 5 — RL and reward models; Stage 7 — agents
 
 
-### Can a Language Model Lose Its Global Workspace Without Changing Its Behavior?
+### Reasoning Geometry Guides Agentic Reinforcement Learning
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.15303
-- **Why it matters:** This paper (submitted Dec 9) builds on Anthropic's "global workspace" interpretability work and asks whether you can change a model's internals without changing what it says. An aggregator summary reports that only 3 of 36 open models (all Gemma base models) showed clear workspace signatures. Mild quantization and pruning barely changed outputs but still shifted workspace scores beyond measurement error, though none flipped the overall judgment. The lesson: identical behavior does not mean identical internals, which matters for interpretability and for compressing models. Details come from an aggregator page, not the arXiv abstract. (via web search; page not fetched)
-- **Relates to:** Stage 4 — quantization and efficiency; Stage 7 — interpretability and safety
-
-
-### Google starts a free rollout of its proactive Gemini agent for consumers
-- **Type:** model release
-- **Link:** https://unite.ai/google-begins-free-gemini-agent-rollout-in-four-countries
-- **Why it matters:** Unite.AI reports that on Dec 14 Google began a free, phased rollout of its Gemini agent in the US, Canada, Australia and South Korea, on mobile, web, macOS and Windows, with more markets in early 2027. Unlike a chatbot that waits for a question, it acts on its own: morning briefings, flagging schedule conflicts, unpaid invoices and urgent emails. Coverage says it can track up to five confirmed commitments at a time, users can mute topics or turn proactive updates off, and usage limits still apply. This is the consumer counterpart to the Workspace business agent logged Dec 9. (via web search; page not fetched)
-- **Relates to:** Stage 7 — agents and tool use
-
-
-### Kling 4.5 Preview generates up to 45 seconds of video with sound in one pass
-- **Type:** model release
-- **Link:** https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access
-- **Why it matters:** Kuaishou's Kling blog says the 4.5 Preview, available early to subscribers, can generate a single video of up to 45 seconds, up from 30 seconds in Kling 4.0. A press release (dated Dec 14) adds native sound, text-to-video and image-to-video, six aspect ratios, and a cheap 480p Draft Mode you can re-render at 1080p. Release dates differ slightly between sources. Longer single-pass clips mean the model has to keep characters and scenes consistent for longer, which is the hard part of video generation. (via web search; page not fetched)
-- **Relates to:** Stage 6 — multimodality and diffusion models
-
-
-### Apple Intelligence begins rolling out in China, with Alibaba's Qwen behind it
-- **Type:** model release
-- **Link:** https://scmp.com/tech/big-tech/article/3372831/apple-intelligence-roll-out-iphones-china-december-alibaba-backing
-- **Why it matters:** SCMP reported that Apple Intelligence would reach Chinese iPhones with the December iOS 27.3 update, with about 18 features including writing tools, live call and message translation, and visual intelligence. Alibaba's Qwen powers part of it, and Computerworld reports users can choose whether a request goes through Qwen and that Alibaba says it will not train on those requests. Dec 15 news digests say the rollout has now started, but I did not find an Apple announcement confirming it. It is a clear example of one platform using different foundation models in different regions to meet local rules. (via web search; page not fetched)
-- **Relates to:** Stage 7 — deployed systems and governance
+- **Link:** https://arxiv.org/abs/2612.24136
+- **Why it matters:** Another attack on agent credit assignment: this paper uses a geometric measure of the model's internal representations to decide how much credit each intermediate decision gets. Its method, GEMTA, reportedly beat both the base policy and outcome-only RL in all twelve evaluations. Together with HPRM above, it shows denser, smarter reward signals are a hot direction for training agents. (via web search; page not fetched)
+- **Relates to:** Stage 5 — RL for LLMs; Stage 7 — agents
 
 ---
 
 ## If you read one thing today
 
-Read the abstract of *What Does a Language Model Mean by "Almost Certain"?* (https://arxiv.org/abs/2612.19880). It uses ideas you are revising in Stage 0 (probability, calibration, mapping words to numbers) to answer a practical question: when a model says it is confident, how much should you believe it? Pair it with the calibration exercise above.
+Read the coverage of Anthropic's "Undercurrents" report (https://fourweekmba.com/ai-anthropic-ai-adds-0-3-to-1-point-a-year-to-us-productivity/). It is a non-technical but very Stage 0 lesson: a regression slope fitted on today's data gave 4.4 points a year, and the authors chose not to believe it because it didn't fit other evidence. Pair it with the extrapolation exercise above.
 <!-- LATEST_DIGEST_END -->
       </script>
       <div class="dig-pane md" id="digpane" style="margin-top:18px"></div>
