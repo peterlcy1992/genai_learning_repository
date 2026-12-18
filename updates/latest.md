@@ -25,6 +25,32 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-18
+
+### Google DeepMind's Gemini Titanium: a frontier cyber-defense model offered only to vetted partners
+- **Type:** model release
+- **Source:** https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/
+- **Why it matters:** Announced Dec 16, Gemini Titanium is a model specialized for cyber defense: finding and patching vulnerabilities, penetration testing, reverse engineering and red teaming. It is not on a public endpoint; Google gives it only to vetted security partners. Secondary reports claim it found 5x more verified Chrome vulnerabilities than rival models, but those benchmark figures are not yet confirmed against Google's own page. It is a clear example of labs gating access for dual-use capabilities rather than releasing them openly. (via web search; page not fetched)
+- **Relates to:** Stage 7 — safety, deployment and specialized models
+
+### Gemini Live 1 and Gemini Live Duplex 1: Google's real-time voice models, including one that listens and talks at once
+- **Type:** model release
+- **Source:** https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/
+- **Why it matters:** Google released two voice models on Dec 16. Gemini Live Duplex 1 is "full-duplex": instead of taking turns, it processes three streams at once (the user's video, the user's audio and its own speech), so it can be interrupted and respond naturally. It is experimental, while Gemini Live 1 is the production model for voice agents and reportedly raised Tau-Bench 3.0 Voice task completion from 79.2% to 88.0%. Google also introduced a new audio-visual benchmark, LiveAV-Bench. (via web search; page not fetched)
+- **Relates to:** Stage 6 — multimodality; Stage 7 — agents
+
+### Physical Intelligence unveils π1, a robot foundation model with "action-native" pre-training
+- **Type:** model release
+- **Source:** https://fortune.com/2026/12/16/physical-intelligence-unveils-a-new-robot-brain-as-openais-skydive-fuels-talk-of-a-chatgpt-moment-for-robotics/
+- **Why it matters:** π1 is reportedly an 8B-parameter model trained jointly on language, images, video and robot actions from the start, rather than adding actions to an existing vision-language model afterward. The company reports robots holding a task for just under 7 minutes, compared with 39 seconds for its previous model. These are the company's own numbers, the demos used task-specific fine-tuning, and the weights stay private behind a partner API. (via web search; page not fetched)
+- **Relates to:** Stage 6 — multimodal and embodied models; Stage 2 — pre-training data choices
+
+### 360°-JEPA: Latent Prediction Is All You Need (arXiv 2612.22573)
+- **Type:** paper
+- **Source:** https://hyper.ai/en/papers/2612.22573
+- **Why it matters:** This paper adapts ordinary pretrained image encoders to 360° panorama images without any labels. It does so with a JEPA-style objective: the model predicts a slowly updated "teacher" copy's internal representations, not pixels, for the same physical viewing direction. The authors report the approach nearly closes the accuracy gap between upright and rotated panoramas on segmentation. It is a compact example of self-supervised learning by predicting representations instead of raw data. Details come from an aggregator page, not arxiv.org. (via web search; page not fetched)
+- **Relates to:** Stage 1 — representation learning and self-supervision; Stage 6 — vision
+
 ## 2026-12-17
 
 ### Anthropic Economic Index "Undercurrents": AI adds roughly 0.3–1 point a year to US productivity growth
