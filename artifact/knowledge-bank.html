@@ -292,49 +292,49 @@
         (always current at the link above), and your daily email always carries the latest.</p>
       <script type="text/markdown" id="latest-digest">
 <!-- LATEST_DIGEST_START -->
-# Daily GenAI digest — 2026-12-18
+# Daily GenAI digest — 2026-12-19
 
 **Your stage:** Stage 0 — Foundations: before the Transformer
-**Next action:** Spend 20 minutes on the core idea behind today's 360°-JEPA paper: learning by prediction. In Python, take a short sine wave plus a little noise, and fit a linear model (`numpy.linalg.lstsq`) that predicts each value from the previous 3 values. Then check the error on a held-out tail of the wave. Write two sentences on why "predict the next / the hidden part" is a way to learn without labels. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
+**Next action:** Spend 20 minutes on the "bottleneck" idea at the heart of Stage 0. In numpy, write one RNN step, `h = np.tanh(W_x @ x + W_h @ h)`, with a hidden size of 8, and run it over a 5-token sequence of random 4-dim vectors. Notice that everything the model knows about the sequence must squeeze into that single 8-number `h`. Write two sentences on why that is a problem for long inputs, and how attention (Bahdanau 2014) gets around it. That is the root of why today's 1M-token context windows are even possible. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
 
 ---
 
 ## Today's highlights
 
-A Google-heavy day. Google DeepMind put a dedicated cyber-defense model, Gemini Titanium, behind a vetting gate, and shipped two real-time voice models including a full-duplex one that can listen and talk at once. Physical Intelligence's π1 is a notable robotics model that treats robot actions as a first-class training modality. On the research side, 360°-JEPA is a neat, small example of self-supervised learning by predicting representations. Nothing met the Frontier-log bar today.
+Mistral opened its Mistral 5 family with two open-weight mixture-of-experts previews, both with 1M-token context. Thinking Machines finally put its real-time, listen-and-talk-at-once model Inkling Interaction in front of the public, a week after Google's similar Gemini Live Duplex 1. On the research side, WorldAtlas proposes a broad benchmark for world-generation models, and ESPA tackles running huge models privately on consumer devices. Nothing met the Frontier-log bar today.
 
-### Google DeepMind's Gemini Titanium: a frontier cyber-defense model offered only to vetted partners
+### Mistral releases Mistral 5 Flash and Mistral 5 Nano, open-weight MoE previews with 1M-token context
 - **Type:** model release
-- **Link:** https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/
-- **Why it matters:** Announced Dec 16, Gemini Titanium is a model specialized for cyber defense: finding and patching vulnerabilities, penetration testing, reverse engineering and red teaming. It is not on a public endpoint; Google gives it only to vetted security partners. Secondary reports claim it found 5x more verified Chrome vulnerabilities than rival models, but those benchmark figures are not yet confirmed against Google's own page. It is a clear example of labs gating access for dual-use capabilities rather than releasing them openly. (via web search; page not fetched)
-- **Relates to:** Stage 7 — safety, deployment and specialized models
+- **Link:** https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/
+- **Why it matters:** Released Dec 17 as open-weight previews built with Nvidia, both are mixture-of-experts models: Flash reportedly has 422B total parameters with about 24B active per token, and Nano 95B total with about 6.7B active (small enough for a single H100/H200). Both accept text and images and have a 1M-token context window. Mistral claims Flash scores 40.4 on the Artificial Analysis Intelligence Index, close to DeepSeek's latest; that is Mistral's own figure, not yet independently checked. The license is a modified MIT with a commercial-agreement clause for very large companies. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency and mixture-of-experts; Stage 3 — scale
 
 
-### Gemini Live 1 and Gemini Live Duplex 1: Google's real-time voice models, including one that listens and talks at once
+### Thinking Machines opens a limited preview of Inkling Interaction, its real-time voice/video model
 - **Type:** model release
-- **Link:** https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/
-- **Why it matters:** Google released two voice models on Dec 16. Gemini Live Duplex 1 is "full-duplex": instead of taking turns, it processes three streams at once (the user's video, the user's audio and its own speech), so it can be interrupted and respond naturally. It is experimental, while Gemini Live 1 is the production model for voice agents and reportedly raised Tau-Bench 3.0 Voice task completion from 79.2% to 88.0%. Google also introduced a new audio-visual benchmark, LiveAV-Bench. (via web search; page not fetched)
-- **Relates to:** Stage 6 — multimodality; Stage 7 — agents
+- **Link:** https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/
+- **Why it matters:** Mira Murati's Thinking Machines Lab released a free US web demo (6-minute sessions, 15 uses a day) of a model that handles voice, video and screen sharing and can listen and speak at the same time; developer API access is waitlisted. Reports put it at about 410B parameters. The company admits it often waits for the user to stop talking before acting and only samples video once a second. Together with Google's Gemini Live Duplex 1 this week, it shows "full-duplex" interaction becoming a competitive front. (via web search; page not fetched)
+- **Relates to:** Stage 6 — multimodality; Stage 7 — frontier systems
 
 
-### Physical Intelligence unveils π1, a robot foundation model with "action-native" pre-training
-- **Type:** model release
-- **Link:** https://fortune.com/2026/12/16/physical-intelligence-unveils-a-new-robot-brain-as-openais-skydive-fuels-talk-of-a-chatgpt-moment-for-robotics/
-- **Why it matters:** π1 is reportedly an 8B-parameter model trained jointly on language, images, video and robot actions from the start, rather than adding actions to an existing vision-language model afterward. The company reports robots holding a task for just under 7 minutes, compared with 39 seconds for its previous model. These are the company's own numbers, the demos used task-specific fine-tuning, and the weights stay private behind a partner API. (via web search; page not fetched)
-- **Relates to:** Stage 6 — multimodal and embodied models; Stage 2 — pre-training data choices
-
-
-### 360°-JEPA: Latent Prediction Is All You Need (arXiv 2612.22573)
+### WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence (arXiv 2612.29238)
 - **Type:** paper
-- **Link:** https://hyper.ai/en/papers/2612.22573
-- **Why it matters:** This paper adapts ordinary pretrained image encoders to 360° panorama images without any labels. It does so with a JEPA-style objective: the model predicts a slowly updated "teacher" copy's internal representations, not pixels, for the same physical viewing direction. The authors report the approach nearly closes the accuracy gap between upright and rotated panoramas on segmentation. It is a compact example of self-supervised learning by predicting representations instead of raw data. Details come from an aggregator page, not arxiv.org. (via web search; page not fetched)
-- **Relates to:** Stage 1 — representation learning and self-supervision; Stage 6 — vision
+- **Link:** https://huggingface.co/papers/2612.29238
+- **Why it matters:** A benchmark for "world models" (video models that generate an explorable, consistent world). It bundles 5,000 image-conditioned world specifications plus memory-test inputs and reference videos, and scores models on quality, consistency, physical plausibility, controllability and long-term memory. It was near the top of Hugging Face's daily papers. Useful as a map of what "good" means for world models, which are a fast-growing area. (via web search; page not fetched)
+- **Relates to:** Stage 6 — generation beyond text; Stage 7 — evaluation
+
+
+### ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices (arXiv 2612.29160)
+- **Type:** paper
+- **Link:** https://trendoday.com/hugging-face/papers/2612.29160-espa-an-efficient-and-secure-personal-assistant-powered-by
+- **Why it matters:** ESPA aims to run very large language models locally on consumer hardware by jointly optimizing memory, computation and context handling, while keeping personal data private through sandboxed access. It ranked about #2 on Hugging Face daily papers on Dec 18. Details come from an aggregator snippet, not the paper itself, so treat the "trillion-parameter on consumer devices" claim cautiously until read. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency and inference; Stage 7 — deployment
 
 ---
 
 ## If you read one thing today
 
-Read Google's Gemini Live Duplex 1 post (https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/). Even at Stage 0 it is approachable: it explains in plain terms why turn-taking voice assistants feel stiff and what changes when a model processes several input and output streams at the same time. Keep the question "what is the model predicting, from what?" in mind as you read; it links straight to today's exercise.
+Read TechCrunch's Mistral 5 piece (https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/). The "422B total, 24B active" numbers are a concrete way to meet mixture-of-experts long before Stage 4: only a small slice of the network runs for each token. Keep it filed as a preview of where today's RNN-bottleneck exercise eventually leads.
 <!-- LATEST_DIGEST_END -->
       </script>
       <div class="dig-pane md" id="digpane" style="margin-top:18px"></div>
