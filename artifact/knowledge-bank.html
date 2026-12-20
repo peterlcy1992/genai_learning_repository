@@ -292,49 +292,42 @@
         (always current at the link above), and your daily email always carries the latest.</p>
       <script type="text/markdown" id="latest-digest">
 <!-- LATEST_DIGEST_START -->
-# Daily GenAI digest — 2026-12-19
+# Daily GenAI digest — 2026-12-20
 
 **Your stage:** Stage 0 — Foundations: before the Transformer
-**Next action:** Spend 20 minutes on the "bottleneck" idea at the heart of Stage 0. In numpy, write one RNN step, `h = np.tanh(W_x @ x + W_h @ h)`, with a hidden size of 8, and run it over a 5-token sequence of random 4-dim vectors. Notice that everything the model knows about the sequence must squeeze into that single 8-number `h`. Write two sentences on why that is a problem for long inputs, and how attention (Bahdanau 2014) gets around it. That is the root of why today's 1M-token context windows are even possible. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
+**Next action:** Today, take 20 minutes to build a feel for embeddings. In numpy, make a tiny vocabulary of 6 words and give each a random 4-dim vector. Write `cosine(a, b) = a·b / (|a||b|)` and print the 6×6 similarity matrix. Then nudge "cat" and "dog" closer by hand and watch their score rise. In two sentences, write down why "meaning as a point in space" lets a model generalize. Google's EmbeddingGemma for Biomedicine (below) is the same idea, scaled up to put X-rays, clinical notes and gene profiles in one space. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
 
 ---
 
 ## Today's highlights
 
-Mistral opened its Mistral 5 family with two open-weight mixture-of-experts previews, both with 1M-token context. Thinking Machines finally put its real-time, listen-and-talk-at-once model Inkling Interaction in front of the public, a week after Google's similar Gemini Live Duplex 1. On the research side, WorldAtlas proposes a broad benchmark for world-generation models, and ESPA tackles running huge models privately on consumer devices. Nothing met the Frontier-log bar today.
+A quieter, science-flavoured day. Anthropic published Claude Conjectures, hundreds of agent-generated biology hypotheses, and is paying outside labs to test them. Google released an open biomedical embedding model that maps several kinds of data into one space. The top Hugging Face paper, AASIST4, finds that data beats architecture in speech-deepfake detection. Nothing met the Frontier-log bar today.
 
-### Mistral releases Mistral 5 Flash and Mistral 5 Nano, open-weight MoE previews with 1M-token context
+### Anthropic releases Claude Conjectures, a catalog of AI-generated biology hypotheses with up to $100M in grants to test them
+- **Type:** blog
+- **Link:** https://letsdatascience.com/news/anthropic-releases-claude-conjectures-catalog-with-up-to-100-5ac7bf0c
+- **Why it matters:** Released Dec 17, the public catalog holds several hundred molecular-biology and genomics hypotheses. Teams of Claude agents mined public genomic data for about two months, and human scientists then refined the leads. Anthropic will fund academic and nonprofit labs (reportedly $120K cash plus $100K in Claude credits per hypothesis) to test them, including ones that turn out to be wrong. It reports early lab support for four. This tests "AI as scientist" with real experiments rather than benchmarks. (via web search; page not fetched; Anthropic's own announcement not located)
+- **Relates to:** Stage 7 — agents and frontier applications
+
+
+### Google releases EmbeddingGemma for Biomedicine, an open multimodal embedding model
 - **Type:** model release
-- **Link:** https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/
-- **Why it matters:** Released Dec 17 as open-weight previews built with Nvidia, both are mixture-of-experts models: Flash reportedly has 422B total parameters with about 24B active per token, and Nano 95B total with about 6.7B active (small enough for a single H100/H200). Both accept text and images and have a 1M-token context window. Mistral claims Flash scores 40.4 on the Artificial Analysis Intelligence Index, close to DeepSeek's latest; that is Mistral's own figure, not yet independently checked. The license is a modified MIT with a commercial-agreement clause for very large companies. (via web search; page not fetched)
-- **Relates to:** Stage 4 — efficiency and mixture-of-experts; Stage 3 — scale
+- **Link:** https://www.digit.in/news/general/google-unveils-embeddinggemma-for-biomedicine-ai-model-that-can-scan-hundreds-of-x-rays-to-detect-diseases-in-seconds.html
+- **Why it matters:** Reported Dec 18. It is a small open model that maps medical images, clinical text and single-cell gene-expression profiles into one shared embedding space, and it can run fully offline on hospital hardware. Google claims it beats existing models on 32 of 33 biomedical benchmarks (Google's own figure). It is a clear, concrete example of embeddings and contrastive multimodal alignment. (via web search; page not fetched)
+- **Relates to:** Stage 6 — multimodality; Stage 2 — embeddings/representations
 
 
-### Thinking Machines opens a limited preview of Inkling Interaction, its real-time voice/video model
-- **Type:** model release
-- **Link:** https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/
-- **Why it matters:** Mira Murati's Thinking Machines Lab released a free US web demo (6-minute sessions, 15 uses a day) of a model that handles voice, video and screen sharing and can listen and speak at the same time; developer API access is waitlisted. Reports put it at about 410B parameters. The company admits it often waits for the user to stop talking before acting and only samples video once a second. Together with Google's Gemini Live Duplex 1 this week, it shows "full-duplex" interaction becoming a competitive front. (via web search; page not fetched)
-- **Relates to:** Stage 6 — multimodality; Stage 7 — frontier systems
-
-
-### WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence (arXiv 2612.29238)
+### AASIST4: a large-scale study of speech deepfake detection
 - **Type:** paper
-- **Link:** https://huggingface.co/papers/2612.29238
-- **Why it matters:** A benchmark for "world models" (video models that generate an explorable, consistent world). It bundles 5,000 image-conditioned world specifications plus memory-test inputs and reference videos, and scores models on quality, consistency, physical plausibility, controllability and long-term memory. It was near the top of Hugging Face's daily papers. Useful as a map of what "good" means for world models, which are a fast-growing area. (via web search; page not fetched)
-- **Relates to:** Stage 6 — generation beyond text; Stage 7 — evaluation
-
-
-### ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices (arXiv 2612.29160)
-- **Type:** paper
-- **Link:** https://trendoday.com/hugging-face/papers/2612.29160-espa-an-efficient-and-secure-personal-assistant-powered-by
-- **Why it matters:** ESPA aims to run very large language models locally on consumer hardware by jointly optimizing memory, computation and context handling, while keeping personal data private through sandboxed access. It ranked about #2 on Hugging Face daily papers on Dec 18. Details come from an aggregator snippet, not the paper itself, so treat the "trillion-parameter on consumer devices" claim cautiously until read. (via web search; page not fetched)
-- **Relates to:** Stage 4 — efficiency and inference; Stage 7 — deployment
+- **Link:** https://letsdatascience.com/news/aasist4-speech-deepfake-detector-cuts-pooled-error-fourfold-afee6189
+- **Why it matters:** This was the top Hugging Face daily paper on Dec 19. AASIST4 pairs a W2V-BERT 2.0 front-end with a scaled AASIST back-end and was trained on about 26K hours of audio from 42 corpora in more than 40 languages. Coverage reports a pooled error rate of 4.05% across 15 benchmarks, against 16.3% for the best released detector. The ablations say training data, not architecture, explains most of the gap. Code is reportedly open. These figures come from secondary coverage. (via web search; page not fetched)
+- **Relates to:** Stage 6 — audio/multimodal; Stage 7 — safety and misuse
 
 ---
 
 ## If you read one thing today
 
-Read TechCrunch's Mistral 5 piece (https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/). The "422B total, 24B active" numbers are a concrete way to meet mixture-of-experts long before Stage 4: only a small slice of the network runs for each token. Keep it filed as a preview of where today's RNN-bottleneck exercise eventually leads.
+Read the AASIST4 coverage (https://letsdatascience.com/news/aasist4-speech-deepfake-detector-cuts-pooled-error-fourfold-afee6189). Its central finding, that training data rather than architecture explains most of the gap, is a lesson that recurs at every stage of this plan. It is also easy to follow from Stage 0. Then come back to the embedding exercise above.
 <!-- LATEST_DIGEST_END -->
       </script>
       <div class="dig-pane md" id="digpane" style="margin-top:18px"></div>

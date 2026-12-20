@@ -25,6 +25,26 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-20
+
+### Anthropic releases Claude Conjectures, a catalog of AI-generated biology hypotheses with up to $100M in grants to test them
+- **Type:** blog
+- **Source:** https://letsdatascience.com/news/anthropic-releases-claude-conjectures-catalog-with-up-to-100-5ac7bf0c
+- **Why it matters:** Released Dec 17, the public catalog holds several hundred molecular-biology and genomics hypotheses. Teams of Claude agents mined public genomic data for about two months, and human scientists then refined the leads. Anthropic will fund academic and nonprofit labs (reportedly $120K cash plus $100K in Claude credits per hypothesis) to test them, including ones that turn out to be wrong. It reports early lab support for four. This tests "AI as scientist" with real experiments rather than benchmarks. (via web search; page not fetched; Anthropic's own announcement not located)
+- **Relates to:** Stage 7 — agents and frontier applications
+
+### Google releases EmbeddingGemma for Biomedicine, an open multimodal embedding model
+- **Type:** model release
+- **Source:** https://www.digit.in/news/general/google-unveils-embeddinggemma-for-biomedicine-ai-model-that-can-scan-hundreds-of-x-rays-to-detect-diseases-in-seconds.html
+- **Why it matters:** Reported Dec 18. It is a small open model that maps medical images, clinical text and single-cell gene-expression profiles into one shared embedding space, and it can run fully offline on hospital hardware. Google claims it beats existing models on 32 of 33 biomedical benchmarks (Google's own figure). It is a clear, concrete example of embeddings and contrastive multimodal alignment. (via web search; page not fetched)
+- **Relates to:** Stage 6 — multimodality; Stage 2 — embeddings/representations
+
+### AASIST4: a large-scale study of speech deepfake detection
+- **Type:** paper
+- **Source:** https://letsdatascience.com/news/aasist4-speech-deepfake-detector-cuts-pooled-error-fourfold-afee6189
+- **Why it matters:** This was the top Hugging Face daily paper on Dec 19. AASIST4 pairs a W2V-BERT 2.0 front-end with a scaled AASIST back-end and was trained on about 26K hours of audio from 42 corpora in more than 40 languages. Coverage reports a pooled error rate of 4.05% across 15 benchmarks, against 16.3% for the best released detector. The ablations say training data, not architecture, explains most of the gap. Code is reportedly open. These figures come from secondary coverage. (via web search; page not fetched)
+- **Relates to:** Stage 6 — audio/multimodal; Stage 7 — safety and misuse
+
 ## 2026-12-19
 
 ### Mistral releases Mistral 5 Flash and Mistral 5 Nano, open-weight MoE previews with 1M-token context
