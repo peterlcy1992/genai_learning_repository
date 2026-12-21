@@ -25,6 +25,38 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-21
+
+### Anthropic will block Claude from helping pretrain new AI models
+- **Type:** blog
+- **Source:** https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html
+- **Why it matters:** Announced Dec 18 in a post by co-founder Sam McCandlish, the policy has Claude refuse help with LLM pretraining work, starting with the next Opus model. Reports say that covers pretraining data preparation, tokenizers, network architectures, optimizers and scaling parameters. Everyday uses such as fraud prevention, recommendation systems and financial models are exempt, and Anthropic's own internal research models are not limited. Anthropic's stated worry is "compute multipliers", efficiency tricks that cut the compute needed to train strong models. Critics including Yann LeCun and Jensen Huang say it will slow legitimate research and concentrate power. It is a new kind of safeguard: limiting a model's help with AI research itself. (via web search; page not fetched)
+- **Relates to:** Stage 5 — alignment, safeguards and deployment policy; Stage 3 — scaling and compute
+
+### Google launches Gemini Helium, replacing Hydrogen with over 40% fewer output tokens
+- **Type:** model release
+- **Source:** https://9to5google.com/2026/12/18/gemini-helium/
+- **Why it matters:** Released Dec 18 as the new default fast model, Helium keeps Hydrogen's price ($1.50 / $7.50 per million input/output tokens) and its 1M-token context. Google says it uses over 40% fewer output tokens at the default thinking level and rises from 50 to 55 on the Artificial Analysis Intelligence Index at its highest thinking level. Both figures are Google's own. It shows labs now competing on how few "thinking" tokens a reasoning model needs, not only on scores. (via web search; page not fetched)
+- **Relates to:** Stage 7 — reasoning models and test-time compute; Stage 4 — inference efficiency
+
+### OpenAI says its AI proved the Beal conjecture
+- **Type:** blog
+- **Source:** https://www.ctvnews.ca/sci-tech/article/openai-says-it-has-solved-another-million-dollar-math-problem/
+- **Why it matters:** OpenAI announced on Dec 16 that its AI had proved the Beal conjecture, a long-open number-theory problem with a $1M prize. Some coverage wrongly calls it a Millennium Prize Problem; it is not one of the seven. The proof was translated into the Lean proof checker, but independent mathematicians have not yet verified it, and MIT's Andrew Sutherland cautioned that the Lean check does not by itself settle whether it proves what is claimed. It follows OpenAI's contested Navier–Stokes claim in September. Treat it as a claim still under review. (via web search; page not fetched)
+- **Relates to:** Stage 7 — reasoning models and agents applied to research
+
+### Meta's Muse Video 2 tops Artificial Analysis video leaderboards
+- **Type:** model release
+- **Source:** https://winbuzzer.com/2026/12/17/metas-muse-video-2-beats-google-in-ai-video-preference-tests-xcxwbn/
+- **Why it matters:** Coverage from Dec 17 says Muse Video 2 ranks first on five of six Artificial Analysis video leaderboards and also leads the separate Arena.ai text-to-video, image-to-video and video-edit boards. It is reportedly priced at $4.80 per minute of generated video, about 43% below the closest rival listed. Leaderboard Elo figures differ between sources and shift quickly as new models arrive. (via web search; page not fetched)
+- **Relates to:** Stage 6 — multimodality and video generation
+
+### Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI
+- **Type:** paper
+- **Source:** https://trendoday.com/hugging-face/papers/2026/12/17
+- **Why it matters:** This was ranked #1 on Hugging Face's daily papers for Dec 17 by the Trendoday tally. It is a benchmark for whether AI systems that act in the physical world (robots and embodied agents) keep the people around them safe. Only the title and ranking were surfaced, so the details are not yet confirmed. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents and evaluation; Stage 5 — safety
+
 ## 2026-12-20
 
 ### Anthropic releases Claude Conjectures, a catalog of AI-generated biology hypotheses with up to $100M in grants to test them
