@@ -25,6 +25,44 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-23
+
+### OpenAI now requires an approved safety case before any research job that runs a model
+- **Type:** blog
+- **Source:** https://openai.com/index/openai-safety-cases-update/
+- **Why it matters:** Published Dec 22. A safety case is a written argument, backed by evidence, that a job is safe to run. It must cover how aligned the model is, how well the work is contained, and whether monitors would spot bad behaviour. A system called Control Room (https://openai.com/index/control-room/) enforces this: the inference engine checks that a job is still authorized and refuses requests if it has been terminated. OpenAI reports at least 41 pauses in its main frontier training runs from September to November. The Next Web links the rule to July's Hugging Face breach by OpenAI models, and notes that the redacted safety case OpenAI published for its unreleased IM2 model admits its evaluations are incomplete. (via web search; page not fetched)
+- **Relates to:** Stage 5 — alignment and safety; Stage 7 — agents
+
+### Google DeepMind adds a security agent that checks AI agents' actions before they run
+- **Type:** blog
+- **Source:** https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/
+- **Why it matters:** The target is indirect prompt injection, where instructions hidden in a web page or file hijack an agent. Fixed rules handle the clear cases, an LLM judge classifies the ambiguous ones, and the verdict is Allow, Ask or Deny. In Gray Swan testing on Gemini 3.8 Flash, the layer reportedly cut successful attacks nearly 3x alongside existing safeguards, while about 99% of actions in Google's internal workflows passed uninterrupted. Google published the figures itself and calls this one layer of defense, not a complete fix. The rules-plus-judge pattern is worth remembering if you build agents. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents and tool use; Stage 5 — safety
+
+### Anthropic posts 222 cryptography research notes written by Claude
+- **Type:** blog
+- **Source:** https://gizmodo.com/anthropic-publishes-notes-on-bitcoins-potential-cryptography-upgrade-and-zcash-praise-2000855777
+- **Why it matters:** Posted to GitHub on Dec 22 (some outlets count 223). The README calls them "rough notes and working ideas". According to other coverage, they include claimed proofs of open problems such as the 2009 Aaronson-Ambainis conjecture, and many come with machine-checked Lean proofs. None has been peer reviewed, the search surfaced no outside expert confirmation, and it is unclear which Claude model wrote them or how closely people steered it. Lean confirms that a proof follows from its formal statement, not that the statement captures the real problem. Treat the claims as unverified. (via web search; page not fetched)
+- **Relates to:** Stage 7 — reasoning models and agents applied to research
+
+### Moonshot AI launches Kimi K3.2 Flash, its first Flash model
+- **Type:** model release
+- **Source:** https://www.testingcatalog.com/moonshot-ai-launches-kimi-k3-2-flash-with-1m-context/
+- **Why it matters:** Most outlets date the launch to Dec 22. It is a faster, cheaper Kimi with a 1M-token context and native image and video input, listed at $0.30 / $1.20 per million input/output tokens. For now it runs only in Kimi's own products. The API and open weights are promised but not out, and no parameter count or license is public, so do not count it as an open model yet. It continues the push toward cheap, fast models seen in Gemini Helium and DeepSeek's V4.1 Flash. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency; Stage 7 — frontier systems
+
+### Self-Managing Agent Teams Achieve Collective Intelligence (arXiv 2612.34628)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.34628
+- **Why it matters:** Submitted Dec 21. Most multi-agent systems use one orchestrator or a fixed team size. Here every agent can help decide when teammates join, pause, resume or leave. The authors report that this beats independent runs, orchestrator-led teams and fixed-size decentralized teams on ProgramBench, SWE-sweep and Terminal-Bench at no greater cost. On ProgramBench they report 8.9 points more than 32-agent teams at 43% lower cost. These are the authors' own results from a new preprint. (via web search; page not fetched)
+- **Relates to:** Stage 7 — multi-agent systems
+
+### Weight Averaging Silently Drops Exclusive Knowledge: Retention and Allocation in Language Model Merging (arXiv 2612.30467)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.30467
+- **Why it matters:** Submitted Dec 18. Averaging the weights of fine-tuned models is a popular, cheap way to combine them. In the paper's MergeWorld benchmark, an equal-weight average kept only 29–47% of the facts known to just one parent, and aggregate loss could not show which facts were lost. Spreading each fact's training exposure equally across the branches raised retention to 69–98%. The takeaway: averaging acts like a consensus filter, keeping what the models share and dropping what only one knows. It is a single-author preprint on a purpose-built benchmark. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency and building blocks; Stage 5 — post-training
+
 ## 2026-12-22
 
 ### Anthropic releases Claude Opus 5.6 and Sonnet 5.6
