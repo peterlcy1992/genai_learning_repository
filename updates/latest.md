@@ -25,6 +25,44 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-24
+
+### Z.ai opens the weights of GLM-5.4, a flagship built as a Loop Transformer
+- **Type:** model release
+- **Source:** https://neurohive.io/en/news/glm-5-4-loop-transformer-open-weights/
+- **Why it matters:** Weights went up on Hugging Face on Dec 23, about a month after the API launch. The model reuses a block of 28 middle layers: it stores 78 layers, but each token passes through 106, so it gains depth with almost no extra parameters. Coverage lists about 754B parameters in a mixture-of-experts design (about 32B active per token), a 1M-token context and a checkpoint of roughly 780 GB. The license is custom: companies earning over $1 billion from selling model access must first pass a Z.ai security review. This log has followed looped models as research; here is a large one people can download and test. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency and building blocks; Stage 0 — recurrence (reusing the same weights, here across depth instead of time)
+
+### Anthropic's OSS Scanner: 85,077 reports, 21,337 fixes in open-source projects
+- **Type:** blog
+- **Source:** https://www.anthropic.com/research/oss-scanner-dec-2026
+- **Why it matters:** Early results from a Claude-driven scanner used by 594 open-source projects. Maintainers have patched 25% of all reports, and 36% of the 12,253 rated high or critical. In an external review, 99 of 100 high and critical reports met Anthropic's disclosure standards. The figures are Anthropic's own, and the total counts reports, not confirmed vulnerabilities. About three quarters are still unpatched, which suggests that finding bugs is now faster than fixing them. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents in real use; Stage 5 — safety
+
+### Mistral launches Discovery, an open science research team
+- **Type:** blog
+- **Source:** https://mistral.ai/news/mistral-discovery/
+- **Why it matters:** Announced Dec 22. About a dozen scientists will work on physics, chemistry and mathematics with partners including CNRS, Inria and CERN. Mistral says it will release methods, datasets and thinking traces along with results. It also claims Mistral 5 Flash scored 42/42 on the 2026 International Mathematical Olympiad problems for under $1. That is the company's own claim, and the search surfaced no independent check. Published reasoning traces would be useful to anyone studying how these models solve problems. (via web search; page not fetched)
+- **Relates to:** Stage 7 — reasoning models applied to research
+
+### Agent-Venus: open agent models trained to stay within the user's permissions (arXiv 2612.39625)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.39625
+- **Why it matters:** Ant Group released two sparse mixture-of-experts models, 125B with 6B active and 35B with 3B active, built on Qwen bases. They are trained for tool use, terminal work, browsing and computer use, with safety as an explicit goal. The authors report a mean of 85.6 across 10 behavioural safety benchmarks for the larger model, against 80.5 for the best baseline listed. These are self-reported, and several tests used in-house harnesses. One review flags a low 39.7 on OR-Bench-AA compliance, which may point to over-refusal. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents; Stage 5 — safety; Stage 4 — MoE
+
+### MiniSkydive: open-source full-duplex agents for real-time computer use (arXiv 2612.35593)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.35593
+- **Why it matters:** Posted Dec 21 and ranked first on Hugging Face's Dec 23 daily papers in one third-party tally. It is an open take on OpenAI's Skydive: a desktop agent that listens, watches and acts while you are still talking, and copes with interruptions. It needs no extra model training. On the authors' own Skydive-Arena benchmark it scores 453.0 out of 1,000, the best open result, against 814.7 for Skydive. So the gap is large, but the code is public (Apache-2.0). (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents; Stage 6 — multimodality
+
+### Memory as Program: Should Agents Run Their Experience Instead of Rereading It? (arXiv 2612.38570)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.38570
+- **Why it matters:** Reportedly submitted Dec 23. Most agent memory systems paste past experience back into the prompt. MemAP turns it into small programs that run when the agent decides what to do, and feedback adjusts how strongly each past experience counts. The authors report 61.9% success on WebArena with GPT-4o, ahead of the memory baselines they tested, and 68.7% with GPT-5. Their ablations credit running the experience over rereading it. This is a new preprint tested with older models. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents and memory
+
 ## 2026-12-23
 
 ### OpenAI now requires an approved safety case before any research job that runs a model
