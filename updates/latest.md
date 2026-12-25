@@ -25,6 +25,50 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-25
+
+### Tencent open-sources Hy4.1 Flash, with 63.5B parameters in an n-gram lookup table
+- **Type:** model release
+- **Source:** https://pandaily.com/tencent-hunyuan-hy4-1-flash-open-weight-220b-parameters-1m-context
+- **Why it matters:** Released Dec 23 or 24, depending on the outlet. The model has about 220B parameters, takes text and images, and has a 1M-token context. Coverage of the model card gives an unusual split: 155.5B sit in a mixture-of-experts backbone (about 11B active per token), while 63.5B are "Engram" n-gram embeddings, meaning vectors looked up for short token sequences instead of computed. Tencent reports 25% higher speed and over 30% fewer tokens than Hy4 Flash. The weights use a custom license: larger companies reportedly need separate permission to sell API access. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency and MoE; Stage 0 — embeddings
+
+### Looping Can Improve LLM Self-Assessment (arXiv 2612.36998)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.36998
+- **Why it matters:** Submitted Dec 22. Looped models run the same layers several times, adding compute without writing more tokens. This paper asks whether that helps a model judge its own answers. The models stay overconfident, but more loops generally improve calibration (confidence matching accuracy) and the ability to tell right answers from wrong ones, usually at lower cost than explicit reasoning. More explicit reasoning can even raise confidence in wrong answers. It lands just after GLM-5.4's looped weights were released, and the authors mark it as work in progress. (via web search; page not fetched)
+- **Relates to:** Stage 7 — reasoning models; Stage 4 — architecture; Stage 0 — recurrence
+
+### WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration? (arXiv 2612.39766)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.39766
+- **Why it matters:** Reached first place on Hugging Face's Dec 24 daily papers, according to a third-party tracker. Agents get 16 hours to explore a site in a browser, without its source code, and build a working copy. Across 70 sites and eight frontier models, test pass rates run from only 7.3% to 26.1%. Agents failed to reproduce 89.7% of the stateful workflows they had explored, such as anything that depends on saved data. In 61.5% of failed browser tests, the agent had never completed that workflow while exploring, so incomplete exploration is a large part of the problem. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents and evaluation
+
+### State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs (arXiv 2612.40097)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.40097
+- **Why it matters:** Posted around Dec 24. When one agent passes work to another in a written summary, the summary can change the work. Across 360 tasks, agents reversed 32.7% of the decisions they had made with the full record. In 16.8% of single handoffs, a claim's status shifted without justification, for example a requirement becoming a suggestion. Marking open issues helps agents respect restrictions, but can also put them off justified action. This is practical evidence for anyone building multi-agent systems or compressing long contexts. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents and memory; Stage 0 — the seq2seq bottleneck (squeezing a long history into a small summary)
+
+### Sam Altman proposes a US federal agency that could cap how capable frontier AI gets
+- **Type:** blog
+- **Source:** https://siliconangle.com/2026/12/23/sam-altman-wants-the-us-government-to-create-a-federal-agency-to-regulate-ai-systems/
+- **Why it matters:** In a Dec 23 post, OpenAI's CEO called for an agency covering only the few companies that build the most advanced systems. It would set shared capability limits, require safety cases before anyone goes past them, and inspect development. This is a set of principles, not a bill: coverage notes no sponsor, budget or timeline, and no explanation of how a limit would be measured. It would extend the safety-case idea OpenAI adopted internally this week to the whole frontier. (via web search; page not fetched)
+- **Relates to:** Stage 5 — alignment and safety
+
+### depthfirst's dfs-flash1: an open base model trained with RL to find software vulnerabilities
+- **Type:** model release
+- **Source:** https://depthfirst.com/post/introducing-dfs-flash1
+- **Why it matters:** Released Dec 22 as a research preview; its weights are not public. depthfirst took DeepSeek V4.1 Flash and applied reinforcement learning on thousands of security tasks. On the company's own benchmark it reportedly finds 60.7% of holes at $0.48 per task, against 61.8% at $13.05 for Claude Mythos 5.2. Artificial Analysis separately reported an F2 score of 41% on a different test, up from 25% for the base model. It is a clear example of specialised post-training making a cheap model competitive in one field. (via web search; page not fetched)
+- **Relates to:** Stage 5 — post-training; Stage 7 — RL and agents
+
+### OpenAI adds sound generation to ChatGPT and Codex
+- **Type:** model release
+- **Source:** https://alphasignal.ai/news/openai-drops-audio-generation-into-chatgpt-turning-text-into-stereo-sound
+- **Why it matters:** Launched around Dec 24 for paid plans. A dedicated text-to-audio model makes stereo sound effects, ambience, instrumental music and scripted speech. It reportedly cannot take audio input, edit recordings, sing or clone voices, and there is no API yet. One report says GPT-6.3 Astra can study a video, plan which sounds go where, and pass the rendering to the sound model. Most details come from secondary coverage. (via web search; page not fetched)
+- **Relates to:** Stage 6 — multimodality
+
 ## 2026-12-24
 
 ### Z.ai opens the weights of GLM-5.4, a flagship built as a Loop Transformer

@@ -292,58 +292,64 @@
         (always current at the link above), and your daily email always carries the latest.</p>
       <script type="text/markdown" id="latest-digest">
 <!-- LATEST_DIGEST_START -->
-# Daily GenAI digest — 2026-12-24
+# Daily GenAI digest — 2026-12-25
 
 **Your stage:** Stage 0 — Foundations: before the Transformer
-**Next action:** Today, spend 20 minutes on weight reuse, the idea that links RNNs to today's top story. In numpy, make one random 4×4 matrix `W` and a vector `x` of size 4. Apply `x = np.tanh(W @ x)` six times, printing `x` each time: that is one layer looped six times, with 16 parameters. Now do it with six different matrices: same depth, 96 parameters. In two sentences, write down how an RNN (same weights at each time step) and a looped Transformer (same weights at each layer) are alike and how they differ. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
+**Next action:** Today, spend 20 minutes on n-grams and embeddings, the old ideas inside today's top release. In Python, take a short paragraph, split it into words, and count which word follows each word using a dictionary: that is a bigram model. Then give each distinct word pair its own random 4-dim vector in a second dictionary, and look up the vectors for one sentence. In two sentences, write down what a lookup table does well (instant recall of pairs it has seen) and where it fails (pairs it has never seen). When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
 
 ---
 
 ## Today's highlights
 
-The big release is GLM-5.4, a very large open-weight model that runs some of its layers twice. Agents fill much of the rest: Anthropic reported results from its bug scanner, Ant Group released agents trained to respect permissions, and two papers cover real-time computer use and agent memory. Mistral also started an open science team. Nothing met the Frontier-log bar: looping is worth watching, but GLM-5.4 is one model release and needs independent testing.
+Two items connect directly to Stage 0: Tencent's new open model keeps over a quarter of its parameters in an n-gram lookup table, and a paper finds that looping layers helps a model judge its own answers. Two more papers show where agents still struggle: rebuilding websites and handing work to each other. Nothing met the Frontier-log bar: these are single releases, a policy proposal and new preprints.
 
-### Z.ai opens the weights of GLM-5.4, a flagship built as a Loop Transformer
+### Tencent open-sources Hy4.1 Flash, with 63.5B parameters in an n-gram lookup table
 - **Type:** model release
-- **Link:** https://neurohive.io/en/news/glm-5-4-loop-transformer-open-weights/
-- **Why it matters:** Weights went up on Hugging Face on Dec 23, about a month after the API launch. The model reuses a block of 28 middle layers: it stores 78 layers, but each token passes through 106, so it gains depth with almost no extra parameters. Coverage lists about 754B parameters in a mixture-of-experts design (about 32B active per token), a 1M-token context and a checkpoint of roughly 780 GB. The license is custom: companies earning over $1 billion from selling model access must first pass a Z.ai security review. This log has followed looped models as research; here is a large one people can download and test. (via web search; page not fetched)
-- **Relates to:** Stage 4 — efficiency and building blocks; Stage 0 — recurrence (reusing the same weights, here across depth instead of time)
+- **Link:** https://pandaily.com/tencent-hunyuan-hy4-1-flash-open-weight-220b-parameters-1m-context
+- **Why it matters:** Released Dec 23 or 24, depending on the outlet. The model has about 220B parameters, takes text and images, and has a 1M-token context. Coverage of the model card gives an unusual split: 155.5B sit in a mixture-of-experts backbone (about 11B active per token), while 63.5B are "Engram" n-gram embeddings, meaning vectors looked up for short token sequences instead of computed. Tencent reports 25% higher speed and over 30% fewer tokens than Hy4 Flash. The weights use a custom license: larger companies reportedly need separate permission to sell API access. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency and MoE; Stage 0 — embeddings
 
-### Anthropic's OSS Scanner: 85,077 reports, 21,337 fixes in open-source projects
+### Looping Can Improve LLM Self-Assessment (arXiv 2612.36998)
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.36998
+- **Why it matters:** Submitted Dec 22. Looped models run the same layers several times, adding compute without writing more tokens. This paper asks whether that helps a model judge its own answers. The models stay overconfident, but more loops generally improve calibration (confidence matching accuracy) and the ability to tell right answers from wrong ones, usually at lower cost than explicit reasoning. More explicit reasoning can even raise confidence in wrong answers. It lands just after GLM-5.4's looped weights were released, and the authors mark it as work in progress. (via web search; page not fetched)
+- **Relates to:** Stage 7 — reasoning models; Stage 4 — architecture; Stage 0 — recurrence
+
+### WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration? (arXiv 2612.39766)
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.39766
+- **Why it matters:** Reached first place on Hugging Face's Dec 24 daily papers, according to a third-party tracker. Agents get 16 hours to explore a site in a browser, without its source code, and build a working copy. Across 70 sites and eight frontier models, test pass rates run from only 7.3% to 26.1%. Agents failed to reproduce 89.7% of the stateful workflows they had explored, such as anything that depends on saved data. In 61.5% of failed browser tests, the agent had never completed that workflow while exploring, so incomplete exploration is a large part of the problem. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents and evaluation
+
+### State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs (arXiv 2612.40097)
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.40097
+- **Why it matters:** Posted around Dec 24. When one agent passes work to another in a written summary, the summary can change the work. Across 360 tasks, agents reversed 32.7% of the decisions they had made with the full record. In 16.8% of single handoffs, a claim's status shifted without justification, for example a requirement becoming a suggestion. Marking open issues helps agents respect restrictions, but can also put them off justified action. This is practical evidence for anyone building multi-agent systems or compressing long contexts. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents and memory; Stage 0 — the seq2seq bottleneck (squeezing a long history into a small summary)
+
+### Sam Altman proposes a US federal agency that could cap how capable frontier AI gets
 - **Type:** blog
-- **Link:** https://www.anthropic.com/research/oss-scanner-dec-2026
-- **Why it matters:** Early results from a Claude-driven scanner used by 594 open-source projects. Maintainers have patched 25% of all reports, and 36% of the 12,253 rated high or critical. In an external review, 99 of 100 high and critical reports met Anthropic's disclosure standards. The figures are Anthropic's own, and the total counts reports, not confirmed vulnerabilities. About three quarters are still unpatched, which suggests that finding bugs is now faster than fixing them. (via web search; page not fetched)
-- **Relates to:** Stage 7 — agents in real use; Stage 5 — safety
+- **Link:** https://siliconangle.com/2026/12/23/sam-altman-wants-the-us-government-to-create-a-federal-agency-to-regulate-ai-systems/
+- **Why it matters:** In a Dec 23 post, OpenAI's CEO called for an agency covering only the few companies that build the most advanced systems. It would set shared capability limits, require safety cases before anyone goes past them, and inspect development. This is a set of principles, not a bill: coverage notes no sponsor, budget or timeline, and no explanation of how a limit would be measured. It would extend the safety-case idea OpenAI adopted internally this week to the whole frontier. (via web search; page not fetched)
+- **Relates to:** Stage 5 — alignment and safety
 
-### Mistral launches Discovery, an open science research team
-- **Type:** blog
-- **Link:** https://mistral.ai/news/mistral-discovery/
-- **Why it matters:** Announced Dec 22. About a dozen scientists will work on physics, chemistry and mathematics with partners including CNRS, Inria and CERN. Mistral says it will release methods, datasets and thinking traces along with results. It also claims Mistral 5 Flash scored 42/42 on the 2026 International Mathematical Olympiad problems for under $1. That is the company's own claim, and the search surfaced no independent check. Published reasoning traces would be useful to anyone studying how these models solve problems. (via web search; page not fetched)
-- **Relates to:** Stage 7 — reasoning models applied to research
+### depthfirst's dfs-flash1: an open base model trained with RL to find software vulnerabilities
+- **Type:** model release
+- **Link:** https://depthfirst.com/post/introducing-dfs-flash1
+- **Why it matters:** Released Dec 22 as a research preview; its weights are not public. depthfirst took DeepSeek V4.1 Flash and applied reinforcement learning on thousands of security tasks. On the company's own benchmark it reportedly finds 60.7% of holes at $0.48 per task, against 61.8% at $13.05 for Claude Mythos 5.2. Artificial Analysis separately reported an F2 score of 41% on a different test, up from 25% for the base model. It is a clear example of specialised post-training making a cheap model competitive in one field. (via web search; page not fetched)
+- **Relates to:** Stage 5 — post-training; Stage 7 — RL and agents
 
-### Agent-Venus: open agent models trained to stay within the user's permissions (arXiv 2612.39625)
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.39625
-- **Why it matters:** Ant Group released two sparse mixture-of-experts models, 125B with 6B active and 35B with 3B active, built on Qwen bases. They are trained for tool use, terminal work, browsing and computer use, with safety as an explicit goal. The authors report a mean of 85.6 across 10 behavioural safety benchmarks for the larger model, against 80.5 for the best baseline listed. These are self-reported, and several tests used in-house harnesses. One review flags a low 39.7 on OR-Bench-AA compliance, which may point to over-refusal. (via web search; page not fetched)
-- **Relates to:** Stage 7 — agents; Stage 5 — safety; Stage 4 — MoE
-
-### MiniSkydive: open-source full-duplex agents for real-time computer use (arXiv 2612.35593)
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.35593
-- **Why it matters:** Posted Dec 21 and ranked first on Hugging Face's Dec 23 daily papers in one third-party tally. It is an open take on OpenAI's Skydive: a desktop agent that listens, watches and acts while you are still talking, and copes with interruptions. It needs no extra model training. On the authors' own Skydive-Arena benchmark it scores 453.0 out of 1,000, the best open result, against 814.7 for Skydive. So the gap is large, but the code is public (Apache-2.0). (via web search; page not fetched)
-- **Relates to:** Stage 7 — agents; Stage 6 — multimodality
-
-### Memory as Program: Should Agents Run Their Experience Instead of Rereading It? (arXiv 2612.38570)
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.38570
-- **Why it matters:** Reportedly submitted Dec 23. Most agent memory systems paste past experience back into the prompt. MemAP turns it into small programs that run when the agent decides what to do, and feedback adjusts how strongly each past experience counts. The authors report 61.9% success on WebArena with GPT-4o, ahead of the memory baselines they tested, and 68.7% with GPT-5. Their ablations credit running the experience over rereading it. This is a new preprint tested with older models. (via web search; page not fetched)
-- **Relates to:** Stage 7 — agents and memory
+### OpenAI adds sound generation to ChatGPT and Codex
+- **Type:** model release
+- **Link:** https://alphasignal.ai/news/openai-drops-audio-generation-into-chatgpt-turning-text-into-stereo-sound
+- **Why it matters:** Launched around Dec 24 for paid plans. A dedicated text-to-audio model makes stereo sound effects, ambience, instrumental music and scripted speech. It reportedly cannot take audio input, edit recordings, sing or clone voices, and there is no API yet. One report says GPT-6.3 Astra can study a video, plan which sounds go where, and pass the rendering to the sound model. Most details come from secondary coverage. (via web search; page not fetched)
+- **Relates to:** Stage 6 — multimodality
 
 ---
 
 ## If you read one thing today
 
-Read the GLM-5.4 explainer (https://neurohive.io/en/news/glm-5-4-loop-transformer-open-weights/). Focus on one question: why would running the same layers twice help? You are studying recurrence right now, so you already have the key idea. Skip the hardware and serving details, then try the exercise above.
+Read the abstract and introduction of *State in Plain Words* (https://arxiv.org/abs/2612.40097). Early seq2seq models squeezed a whole sentence into one vector and lost detail. Here agents squeeze a whole work history into one note and lose detail in a similar way. Seeing that parallel will make it clearer why attention mattered.
 <!-- LATEST_DIGEST_END -->
       </script>
       <div class="dig-pane md" id="digpane" style="margin-top:18px"></div>
