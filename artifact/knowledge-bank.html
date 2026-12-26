@@ -292,64 +292,58 @@
         (always current at the link above), and your daily email always carries the latest.</p>
       <script type="text/markdown" id="latest-digest">
 <!-- LATEST_DIGEST_START -->
-# Daily GenAI digest — 2026-12-25
+# Daily GenAI digest — 2026-12-26
 
 **Your stage:** Stage 0 — Foundations: before the Transformer
-**Next action:** Today, spend 20 minutes on n-grams and embeddings, the old ideas inside today's top release. In Python, take a short paragraph, split it into words, and count which word follows each word using a dictionary: that is a bigram model. Then give each distinct word pair its own random 4-dim vector in a second dictionary, and look up the vectors for one sentence. In two sentences, write down what a lookup table does well (instant recall of pairs it has seen) and where it fails (pairs it has never seen). When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
+**Next action:** Today, spend 20 minutes on why translation needs context. Take a sentence of about 10 words in a language you know, and reveal it one word at a time. After each word, write down the translation you would commit to so far, and mark every place where a later word makes you change it. In two sentences, write down why a seq2seq encoder reads the whole sentence before the decoder starts, and what a live translator gives up by starting early. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
 
 ---
 
 ## Today's highlights
 
-Two items connect directly to Stage 0: Tencent's new open model keeps over a quarter of its parameters in an n-gram lookup table, and a paper finds that looping layers helps a model judge its own answers. Two more papers show where agents still struggle: rebuilding websites and handing work to each other. Nothing met the Frontier-log bar: these are single releases, a policy proposal and new preprints.
+Two items touch Stage 0 directly: a model that translates before the sentence has finished, and a paper on what goes wrong when recurrent state and attention are mixed. There is also a large MIT-licensed open model, a way to shrink attention's memory, a tough CAD benchmark for agents, and a policy fight over open models. Nothing met the Frontier-log bar: the papers are new preprints, and the rest is a single model release and a pending bill.
 
-### Tencent open-sources Hy4.1 Flash, with 63.5B parameters in an n-gram lookup table
+### Ant Group's inclusionAI releases Ling-3.3-flash, a 560B open model under the MIT license
 - **Type:** model release
-- **Link:** https://pandaily.com/tencent-hunyuan-hy4-1-flash-open-weight-220b-parameters-1m-context
-- **Why it matters:** Released Dec 23 or 24, depending on the outlet. The model has about 220B parameters, takes text and images, and has a 1M-token context. Coverage of the model card gives an unusual split: 155.5B sit in a mixture-of-experts backbone (about 11B active per token), while 63.5B are "Engram" n-gram embeddings, meaning vectors looked up for short token sequences instead of computed. Tencent reports 25% higher speed and over 30% fewer tokens than Hy4 Flash. The weights use a custom license: larger companies reportedly need separate permission to sell API access. (via web search; page not fetched)
-- **Relates to:** Stage 4 — efficiency and MoE; Stage 0 — embeddings
+- **Link:** https://opentools.ai/news/inclusionai-ling-3-3-flash-mit-open-weights-560b-multimodal
+- **Why it matters:** Released Dec 25. It is a mixture-of-experts model with 560B parameters, of which about 25B are active per token. It takes text, images and video, with a 1M-token context. The MIT license is far more permissive than the custom terms on this week's Hy4.1 Flash and GLM-5.4. inclusionAI reports a score of 41 on the Artificial Analysis Intelligence Index, up from 30 for Ling-3.2-flash. One write-up notes that Artificial Analysis had not yet listed the model, so treat that score as the company's own claim. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency and MoE; Stage 6 — multimodality
 
-### Looping Can Improve LLM Self-Assessment (arXiv 2612.36998)
+### The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache (arXiv 2612.40502)
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.36998
-- **Why it matters:** Submitted Dec 22. Looped models run the same layers several times, adding compute without writing more tokens. This paper asks whether that helps a model judge its own answers. The models stay overconfident, but more loops generally improve calibration (confidence matching accuracy) and the ability to tell right answers from wrong ones, usually at lower cost than explicit reasoning. More explicit reasoning can even raise confidence in wrong answers. It lands just after GLM-5.4's looped weights were released, and the authors mark it as work in progress. (via web search; page not fetched)
-- **Relates to:** Stage 7 — reasoning models; Stage 4 — architecture; Stage 0 — recurrence
+- **Link:** https://arxiv.org/abs/2612.40502
+- **Why it matters:** Submitted Dec 24. To generate text, a Transformer stores keys and values for every past token at every layer (the KV cache), which eats memory in long contexts. This paper compresses a token's keys and values across all layers into one shared 2 KB code, and computes attention on that code without unpacking it. On Qwen3-4B and Llama-3.1-8B it reports keeping 98.8–99.3% of full-precision accuracy on eight LongBench tasks. Attention runs 7.9–9.0 times faster than rebuilding the keys and values at each layer. It is a single-author preprint tested on small models. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency; Stage 1 — keys, values and attention
 
-### WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration? (arXiv 2612.39766)
+### ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM (arXiv 2612.32186)
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.39766
-- **Why it matters:** Reached first place on Hugging Face's Dec 24 daily papers, according to a third-party tracker. Agents get 16 hours to explore a site in a browser, without its source code, and build a working copy. Across 70 sites and eight frontier models, test pass rates run from only 7.3% to 26.1%. Agents failed to reproduce 89.7% of the stateful workflows they had explored, such as anything that depends on saved data. In 61.5% of failed browser tests, the agent had never completed that workflow while exploring, so incomplete exploration is a large part of the problem. (via web search; page not fetched)
-- **Relates to:** Stage 7 — agents and evaluation
+- **Link:** https://arxiv.org/abs/2612.32186
+- **Why it matters:** Submitted Dec 19, and top of Hugging Face's Dec 25 daily papers according to a third-party tracker. Hybrid models mix recurrent layers with attention. The authors find that dropping old attention entries while keeping the recurrent state removes the "attention sink", an early token that attention leans on for stability. Their fix processes just the boundary token from a zero recurrent state. It needs no training and adds under 0.7% latency. They report that it beats earlier fixes across seven cache-eviction policies. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency and long context; Stage 0 — recurrence and hidden state
 
-### State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs (arXiv 2612.40097)
+### Confucius4-T3PO: simulTaneous Translation via pareTo Policy Optimization (arXiv 2612.36232)
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.40097
-- **Why it matters:** Posted around Dec 24. When one agent passes work to another in a written summary, the summary can change the work. Across 360 tasks, agents reversed 32.7% of the decisions they had made with the full record. In 16.8% of single handoffs, a claim's status shifted without justification, for example a requirement becoming a suggestion. Marking open issues helps agents respect restrictions, but can also put them off justified action. This is practical evidence for anyone building multi-agent systems or compressing long contexts. (via web search; page not fetched)
-- **Relates to:** Stage 7 — agents and memory; Stage 0 — the seq2seq bottleneck (squeezing a long history into a small summary)
+- **Link:** https://arxiv.org/abs/2612.36232
+- **Why it matters:** Submitted Dec 22 by NetEase Youdao, with a 14B model released under Apache 2.0. Simultaneous translation starts before the sentence has finished, so the model must keep choosing between waiting for more context and translating now. The team trains with reinforcement learning that rewards quality and low delay together, instead of fixing one trade-off in advance. The search did not surface a full comparison with other systems. (via web search; page not fetched)
+- **Relates to:** Stage 0 — seq2seq translation; Stage 5 — RL post-training
 
-### Sam Altman proposes a US federal agency that could cap how capable frontier AI gets
+### CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows (arXiv 2612.41332)
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.41332
+- **Why it matters:** Listed on Hugging Face's Dec 25 daily papers. Agents get an engineering brief and must deliver an editable project in FreeCAD or KiCad. The benchmark has 130 assignments in five domains, from mechanical parts to circuit boards, checked against 5,173 criteria. The authors tested twelve frontier models and conclude that professional CAD work is far from solved; a secondary source says eight of them score below 50 overall. As with yesterday's WebsiteBench, whole workflows are much harder than isolated steps. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents and evaluation; Stage 6 — multimodality
+
+### Open-source AI coalition forms against the TRACE Act's ID checks on some model downloads
 - **Type:** blog
-- **Link:** https://siliconangle.com/2026/12/23/sam-altman-wants-the-us-government-to-create-a-federal-agency-to-regulate-ai-systems/
-- **Why it matters:** In a Dec 23 post, OpenAI's CEO called for an agency covering only the few companies that build the most advanced systems. It would set shared capability limits, require safety cases before anyone goes past them, and inspect development. This is a set of principles, not a bill: coverage notes no sponsor, budget or timeline, and no explanation of how a limit would be measured. It would extend the safety-case idea OpenAI adopted internally this week to the whole frontier. (via web search; page not fetched)
-- **Relates to:** Stage 5 — alignment and safety
-
-### depthfirst's dfs-flash1: an open base model trained with RL to find software vulnerabilities
-- **Type:** model release
-- **Link:** https://depthfirst.com/post/introducing-dfs-flash1
-- **Why it matters:** Released Dec 22 as a research preview; its weights are not public. depthfirst took DeepSeek V4.1 Flash and applied reinforcement learning on thousands of security tasks. On the company's own benchmark it reportedly finds 60.7% of holes at $0.48 per task, against 61.8% at $13.05 for Claude Mythos 5.2. Artificial Analysis separately reported an F2 score of 41% on a different test, up from 25% for the base model. It is a clear example of specialised post-training making a cheap model competitive in one field. (via web search; page not fetched)
-- **Relates to:** Stage 5 — post-training; Stage 7 — RL and agents
-
-### OpenAI adds sound generation to ChatGPT and Codex
-- **Type:** model release
-- **Link:** https://alphasignal.ai/news/openai-drops-audio-generation-into-chatgpt-turning-text-into-stereo-sound
-- **Why it matters:** Launched around Dec 24 for paid plans. A dedicated text-to-audio model makes stereo sound effects, ambience, instrumental music and scripted speech. It reportedly cannot take audio input, edit recordings, sing or clone voices, and there is no API yet. One report says GPT-6.3 Astra can study a video, plan which sounds go where, and pass the rendering to the sound model. Most details come from secondary coverage. (via web search; page not fetched)
-- **Relates to:** Stage 6 — multimodality
+- **Link:** https://thenextweb.com/news/open-source-ai-coalition-congress-trace-act-hugging-face
+- **Why it matters:** Semafor reported on Dec 23 that open-source AI supporters, including Hugging Face and Mozilla, are organising to influence the next US Congress. The bill, introduced Dec 9, would make platforms such as Hugging Face and GitHub register people who upload or download powerful models from foreign adversaries, including China. Critics say it could also cover fine-tuned and compressed copies, with no research exemption. It has only been referred to a committee, with no hearing scheduled. It matters to learners because many of the open models in this log are Chinese. (via web search; page not fetched)
+- **Relates to:** Stage 5 — safety and governance; Stage 4 — open-weight models
 
 ---
 
 ## If you read one thing today
 
-Read the abstract and introduction of *State in Plain Words* (https://arxiv.org/abs/2612.40097). Early seq2seq models squeezed a whole sentence into one vector and lost detail. Here agents squeeze a whole work history into one note and lose detail in a similar way. Seeing that parallel will make it clearer why attention mattered.
+Read the abstract and introduction of *Confucius4-T3PO* (https://arxiv.org/abs/2612.36232). Translation is the problem seq2seq and attention were invented for, and this is a current version of it with a new constraint: time. As you read, ask what the model can and cannot know at the moment it starts translating.
 <!-- LATEST_DIGEST_END -->
       </script>
       <div class="dig-pane md" id="digpane" style="margin-top:18px"></div>
