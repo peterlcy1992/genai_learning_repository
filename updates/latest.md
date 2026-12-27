@@ -25,6 +25,44 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-27
+
+### RSIBench: Can AI Agents Improve Their Own Harnesses? (arXiv 2612.41450)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.41450
+- **Why it matters:** Submitted Dec 24, and top of Hugging Face's Dec 26 daily papers according to a third-party tracker. A harness is the code around a model: its prompts, tools and control loop. Here agents rewrite their own harness while the model's weights stay fixed, then are scored on tasks they never saw. All seven models improved on average, by a mean of 3.75 percentage points; Claude Opus 5 gained most, from 36.42% to 44.75%. Gains did not always carry over: GPT-5.5 improved on its science training tasks but got worse on the held-out ones. Changes to the agent's loop and tools helped more than prompt edits alone, though that comparison rests on few runs. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents and evaluation
+
+### What Really Changes When a Language Model Unlearns a Skill? (arXiv 2612.40214)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.40214
+- **Why it matters:** Posted around Dec 24. "Unlearning" tries to remove a skill from a trained model, often for safety. The authors taught 1.5B and 7B models eight made-up operations, removed them, and looked at what was left inside. A model can pass the usual output tests while still storing what it was meant to forget. Sometimes only the skill's name stops working, not the computation behind it. The lesson is that testing outputs alone cannot prove knowledge is gone. The skills are synthetic and the models small. (via web search; page not fetched)
+- **Relates to:** Stage 5 — alignment and safety; Stage 0 — hidden states and what they store
+
+### Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems (arXiv 2612.37946)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.37946
+- **Why it matters:** Posted around Dec 22 and accepted at SaTML 2027. Some defenses against prompt injection label untrusted text so that it cannot trigger risky actions. This paper shows the label can get lost when one agent messages another, so an attack blocked inside one agent succeeds across two. The proposed system, MASIF, tracks the label across all agents and passes untrusted content as references instead of raw text. Third-party summaries report that attack success falls to at most 0.6% on three open-weight models. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents and tool use; Stage 5 — safety
+
+### OpenMOSS releases ETA-RL-27B, a robot agent trained only with RL in simulation
+- **Type:** model release
+- **Source:** https://huggingface.co/OpenMOSS-Team/ETA-RL-27B
+- **Why it matters:** Released Dec 26, reportedly under Apache 2.0. The team started from Qwen3.8-27B and trained it with rewards from simulated checks that a task was completed, using no human demonstrations. They report success rising from 11.2% to 79.3% across 438 simulated tasks. This applies the verifiable-reward recipe behind reasoning models to robot control. The numbers are the developers' own and come from simulation, and the model card advises human supervision on real robots. (via web search; page not fetched)
+- **Relates to:** Stage 7 — RL and agents; Stage 6 — multimodality
+
+### Japan's NII releases LLM-jp-4.2 8B Thinking, improved by post-training alone
+- **Type:** model release
+- **Source:** https://www.notebookcheck.net/Japan-s-new-8B-AI-model-fits-into-a-5-5-GB-download.1488763.0.html
+- **Why it matters:** Released Dec 25 under Apache 2.0, with a focus on Japanese plus English support. It reuses the pretrained checkpoint of LLM-jp-4.1 8B; only the post-training changed. NII's own composite score rose from 55.45 to 67.14, just above its older 33B model at 65.16. A 4-bit version is about 5.5 GB. Public subsets of the post-training data were released too, which makes it useful for study. Reports disagree on how it compares with Qwen3.5-9B. (via web search; page not fetched)
+- **Relates to:** Stage 5 — post-training (SFT and DPO); Stage 4 — quantization
+
+### OpenAI says its models' capability gains sped up in 2026, citing seven unreleased models
+- **Type:** blog
+- **Source:** https://dealroom.co/news/184877-openai-reports-22-point-capability-jump-in-2026-citing-seven-hidden-mode/
+- **Why it matters:** A Dec 23 update to OpenAI's November research-acceleration report adds seven internal models to its capability index. The top score reportedly rose about 22 points in 2026, against roughly 9 in 2025. The index follows Epoch AI's method but mixes in OpenAI's private benchmarks, and nobody outside can test the seven models. One write-up finds a smaller speed-up on Epoch's public index. Treat it as a company's claim about itself. The search did not surface OpenAI's own page. (via web search; page not fetched)
+- **Relates to:** Stage 3 — scaling and measuring progress; Stage 7 — frontier systems
+
 ## 2026-12-26
 
 ### Ant Group's inclusionAI releases Ling-3.3-flash, a 560B open model under the MIT license
