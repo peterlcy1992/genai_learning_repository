@@ -292,58 +292,64 @@
         (always current at the link above), and your daily email always carries the latest.</p>
       <script type="text/markdown" id="latest-digest">
 <!-- LATEST_DIGEST_START -->
-# Daily GenAI digest — 2026-12-27
+# Daily GenAI digest — 2026-12-28
 
 **Your stage:** Stage 0 — Foundations: before the Transformer
-**Next action:** Today, spend 20 minutes on what an RNN's hidden state remembers. In numpy, make 500 random sequences of 10 numbers and run each through a tiny RNN, `h = tanh(x * W_x + h @ W_h)`, with a hidden size of 8 and small random weights (scale `W_x` by 0.5 and `W_h` by 0.3). Using only the final `h`, fit `np.linalg.lstsq` on 400 sequences to recover the last input, then do the same for the first input. Compare the errors on the other 100 sequences. In two sentences, write down which input the state kept, which it lost, and why attention avoids the problem. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
+**Next action:** Today, spend 20 minutes on softmax and temperature, the last step of every language model. In numpy, take scores for five candidate words, `z = np.array([2, 1.5, 0.5, 0, -1])`, and compute `p = np.exp(z / T) / np.exp(z / T).sum()` for `T` = 0.2, 0.7 and 1.0. For each `T`, draw 20 words with `np.random.choice(5, size=20, p=p)` and count how often each appears. The top word is the same every time, but its probability falls from about 92% to about 50%. In two sentences, write down what temperature changes, what it leaves alone, and where else softmax appears (hint: attention weights). When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
 
 ---
 
 ## Today's highlights
 
-A theme today is checking whether a result is real: agents that improve themselves but must prove it on unseen tasks, and models that seem to forget a skill but still store it. There are also two open models that show how much post-training can do, a security paper on multi-agent systems, and OpenAI's claim that progress sped up this year. Nothing met the Frontier-log bar: the papers are recent and not yet widely tested, and the rest is two model releases and a company's own metric.
+The biggest headline is a claim, not yet a confirmed result: OpenAI says its AI has proved the full Birch and Swinnerton-Dyer conjecture. Google also joined Anthropic and OpenAI in blocking help with code-breaking. The papers cover unstable answers, two ideas for steadier RL training, cheaper attention for images and video, and automated benchmark building. The searches surfaced no major open model dated Dec 27 or 28. Nothing met the Frontier-log bar: the math claim awaits review, and the papers are days old.
 
-### RSIBench: Can AI Agents Improve Their Own Harnesses? (arXiv 2612.41450)
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.41450
-- **Why it matters:** Submitted Dec 24, and top of Hugging Face's Dec 26 daily papers according to a third-party tracker. A harness is the code around a model: its prompts, tools and control loop. Here agents rewrite their own harness while the model's weights stay fixed, then are scored on tasks they never saw. All seven models improved on average, by a mean of 3.75 percentage points; Claude Opus 5 gained most, from 36.42% to 44.75%. Gains did not always carry over: GPT-5.5 improved on its science training tasks but got worse on the held-out ones. Changes to the agent's loop and tools helped more than prompt edits alone, though that comparison rests on few runs. (via web search; page not fetched)
-- **Relates to:** Stage 7 — agents and evaluation
-
-### What Really Changes When a Language Model Unlearns a Skill? (arXiv 2612.40214)
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.40214
-- **Why it matters:** Posted around Dec 24. "Unlearning" tries to remove a skill from a trained model, often for safety. The authors taught 1.5B and 7B models eight made-up operations, removed them, and looked at what was left inside. A model can pass the usual output tests while still storing what it was meant to forget. Sometimes only the skill's name stops working, not the computation behind it. The lesson is that testing outputs alone cannot prove knowledge is gone. The skills are synthetic and the models small. (via web search; page not fetched)
-- **Relates to:** Stage 5 — alignment and safety; Stage 0 — hidden states and what they store
-
-### Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems (arXiv 2612.37946)
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.37946
-- **Why it matters:** Posted around Dec 22 and accepted at SaTML 2027. Some defenses against prompt injection label untrusted text so that it cannot trigger risky actions. This paper shows the label can get lost when one agent messages another, so an attack blocked inside one agent succeeds across two. The proposed system, MASIF, tracks the label across all agents and passes untrusted content as references instead of raw text. Third-party summaries report that attack success falls to at most 0.6% on three open-weight models. (via web search; page not fetched)
-- **Relates to:** Stage 7 — agents and tool use; Stage 5 — safety
-
-### OpenMOSS releases ETA-RL-27B, a robot agent trained only with RL in simulation
-- **Type:** model release
-- **Link:** https://huggingface.co/OpenMOSS-Team/ETA-RL-27B
-- **Why it matters:** Released Dec 26, reportedly under Apache 2.0. The team started from Qwen3.8-27B and trained it with rewards from simulated checks that a task was completed, using no human demonstrations. They report success rising from 11.2% to 79.3% across 438 simulated tasks. This applies the verifiable-reward recipe behind reasoning models to robot control. The numbers are the developers' own and come from simulation, and the model card advises human supervision on real robots. (via web search; page not fetched)
-- **Relates to:** Stage 7 — RL and agents; Stage 6 — multimodality
-
-### Japan's NII releases LLM-jp-4.2 8B Thinking, improved by post-training alone
-- **Type:** model release
-- **Link:** https://www.notebookcheck.net/Japan-s-new-8B-AI-model-fits-into-a-5-5-GB-download.1488763.0.html
-- **Why it matters:** Released Dec 25 under Apache 2.0, with a focus on Japanese plus English support. It reuses the pretrained checkpoint of LLM-jp-4.1 8B; only the post-training changed. NII's own composite score rose from 55.45 to 67.14, just above its older 33B model at 65.16. A 4-bit version is about 5.5 GB. Public subsets of the post-training data were released too, which makes it useful for study. Reports disagree on how it compares with Qwen3.5-9B. (via web search; page not fetched)
-- **Relates to:** Stage 5 — post-training (SFT and DPO); Stage 4 — quantization
-
-### OpenAI says its models' capability gains sped up in 2026, citing seven unreleased models
+### OpenAI claims a proof of the full Birch and Swinnerton-Dyer conjecture; the new papers are unreviewed
 - **Type:** blog
-- **Link:** https://dealroom.co/news/184877-openai-reports-22-point-capability-jump-in-2026-citing-seven-hidden-mode/
-- **Why it matters:** A Dec 23 update to OpenAI's November research-acceleration report adds seven internal models to its capability index. The top score reportedly rose about 22 points in 2026, against roughly 9 in 2025. The index follows Epoch AI's method but mixes in OpenAI's private benchmarks, and nobody outside can test the seven models. One write-up finds a smaller speed-up on Epoch's public index. Treat it as a company's claim about itself. The search did not surface OpenAI's own page. (via web search; page not fetched)
-- **Relates to:** Stage 3 — scaling and measuring progress; Stage 7 — frontier systems
+- **Link:** https://shiftdelete.net/en/openai-strong-birch-swinnerton-dyer-conjecture-abelian-varieties
+- **Why it matters:** This is one of the seven Millennium Prize Problems. OpenAI posted eight manuscripts (2,478 pages) and almost 4.3 million lines of mostly Lean code to its public math repository, dated Dec 25 or Dec 27 depending on the report. They claim the strong form, for abelian varieties over all number fields. A Dec 19 release, not logged here at the time, covered only the rank part for elliptic curves over the rationals; MIT's Andrew Sutherland reported that its Lean checks passed. No independent check of the new papers has been published, and coverage notes that part of the Lean work does not cover the whole claim. OpenAI has not named the model. Treat the full claim as unconfirmed. (via web search; page not fetched)
+- **Relates to:** Stage 7 — reasoning models and verification
+
+### Google starts blocking cryptanalysis help in Gemini Carbon and Neon
+- **Type:** blog
+- **Link:** https://9to5google.com/2026/12/27/gemini-neon-carbon-safeguards/
+- **Why it matters:** Announced Dec 27. The safeguards aim to stop these models from helping break widely used encryption, and Google's prohibited-use policy now says so explicitly. Textbook cryptography and mathematical proof work stay allowed. Google admits there will be some unnecessary refusals and has not published a rate. Coverage says Anthropic made a similar change on Dec 8 and OpenAI on Dec 17, after the labs' Dec 5 joint warning logged earlier. It is a live example of the trade-off between blocking misuse and refusing legitimate work. (via web search; page not fetched)
+- **Relates to:** Stage 5 — alignment and safety
+
+### Accuracy Is Stable, Answers Are Not: Characterizing and Harnessing LLM Answer (In)stability (arXiv 2612.39664)
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.39664v1
+- **Why it matters:** Submitted Dec 23. Temperature controls how random a model's word choices are. Across six models and five benchmarks, raising it from 0 to 1 leaves overall accuracy nearly flat, yet the share of questions with inconsistent answers rises by 48 percentage points on average. So a steady benchmark score can hide answers that change from run to run. The authors also predict which questions are unstable and re-sample only those; a secondary summary reports 27% less running time. (via web search; page not fetched)
+- **Relates to:** Stage 0 — softmax and next-word probabilities; Stage 7 — reasoning and evaluation
+
+### Nesterov Policy Optimization (arXiv 2612.41057)
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.41057v1
+- **Why it matters:** Listed Dec 24. RL training can improve a model on one task while damaging its general ability. A common remedy keeps the model close to a fixed starting copy, the anchor. Here the anchor moves too, combining a slow average of past weights with a look-ahead step borrowed from Nesterov momentum, a classic optimization trick. Summaries report that it avoids accuracy collapse in low-precision asynchronous training and keeps general-text perplexity near the base model. Code is linked; the results are the authors' own. (via web search; page not fetched)
+- **Relates to:** Stage 5 — RL post-training; Stage 0 — optimization basics
+
+### Focal Credit Assignment for Ultra Long-Horizon Agentic Reinforcement Learning (arXiv 2612.37570)
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.37570
+- **Why it matters:** Posted around Dec 22 and listed as accepted at ICLR 2027. When an agent fails after hundreds of steps, which step was to blame? FocalRL has an LLM find the consequential mistakes, returns to the moment before each one, and trains on short retries from there. The authors report beating GRPO and most related methods for the same rollout budget on search and coding benchmarks, including BrowseComp and SWE-bench Verified. A Microsoft GitHub repository describes 4B and 9B models fine-tuned from Qwen3.5. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents and RL; Stage 5 — GRPO and post-training
+
+### HyLin: Modality-Aware Hybrid Attention for Efficient Long-Context Vision-Language Models (arXiv 2612.41283)
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.41283
+- **Why it matters:** Posted around Dec 24. Images and video produce huge numbers of tokens, which makes full attention expensive. HyLin treats the two kinds of token differently: visual tokens go through linear attention with a fixed-size memory, while text keeps ordinary softmax attention. A secondary summary reports that the 7B version stays close to its full-attention teacher at 64K tokens, with 3.6 times faster decoding and 3.4 times less memory. It was tested on Qwen2.5-VL, an older model family. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficient attention; Stage 6 — vision-language models
+
+### BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests (arXiv 2612.40707)
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.40707
+- **Why it matters:** Posted around Dec 24 and shown on Hugging Face's Dec 28 daily papers. You describe the test you want in plain language, and an automated pipeline builds a runnable agent benchmark. It draws on 269 reusable skills distilled from 1,167 existing benchmark papers and repositories. A 20-task benchmark reportedly takes 2.6 to 14.6 hours and costs about $9 to $82. That could make custom evaluation practical for small teams, but validity was judged partly by LLMs, so check the tasks yourself. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents and evaluation
 
 ---
 
 ## If you read one thing today
 
-Read the abstract and introduction of *What Really Changes When a Language Model Unlearns a Skill?* (https://arxiv.org/abs/2612.40214). It asks the same question as today's exercise: what is stored inside a network, whatever its output says? As you read, note the difference between "the model does not say it" and "the model does not know it".
+Read the abstract and introduction of *Accuracy Is Stable, Answers Are Not* (https://arxiv.org/abs/2612.39664v1). It is today's exercise at full scale: the same softmax and the same temperature setting, with real consequences for how far you can trust one answer. As you read, note the difference between "the model scores 80%" and "the model gives the same answer each time".
 <!-- LATEST_DIGEST_END -->
       </script>
       <div class="dig-pane md" id="digpane" style="margin-top:18px"></div>

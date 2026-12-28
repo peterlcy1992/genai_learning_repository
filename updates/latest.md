@@ -25,6 +25,50 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-28
+
+### OpenAI claims a proof of the full Birch and Swinnerton-Dyer conjecture; the new papers are unreviewed
+- **Type:** blog
+- **Source:** https://shiftdelete.net/en/openai-strong-birch-swinnerton-dyer-conjecture-abelian-varieties
+- **Why it matters:** This is one of the seven Millennium Prize Problems. OpenAI posted eight manuscripts (2,478 pages) and almost 4.3 million lines of mostly Lean code to its public math repository, dated Dec 25 or Dec 27 depending on the report. They claim the strong form, for abelian varieties over all number fields. A Dec 19 release, not logged here at the time, covered only the rank part for elliptic curves over the rationals; MIT's Andrew Sutherland reported that its Lean checks passed. No independent check of the new papers has been published, and coverage notes that part of the Lean work does not cover the whole claim. OpenAI has not named the model. Treat the full claim as unconfirmed. (via web search; page not fetched)
+- **Relates to:** Stage 7 — reasoning models and verification
+
+### Google starts blocking cryptanalysis help in Gemini Carbon and Neon
+- **Type:** blog
+- **Source:** https://9to5google.com/2026/12/27/gemini-neon-carbon-safeguards/
+- **Why it matters:** Announced Dec 27. The safeguards aim to stop these models from helping break widely used encryption, and Google's prohibited-use policy now says so explicitly. Textbook cryptography and mathematical proof work stay allowed. Google admits there will be some unnecessary refusals and has not published a rate. Coverage says Anthropic made a similar change on Dec 8 and OpenAI on Dec 17, after the labs' Dec 5 joint warning logged earlier. It is a live example of the trade-off between blocking misuse and refusing legitimate work. (via web search; page not fetched)
+- **Relates to:** Stage 5 — alignment and safety
+
+### Accuracy Is Stable, Answers Are Not: Characterizing and Harnessing LLM Answer (In)stability (arXiv 2612.39664)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.39664v1
+- **Why it matters:** Submitted Dec 23. Temperature controls how random a model's word choices are. Across six models and five benchmarks, raising it from 0 to 1 leaves overall accuracy nearly flat, yet the share of questions with inconsistent answers rises by 48 percentage points on average. So a steady benchmark score can hide answers that change from run to run. The authors also predict which questions are unstable and re-sample only those; a secondary summary reports 27% less running time. (via web search; page not fetched)
+- **Relates to:** Stage 0 — softmax and next-word probabilities; Stage 7 — reasoning and evaluation
+
+### Nesterov Policy Optimization (arXiv 2612.41057)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.41057v1
+- **Why it matters:** Listed Dec 24. RL training can improve a model on one task while damaging its general ability. A common remedy keeps the model close to a fixed starting copy, the anchor. Here the anchor moves too, combining a slow average of past weights with a look-ahead step borrowed from Nesterov momentum, a classic optimization trick. Summaries report that it avoids accuracy collapse in low-precision asynchronous training and keeps general-text perplexity near the base model. Code is linked; the results are the authors' own. (via web search; page not fetched)
+- **Relates to:** Stage 5 — RL post-training; Stage 0 — optimization basics
+
+### Focal Credit Assignment for Ultra Long-Horizon Agentic Reinforcement Learning (arXiv 2612.37570)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.37570
+- **Why it matters:** Posted around Dec 22 and listed as accepted at ICLR 2027. When an agent fails after hundreds of steps, which step was to blame? FocalRL has an LLM find the consequential mistakes, returns to the moment before each one, and trains on short retries from there. The authors report beating GRPO and most related methods for the same rollout budget on search and coding benchmarks, including BrowseComp and SWE-bench Verified. A Microsoft GitHub repository describes 4B and 9B models fine-tuned from Qwen3.5. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents and RL; Stage 5 — GRPO and post-training
+
+### HyLin: Modality-Aware Hybrid Attention for Efficient Long-Context Vision-Language Models (arXiv 2612.41283)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.41283
+- **Why it matters:** Posted around Dec 24. Images and video produce huge numbers of tokens, which makes full attention expensive. HyLin treats the two kinds of token differently: visual tokens go through linear attention with a fixed-size memory, while text keeps ordinary softmax attention. A secondary summary reports that the 7B version stays close to its full-attention teacher at 64K tokens, with 3.6 times faster decoding and 3.4 times less memory. It was tested on Qwen2.5-VL, an older model family. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficient attention; Stage 6 — vision-language models
+
+### BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests (arXiv 2612.40707)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.40707
+- **Why it matters:** Posted around Dec 24 and shown on Hugging Face's Dec 28 daily papers. You describe the test you want in plain language, and an automated pipeline builds a runnable agent benchmark. It draws on 269 reusable skills distilled from 1,167 existing benchmark papers and repositories. A 20-task benchmark reportedly takes 2.6 to 14.6 hours and costs about $9 to $82. That could make custom evaluation practical for small teams, but validity was judged partly by LLMs, so check the tasks yourself. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents and evaluation
+
 ## 2026-12-27
 
 ### RSIBench: Can AI Agents Improve Their Own Harnesses? (arXiv 2612.41450)
