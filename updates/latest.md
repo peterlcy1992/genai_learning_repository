@@ -25,6 +25,50 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-29
+
+### Bits Are Cheap, Dimensions Are Not: Compression Hurts Language Models by Erasing Their Own Signal (arXiv 2612.43177)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.43177
+- **Why it matters:** Posted around Dec 27. Compression of a model's internal vectors is usually judged by average squared error. The authors argue that this misses what matters: models tolerate added noise far better than losing part of the original signal. On their scale, 3-bit rounding erases 3% of the signal, 1-bit erases 36%, and dropping a dimension erases all of it. Their fixes for heavily compressed caches raise combined GSM8K and HumanEval accuracy from 28.3% to 48.4% at 1 bit, against 67.5% uncompressed. They tested 23 compressors on five LLMs. (via web search; page not fetched)
+- **Relates to:** Stage 4 — quantization and KV-cache compression; Stage 0 — embeddings and hidden states
+
+### inclusionAI releases LLaDA3.0-Live, an open voice model that listens while it talks (arXiv 2612.44721)
+- **Type:** model release
+- **Source:** https://arxiv.org/abs/2612.44721
+- **Why it matters:** The report was submitted Dec 28, and the model leads Hugging Face's Dec 29 daily papers in the listing the search returned. It is a speech-to-speech model with a 7.9B mixture-of-experts core, of which 1.3B is active per token. Every 400 ms it decides whether to listen, stay silent, reply or give a short acknowledgment, and it can hand work to a separate agent while the conversation continues. Weights are on Hugging Face. The model card reports 53.0% Pass@1 on Full-Duplex-Bench v3; that is the developers' own figure. (via web search; page not fetched)
+- **Relates to:** Stage 6 — multimodality; Stage 4 — MoE; Stage 7 — agents
+
+### Retrieval as a Local Gradient Step for Language Models (arXiv 2612.44519)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.44519
+- **Why it matters:** Submitted Dec 28. There are two common ways to give a model new facts: train it more, or let it look things up. This paper builds on a mathematical link between them: one gradient step on a linear layer acts like a key-value lookup over the training tokens. The authors report that local lookups gain 3 to 5 times more than a global weight update for the same amount of forgetting. They then combine the frozen model, retrieved passages and a "gradient memory". Code is public. It is not yet peer reviewed, and a secondary result says the gains cover factual recall, not reasoning. (via web search; page not fetched)
+- **Relates to:** Stage 7 — RAG; Stage 0 — gradient descent
+
+### Do Language Models Reassess Safety When the Task Changes? (arXiv 2612.44404)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.44404
+- **Why it matters:** Submitted Dec 28. A model may judge a request correctly on its own, yet miss the problem when the conversation switches from one task to another. Across 13 open-weight models, the authors' two-turn test got past safeguards 72.0% of the time on average. Across five hosted API setups the rate ran from 0.6% to 97.1%, so defenses vary enormously. Safety training on multi-turn conversations helped more than a system instruction on both models tested. (via web search; page not fetched)
+- **Relates to:** Stage 5 — alignment and safety
+
+### Are Engrams in Large Language Models the Same? (arXiv 2612.42002)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.42002
+- **Why it matters:** Submitted Dec 25. Engrams are lookup tables of vectors for short word sequences, the design behind the 63.5B-parameter table in Tencent's Hy4.1 Flash logged on Dec 24. The authors find that Engrams improve factual recall in all four models they tested, but their role in reasoning differs from model to model. Shuffling the entries barely changes average reasoning accuracy, which suggests some models do not need the correct contents to reason. Replacing the tables with precomputed averages could save a lot of memory. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency and building blocks; Stage 0 — n-grams and embeddings
+
+### Trump says he will let the AI chip export bill become law without signing it
+- **Type:** blog
+- **Source:** https://www.therundown.ai/news/trump-china-ai-chip-export-bill-unsigned
+- **Why it matters:** This follows up S. 6088, logged here after Congress passed it. On Dec 27 Trump reportedly reversed a Dec 24 plan to sign, calling the bill misguided but declining to veto it. The bill would write into law the ban on selling Nvidia's top Blackwell chips to China and tighten oversight of cloud access. It was not in force as of Dec 28. One report expects Jan 1, but accounts of the timing differ. China's foreign ministry objected on Dec 28. (via web search; page not fetched)
+- **Relates to:** Stage 3 — scaling and compute
+
+### Catch-up: four US states sue major AI labs and ask a court to pause high-risk models
+- **Type:** blog
+- **Source:** https://www.npr.org/2026/12/16/nx-s1-6080100/state-lawsuits-ai-safety-openai-anthropic
+- **Why it matters:** Filed Dec 16 and missed by this log until now. Rhode Island, New Mexico, Kentucky and New Hampshire sued Anthropic, OpenAI, Google, Meta and SpaceX, plus Alibaba, DeepSeek, Moonshot AI and Z.ai. According to press reports, they want frontier training and releases frozen until independent auditors verify safety. Their argument is that existing law already covers these risks. This is a complaint, not a ruling, but it could affect how labs test and release models. (via web search; page not fetched)
+- **Relates to:** Stage 5 — alignment and safety
+
 ## 2026-12-28
 
 ### OpenAI claims a proof of the full Birch and Swinnerton-Dyer conjecture; the new papers are unreviewed
