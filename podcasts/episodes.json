@@ -2,7 +2,7 @@
   "show": "The GenAI Evolution Atlas",
   "rss_show_id": 400601,
   "season": 2,
-  "next_episode": 27,
+  "next_episode": 28,
   "notes": "Single shared episode counter across both weekly formats. Each run reads next_episode, uses it, appends a record below, and increments next_episode. rss_show_id holds the RSS.com podcast id for this show (discovered by title via GET /v4/podcasts on first upload, then cached here). rss_status per episode: not_uploaded -> draft -> scheduled/published (the owner publishes manually on RSS.com).",
   "episodes": [
     {
@@ -728,6 +728,27 @@
       "notebook_id": "07871ae6-ab7a-4eee-82f3-79b3704f1358",
       "rss_status": "draft",
       "rss_episode_id": 3377986
+    },
+    {
+      "season": 2,
+      "episode": 27,
+      "type": "deep-dive",
+      "date": "2026-12-30",
+      "week_of": "2026-12-24..2026-12-30",
+      "title": "Deep Dive: The Model That Runs Its Layers Twice \u2014 GLM-5.4 and the Rise of Looped Transformers",
+      "description": "Z.ai has opened the weights of GLM-5.4, a roughly 750B-parameter flagship that runs 28 of its 78 layers twice, adding depth without adding layers. This episode explains how looping works, what Z.ai claims for it, and where independent leaderboard scores are more modest than the company's comparison to 2T\u20133T-parameter models. Two new preprints test the wider idea on other looped models: one finds that extra loops generally improve a model's calibration, though it stays overconfident; the other, ROLM, reports decode steps 3.3\u00d7 faster on Huginn by avoiding repeated reads of the stored context. Together they show a long-standing research idea reaching a large downloadable model, along with its costs and open questions. Sources: https://z.ai/blog/glm-5.4, https://neurohive.io/en/news/glm-5-4-loop-transformer-open-weights/, https://arxiv.org/abs/2612.36998 and https://arxiv.org/abs/2612.46794",
+      "audio": "podcasts/S2E27-2026-12-30-deep-dive.m4a",
+      "audio_url": "https://raw.githubusercontent.com/peterlcy1992/genai_learning_repository/main/podcasts/S2E27-2026-12-30-deep-dive.m4a",
+      "cover": "docs/thumbnails/podcast/S2E27-2026-12-30-deep-dive.png",
+      "sources": [
+        "https://z.ai/blog/glm-5.4",
+        "https://neurohive.io/en/news/glm-5-4-loop-transformer-open-weights/",
+        "https://arxiv.org/abs/2612.36998",
+        "https://arxiv.org/abs/2612.46794"
+      ],
+      "notebook_id": "e936dfa8-b60d-42ed-b3db-ea49babbe274",
+      "rss_status": "draft",
+      "rss_episode_id": 3486666
     }
   ]
 }
