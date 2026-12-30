@@ -25,6 +25,50 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-30
+
+### Read Once, Loop Many: Fast Long-Context Decoding for Looped Language Models (arXiv 2612.46794)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.46794
+- **Why it matters:** Posted around Dec 29. Looped models, the design behind GLM-5.4 (logged Dec 24), run the same layers several times per word, and each pass rereads the whole stored context. The authors measure those rereads at 82% of a decoding step in one setup (4K context, 32 loops, 64 simultaneous requests). Their method, ROLM, reads the context once and then lets a small router choose which chunks matter on each loop. They report decoding steps 3.3 times faster on Huginn and 1.7 times faster on Dory2.0-4B at 128K context, with accuracy within one point. Simply reusing the first read is not enough: it cuts Huginn's long-context score from 61.7% to 49.3%. (via web search; page not fetched)
+- **Relates to:** Stage 4 — KV cache, attention and MoE routing; Stage 0 — recurrence
+
+### When Agents Can Rewrite Model Weights (arXiv 2612.44245)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.44245
+- **Why it matters:** Submitted Dec 28, revised Dec 29, and on Hugging Face's Dec 30 daily papers. Can a coding agent improve a model by editing its weights directly, with no training? The authors recheck a published edit that seemed to boost math scores and find that much of the gain came from fixing a repetition bug. Across 48 matched editing sessions on Qwen3.5 checkpoints, agents could control or repair behavior the model already had, but showed little evidence of adding new reasoning skill. It is a good reminder to test the baseline fairly before believing a gain. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents and evaluation; Stage 0 — what weights store
+
+### Seen but Not Acted Upon: Vision-Language Models Compute Compositional Risk Yet Rarely Act on It (arXiv 2612.46242)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.46242
+- **Why it matters:** Submitted Dec 29. Some hazards appear only when two harmless things combine. Five vision-language models recognized the separate parts 95.7% to 98.6% of the time, yet left the combined hazard unaddressed in 180 of 270 answers. Their hidden states still partly predicted which answers would address the risk (mean AUC 0.853, where 0.5 is chance). Safety tuning made models warn more, but at a cost: two tuned models caught 27 of 29 risks while also flagging 66.4% and 92.7% of safe requests. The test set is small, with 18 held-out scenarios. (via web search; page not fetched)
+- **Relates to:** Stage 6 — vision-language models; Stage 5 — safety and over-refusal
+
+### Before Words: Path Signatures for Pre-Generation Error Prediction in Language Models (arXiv 2612.46864)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.46864
+- **Why it matters:** Submitted Dec 29. Can you tell that a model will answer wrongly before it writes anything? The authors follow the last prompt token's hidden state through the layers and feed the shape of that path to a small classifier. It beat the strongest of four baselines in all nine model and dataset combinations, but the average gain is small: 0.0124 AUROC. The practical use is deciding when to look something up or decline to answer. It was tested only on closed-book question answering. (via web search; page not fetched)
+- **Relates to:** Stage 0 — hidden states; Stage 7 — RAG and reliability
+
+### PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents (arXiv 2612.45377)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.45377
+- **Why it matters:** Posted around Dec 28 and on Hugging Face's Dec 30 daily papers. A 2B vision-language model controls a robot by writing short Python snippets and pointing at positions in the camera image, with no large frontier model involved at run time. The authors report 90.2% success on the LIBERO benchmark, falling to 58.7% on LIBERO-PRO, a version with deliberate changes. That drop shows how much a standard benchmark score can overstate robustness. (via web search; page not fetched)
+- **Relates to:** Stage 6 — vision-language models; Stage 7 — agents and tool use
+
+### Alibaba releases Qwen-Image-3.5 for long editing sessions, without open weights
+- **Type:** model release
+- **Source:** https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/
+- **Why it matters:** Released Dec 30. Alibaba says untouched parts of an image stay consistent through more than 100 rounds of edits. The model accepts up to 10 reference images and can output transparent backgrounds. Launch-day coverage says it is available only through Alibaba's hosted services, whereas weights for Qwen-Image-2.1 were published. Reports disagree on its exact leaderboard rank, and the 100-edit claim is Alibaba's own. (via web search; page not fetched)
+- **Relates to:** Stage 6 — image generation and editing
+
+### Follow-up: seven researchers give sworn statements in the four-state suit over AI safety
+- **Type:** blog
+- **Source:** https://thenextweb.com/news/openai-anthropic-researchers-safety-declarations
+- **Why it matters:** This follows up the lawsuit logged Dec 29. Seven current and former OpenAI and Anthropic researchers say in sworn declarations that the companies weakened safety practices to release models faster. Both companies dispute the claims, and Reuters reportedly could not verify them independently. The states want advanced AI releases paused until an independent process establishes that they are safe. These are allegations, not findings, and the searches surfaced no ruling. (via web search; page not fetched)
+- **Relates to:** Stage 5 — alignment and safety
+
 ## 2026-12-29
 
 ### Bits Are Cheap, Dimensions Are Not: Compression Hurts Language Models by Erasing Their Own Signal (arXiv 2612.43177)

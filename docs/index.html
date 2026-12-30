@@ -318,64 +318,64 @@
         (always current at the link above), and your daily email always carries the latest.</p>
       <script type="text/markdown" id="latest-digest">
 <!-- LATEST_DIGEST_START -->
-# Daily GenAI digest — 2026-12-29
+# Daily GenAI digest — 2026-12-30
 
 **Your stage:** Stage 0 — Foundations: before the Transformer
-**Next action:** Today, spend 20 minutes testing what an embedding can afford to lose. In numpy, make 1,000 random "word vectors" of size 64, `E = np.random.randn(1000, 64)`, and noisy copies, `Q = E + 0.5 * np.random.randn(1000, 64)`. For each row of `Q`, find the most similar row of `E` by cosine similarity and count how often it is the right one. Repeat with two compressed versions that each use 64 bits per vector: only the signs (`np.sign(E)`, `np.sign(Q)`), then only the first 2 numbers kept at 32 bits each. Signs still find the right word more than 99% of the time; two exact numbers manage about 1%. In two sentences, write down why meaning spread over many rough dimensions survives better than a few exact ones. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
+**Next action:** Today, spend 20 minutes finding where an RNN loses information. In numpy, make 2,000 random sequences of 10 numbers, `X`, and label each by the sign of its first number. Run them through a tiny RNN, `h = tanh(x * W_x + h @ W_h)`, with a hidden size of 8 and small random weights (scale `W_h` by 0.2), saving `h` after every step. Then use `np.linalg.lstsq` to predict the label on half the sequences and test on the rest: first from the final `h` only, then from all 10 saved states joined together. The final state does no better than a coin flip (about 50%), while the full set gets more than 99%. In two sentences, write down why attention, which can look back at every saved state, was such a useful fix. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
 
 ---
 
 ## Today's highlights
 
-Today is mostly about how models store and look up information: what compression destroys, how retrieval resembles a training step, and what n-gram memory tables really do. There is also an open voice model that can listen while it talks, a safety paper on conversations that change task, and two policy stories. The searches surfaced no independent review yet of OpenAI's Birch and Swinnerton-Dyer claim from yesterday's digest. Nothing met the Frontier-log bar: the papers are days old and not yet independently confirmed.
+A theme today is the gap between what a model holds inside and what it does with it: hazards it notices but does not mention, errors visible before the first word, and weight edits that bring out old abilities instead of adding new ones. There is also a speed-up for looped models, a small robot agent, a new image editor and a follow-up on the state lawsuit. The searches surfaced no published outside review of OpenAI's Birch and Swinnerton-Dyer papers. Nothing met the Frontier-log bar: the papers are only days old and not yet independently confirmed.
 
-### Bits Are Cheap, Dimensions Are Not: Compression Hurts Language Models by Erasing Their Own Signal (arXiv 2612.43177)
+### Read Once, Loop Many: Fast Long-Context Decoding for Looped Language Models (arXiv 2612.46794)
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.43177
-- **Why it matters:** Posted around Dec 27. Compression of a model's internal vectors is usually judged by average squared error. The authors argue that this misses what matters: models tolerate added noise far better than losing part of the original signal. On their scale, 3-bit rounding erases 3% of the signal, 1-bit erases 36%, and dropping a dimension erases all of it. Their fixes for heavily compressed caches raise combined GSM8K and HumanEval accuracy from 28.3% to 48.4% at 1 bit, against 67.5% uncompressed. They tested 23 compressors on five LLMs. (via web search; page not fetched)
-- **Relates to:** Stage 4 — quantization and KV-cache compression; Stage 0 — embeddings and hidden states
+- **Link:** https://arxiv.org/abs/2612.46794
+- **Why it matters:** Posted around Dec 29. Looped models, the design behind GLM-5.4 (logged Dec 24), run the same layers several times per word, and each pass rereads the whole stored context. The authors measure those rereads at 82% of a decoding step in one setup (4K context, 32 loops, 64 simultaneous requests). Their method, ROLM, reads the context once and then lets a small router choose which chunks matter on each loop. They report decoding steps 3.3 times faster on Huginn and 1.7 times faster on Dory2.0-4B at 128K context, with accuracy within one point. Simply reusing the first read is not enough: it cuts Huginn's long-context score from 61.7% to 49.3%. (via web search; page not fetched)
+- **Relates to:** Stage 4 — KV cache, attention and MoE routing; Stage 0 — recurrence
 
-### inclusionAI releases LLaDA3.0-Live, an open voice model that listens while it talks (arXiv 2612.44721)
+### When Agents Can Rewrite Model Weights (arXiv 2612.44245)
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.44245
+- **Why it matters:** Submitted Dec 28, revised Dec 29, and on Hugging Face's Dec 30 daily papers. Can a coding agent improve a model by editing its weights directly, with no training? The authors recheck a published edit that seemed to boost math scores and find that much of the gain came from fixing a repetition bug. Across 48 matched editing sessions on Qwen3.5 checkpoints, agents could control or repair behavior the model already had, but showed little evidence of adding new reasoning skill. It is a good reminder to test the baseline fairly before believing a gain. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents and evaluation; Stage 0 — what weights store
+
+### Seen but Not Acted Upon: Vision-Language Models Compute Compositional Risk Yet Rarely Act on It (arXiv 2612.46242)
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.46242
+- **Why it matters:** Submitted Dec 29. Some hazards appear only when two harmless things combine. Five vision-language models recognized the separate parts 95.7% to 98.6% of the time, yet left the combined hazard unaddressed in 180 of 270 answers. Their hidden states still partly predicted which answers would address the risk (mean AUC 0.853, where 0.5 is chance). Safety tuning made models warn more, but at a cost: two tuned models caught 27 of 29 risks while also flagging 66.4% and 92.7% of safe requests. The test set is small, with 18 held-out scenarios. (via web search; page not fetched)
+- **Relates to:** Stage 6 — vision-language models; Stage 5 — safety and over-refusal
+
+### Before Words: Path Signatures for Pre-Generation Error Prediction in Language Models (arXiv 2612.46864)
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.46864
+- **Why it matters:** Submitted Dec 29. Can you tell that a model will answer wrongly before it writes anything? The authors follow the last prompt token's hidden state through the layers and feed the shape of that path to a small classifier. It beat the strongest of four baselines in all nine model and dataset combinations, but the average gain is small: 0.0124 AUROC. The practical use is deciding when to look something up or decline to answer. It was tested only on closed-book question answering. (via web search; page not fetched)
+- **Relates to:** Stage 0 — hidden states; Stage 7 — RAG and reliability
+
+### PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents (arXiv 2612.45377)
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.45377
+- **Why it matters:** Posted around Dec 28 and on Hugging Face's Dec 30 daily papers. A 2B vision-language model controls a robot by writing short Python snippets and pointing at positions in the camera image, with no large frontier model involved at run time. The authors report 90.2% success on the LIBERO benchmark, falling to 58.7% on LIBERO-PRO, a version with deliberate changes. That drop shows how much a standard benchmark score can overstate robustness. (via web search; page not fetched)
+- **Relates to:** Stage 6 — vision-language models; Stage 7 — agents and tool use
+
+### Alibaba releases Qwen-Image-3.5 for long editing sessions, without open weights
 - **Type:** model release
-- **Link:** https://arxiv.org/abs/2612.44721
-- **Why it matters:** The report was submitted Dec 28, and the model leads Hugging Face's Dec 29 daily papers in the listing the search returned. It is a speech-to-speech model with a 7.9B mixture-of-experts core, of which 1.3B is active per token. Every 400 ms it decides whether to listen, stay silent, reply or give a short acknowledgment, and it can hand work to a separate agent while the conversation continues. Weights are on Hugging Face. The model card reports 53.0% Pass@1 on Full-Duplex-Bench v3; that is the developers' own figure. (via web search; page not fetched)
-- **Relates to:** Stage 6 — multimodality; Stage 4 — MoE; Stage 7 — agents
+- **Link:** https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/
+- **Why it matters:** Released Dec 30. Alibaba says untouched parts of an image stay consistent through more than 100 rounds of edits. The model accepts up to 10 reference images and can output transparent backgrounds. Launch-day coverage says it is available only through Alibaba's hosted services, whereas weights for Qwen-Image-2.1 were published. Reports disagree on its exact leaderboard rank, and the 100-edit claim is Alibaba's own. (via web search; page not fetched)
+- **Relates to:** Stage 6 — image generation and editing
 
-### Retrieval as a Local Gradient Step for Language Models (arXiv 2612.44519)
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.44519
-- **Why it matters:** Submitted Dec 28. There are two common ways to give a model new facts: train it more, or let it look things up. This paper builds on a mathematical link between them: one gradient step on a linear layer acts like a key-value lookup over the training tokens. The authors report that local lookups gain 3 to 5 times more than a global weight update for the same amount of forgetting. They then combine the frozen model, retrieved passages and a "gradient memory". Code is public. It is not yet peer reviewed, and a secondary result says the gains cover factual recall, not reasoning. (via web search; page not fetched)
-- **Relates to:** Stage 7 — RAG; Stage 0 — gradient descent
-
-### Do Language Models Reassess Safety When the Task Changes? (arXiv 2612.44404)
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.44404
-- **Why it matters:** Submitted Dec 28. A model may judge a request correctly on its own, yet miss the problem when the conversation switches from one task to another. Across 13 open-weight models, the authors' two-turn test got past safeguards 72.0% of the time on average. Across five hosted API setups the rate ran from 0.6% to 97.1%, so defenses vary enormously. Safety training on multi-turn conversations helped more than a system instruction on both models tested. (via web search; page not fetched)
-- **Relates to:** Stage 5 — alignment and safety
-
-### Are Engrams in Large Language Models the Same? (arXiv 2612.42002)
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.42002
-- **Why it matters:** Submitted Dec 25. Engrams are lookup tables of vectors for short word sequences, the design behind the 63.5B-parameter table in Tencent's Hy4.1 Flash logged on Dec 24. The authors find that Engrams improve factual recall in all four models they tested, but their role in reasoning differs from model to model. Shuffling the entries barely changes average reasoning accuracy, which suggests some models do not need the correct contents to reason. Replacing the tables with precomputed averages could save a lot of memory. (via web search; page not fetched)
-- **Relates to:** Stage 4 — efficiency and building blocks; Stage 0 — n-grams and embeddings
-
-### Trump says he will let the AI chip export bill become law without signing it
+### Follow-up: seven researchers give sworn statements in the four-state suit over AI safety
 - **Type:** blog
-- **Link:** https://www.therundown.ai/news/trump-china-ai-chip-export-bill-unsigned
-- **Why it matters:** This follows up S. 6088, logged here after Congress passed it. On Dec 27 Trump reportedly reversed a Dec 24 plan to sign, calling the bill misguided but declining to veto it. The bill would write into law the ban on selling Nvidia's top Blackwell chips to China and tighten oversight of cloud access. It was not in force as of Dec 28. One report expects Jan 1, but accounts of the timing differ. China's foreign ministry objected on Dec 28. (via web search; page not fetched)
-- **Relates to:** Stage 3 — scaling and compute
-
-### Catch-up: four US states sue major AI labs and ask a court to pause high-risk models
-- **Type:** blog
-- **Link:** https://www.npr.org/2026/12/16/nx-s1-6080100/state-lawsuits-ai-safety-openai-anthropic
-- **Why it matters:** Filed Dec 16 and missed by this log until now. Rhode Island, New Mexico, Kentucky and New Hampshire sued Anthropic, OpenAI, Google, Meta and SpaceX, plus Alibaba, DeepSeek, Moonshot AI and Z.ai. According to press reports, they want frontier training and releases frozen until independent auditors verify safety. Their argument is that existing law already covers these risks. This is a complaint, not a ruling, but it could affect how labs test and release models. (via web search; page not fetched)
+- **Link:** https://thenextweb.com/news/openai-anthropic-researchers-safety-declarations
+- **Why it matters:** This follows up the lawsuit logged Dec 29. Seven current and former OpenAI and Anthropic researchers say in sworn declarations that the companies weakened safety practices to release models faster. Both companies dispute the claims, and Reuters reportedly could not verify them independently. The states want advanced AI releases paused until an independent process establishes that they are safe. These are allegations, not findings, and the searches surfaced no ruling. (via web search; page not fetched)
 - **Relates to:** Stage 5 — alignment and safety
 
 ---
 
 ## If you read one thing today
 
-Read the abstract and introduction of *Bits Are Cheap, Dimensions Are Not* (https://arxiv.org/abs/2612.43177). Today's exercise is a toy version of its title: rounding every number harshly does surprisingly little damage, while throwing numbers away does a lot. As you read, note why a smaller average error does not always mean a better model.
+Read the abstract and introduction of *Before Words* (https://arxiv.org/abs/2612.46864). It is the closest match to today's exercise: both ask what you can learn from the whole path of hidden states that the last one alone does not show. Note how small the reported gain is, and ask yourself whether it would change a real system.
 <!-- LATEST_DIGEST_END -->
       </script>
       <div class="dig-pane md" id="digpane" style="margin-top:18px"></div>
