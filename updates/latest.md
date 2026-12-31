@@ -25,6 +25,50 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2026-12-31
+
+### Quantisation Preserves Accuracy, Not Resistance to Pressure: A Four-Check Audit of Quantised Language Models (arXiv 2612.47715)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.47715
+- **Why it matters:** Posted Dec 30. Quantising a model means storing its weights with fewer bits so it runs on smaller hardware. The authors tested 61 quantised versions of seven Llama and Qwen models and found that quantising can change how often a model gives in to a user's wrong suggestion, even when accuracy looks unchanged. Accuracy misses this because answers flip in both directions and cancel out. They recommend testing a quantised model under pressure before deploying it, and note that the official quantised release is not always the best choice. (via web search; page not fetched)
+- **Relates to:** Stage 4 — efficiency; Stage 5 — sycophancy and reliability
+
+### Language Models Remember What They Are Trained to Hide (arXiv 2612.48449)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.48449
+- **Why it matters:** Submitted Dec 30. If two models give identical answers after an edit, have they forgotten the same things? The author trained pairs of models on opposite made-up facts, then trained both to refuse or to give a replacement answer. After a further local replacement, both models in a pair went back to their own earlier answers in 41.5% of tests for Llama-3.1-8B and 21.0% for Qwen3-4B. When the tested facts were left out of that step, there were no full recoveries (0 of 576). Matching outputs therefore do not prove that knowledge is gone. The facts were synthetic, and this is a single-author preprint. (via web search; page not fetched)
+- **Relates to:** Stage 5 — post-training, refusals and unlearning
+
+### Shield-in-the-Loop Training of LLM Agents: Learning the Rules or Leaning on the Shield? (arXiv 2612.48328)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.48328
+- **Why it matters:** Submitted Dec 30. A runtime shield blocks an agent's rule-breaking tool calls, such as issuing a refund before verifying the customer. If the agent trains with the shield on, does it learn the rules? In a synthetic order desk with Qwen3-1.7B, agents that paid no penalty for blocked calls did worse once the shield was removed, in all six seeds. The average drop in success was 0.38, against 0.29 for the untrained model. The practical advice is to also test such agents with the shield off. The main result comes from a small model in a synthetic setting. (via web search; page not fetched)
+- **Relates to:** Stage 7 — agents and tool use; Stage 5 — RL post-training
+
+### Sand.ai releases the weights of MAGI-2, a 482B model that generates video and sound together
+- **Type:** model release
+- **Source:** https://github.com/SandAI-org/MAGI-2
+- **Why it matters:** Weights appeared around Dec 28-29. MAGI-2 is a mixture-of-experts model that turns text, images or reference material into video with sound. It has 482B parameters in total, but only about 27B are active per token. Two limits matter: the license allows non-commercial use only, and the reference setup needs eight GPUs with about 240 GB of memory each. A full technical report is still to come, and coverage found no independent evaluation of the downloadable weights. (via web search; page not fetched)
+- **Relates to:** Stage 6 — video and audio generation; Stage 4 — MoE
+
+### Anonymous 18-million-line Lean repository claims proofs across the Langlands program; not verified
+- **Type:** blog
+- **Source:** https://thenextweb.com/news/anonymous-langlands-proof-github-18-million-lines-lean
+- **Why it matters:** An anonymous GitHub account posted about 18 million lines of Lean, a language for machine-checked proofs, claiming major Langlands results for GL(n) over number fields and a form of the Riemann hypothesis. Coverage suspects AI help, but the README names no model. MIT's Andrew Sutherland is running automated checks: reports range from four to six of eight passed, with none rejected. Those checks show only that the proofs follow from the author's definitions. Experts still have to confirm that the definitions mean what they should, so treat this as an unconfirmed claim. (via web search; page not fetched)
+- **Relates to:** Stage 7 — reasoning models and verification
+
+### Google tells the SEC that an attacker copied code from two Gemini 4 models
+- **Type:** blog
+- **Source:** https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html
+- **Why it matters:** In a Dec 29 filing, Alphabet says an outside attacker got into a standalone cloud testing environment on Dec 24-25 and copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. It reports no sign of access to customer, user or training data, or to unreleased models. The filing does not say whether trained weights were taken. That is the key open question, because weights are what let someone run a model without its owner's safeguards. (via web search; page not fetched)
+- **Relates to:** Stage 5 — safety and security; Stage 7 — deployed systems
+
+### Anthropic apologizes for a hidden device check in Claude Desktop
+- **Type:** blog
+- **Source:** https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/
+- **Why it matters:** Worth knowing if you use Claude Desktop. A hidden module called "Umber Finch" collected device details from Dec 15 to 27 on what Anthropic says was fewer than 10% of consumer accounts. Anthropic says it was a test to catch account farms and resellers, that it is now off, and that the data is being deleted except where the law requires keeping it. Outside researchers say the code could do more than Anthropic disclosed, including counting keystrokes and mouse movements. Coverage says version 20.3155.2 removes the inactive code. (via web search; page not fetched)
+- **Relates to:** Stage 7 — deployed systems, privacy and trust
+
 ## 2026-12-30
 
 ### Read Once, Loop Many: Fast Long-Context Decoding for Looped Language Models (arXiv 2612.46794)
