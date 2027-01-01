@@ -25,6 +25,50 @@ Each entry follows this format:
 
 <!-- NEW ENTRIES GO BELOW THIS LINE -->
 
+## 2027-01-01
+
+### Sebastian Raschka: The State of LLMs 2026
+- **Type:** blog
+- **Source:** https://magazine.sebastianraschka.com/p/the-state-of-llms-2026
+- **Why it matters:** Published Dec 31. This yearly review is a good map of where the field stands. Raschka counts 98 major open-weight releases in 2026, with December the busiest month. Summaries say designs that mix recurrence with attention more than doubled their share, to 40% of second-half releases, and that he expects these and looped transformers to keep growing in 2027. He puts the best open models about 3 to 6 months behind proprietary ones. For a Stage 0 learner the recurrence trend is encouraging: ideas from RNNs are back in new models. (via web search; page not fetched)
+- **Relates to:** Stage 8 — staying current; Stage 0 — recurrence; Stage 4 — attention variants
+
+### Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning (arXiv 2612.51117)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.51117
+- **Why it matters:** Posted around Dec 31. If two sequences of edits end in the same graph, a model that really tracks the graph should be equally sure of its answer either way. The authors swap the order of the last two edits and measure the margin, meaning how strongly the model prefers the right answer over the best wrong one. On a complete four-node graph, all seven models tested gave margins that depended on the order. In a closer look at two models, accuracy was perfect under both orders in four of eight setups, yet the margin still shifted in three of those four. They advise comparing margins as well as accuracy. (via web search; page not fetched)
+- **Relates to:** Stage 0 — hidden states as memory; Stage 6 — vision-language models
+
+### River AI releases River-1-Base, a 2.66T-parameter open-weight base model
+- **Type:** model release
+- **Source:** https://river.ai/river-1-base
+- **Why it matters:** Released Dec 31. This is a raw pretrained model, not a chatbot. It is a mixture-of-experts design with 2.66 trillion parameters, of which 52.8B are active per token, and a 1M-token context. River says four people trained it in about 60 days on 2,304 GPUs for an estimated $7.5M, excluding post-training and recovery. It reports beating DeepSeek-V4-Pro-Base on several coding, maths and long-context tests while trailing it on trivia recall. The cost and scores are River's own, and the searches found no independent evaluation. The license allows commercial use but sets naming rules for derived models. (via web search; page not fetched)
+- **Relates to:** Stage 4 — MoE; Stage 3 — scaling and training cost
+
+### SkyCUA: Towards Real-Time Computer-Use Agents (arXiv 2612.48821)
+- **Type:** paper
+- **Source:** https://huggingface.co/papers/2612.48821
+- **Why it matters:** Posted Dec 30 and near the top of a Jan 1 listing of Hugging Face's daily papers. Agents that operate a computer are slow because they write out reasoning before every click. SkyCUA predicts easy clicks in a single pass and reasons at length only on hard steps, using one shared vision-language model for both. The authors report model time about 4.56 times faster at 9B and 4.33 times faster at 27B, with average scores slightly above their comparison models (66.9% against 63.3% for the 27B version). (via web search; page not fetched)
+- **Relates to:** Stage 7 — computer-use agents; Stage 4 — efficient inference
+
+### Can We Catch Silent Handoff Failures in Agent Teams Before Code Exists? A Metamorphic Testing Approach (arXiv 2612.51150)
+- **Type:** paper
+- **Source:** https://arxiv.org/abs/2612.51150
+- **Why it matters:** Posted around Dec 31. When one agent hands work to another, a misread instruction may surface only later as broken code. GraphMeta gives the same agent several equivalent versions of a handoff and flags cases where its interpretations disagree. In the authors' tests it predicted 51 of 152 later SQL failures, against 8 for simply repeating the same question. That still misses about two thirds of them. More reasoning effort reduced the problem but did not remove it. (via web search; page not fetched)
+- **Relates to:** Stage 7 — multi-agent systems and evaluation
+
+### New York's RAISE Act and a wave of state AI laws take effect
+- **Type:** blog
+- **Source:** https://labs.cloudsecurityalliance.org/research/csa-research-note-raise-act-effective-state-ai-laws-jan2027/
+- **Why it matters:** In force from Jan 1. New York's law covers developers of models trained with more than 10^26 operations and requires them to report critical safety incidents within 72 hours. Illinois has a similar law; most summaries say its disclosure and whistleblower duties start now and its audit duties in 2028. Separate rules for companion chatbots also begin in about six or seven states, generally requiring the bot to say it is a machine. Sources disagree on the exact counts and dates, so check the statutes before relying on them. (via web search; page not fetched)
+- **Relates to:** Stage 5 — safety and governance; Stage 3 — compute thresholds
+
+### Follow-up: Anthropic faces a proposed class action over the Claude Desktop device check
+- **Type:** blog
+- **Source:** https://www.digitaltrends.com/computing/anthropic-claude-desktop-class-action-lawsuit/
+- **Why it matters:** This follows the item logged Dec 31. Two paying subscribers sued in federal court in San Francisco on Dec 30, with 11 claims including invasion of privacy and fraudulent concealment. They say the hidden "Umber Finch" module could inspect customers' computers without asking and was missing from the release notes. Anthropic calls it a fraud-prevention test that ran Dec 15 to 27, and has said the code was broader than the test required. These are allegations, and no court has ruled on them. (via web search; page not fetched)
+- **Relates to:** Stage 7 — deployed systems, privacy and trust
+
 ## 2026-12-31
 
 ### Quantisation Preserves Accuracy, Not Resistance to Pressure: A Four-Check Audit of Quantised Language Models (arXiv 2612.47715)

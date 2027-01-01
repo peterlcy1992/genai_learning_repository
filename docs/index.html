@@ -318,64 +318,64 @@
         (always current at the link above), and your daily email always carries the latest.</p>
       <script type="text/markdown" id="latest-digest">
 <!-- LATEST_DIGEST_START -->
-# Daily GenAI digest — 2026-12-31
+# Daily GenAI digest — 2027-01-01
 
 **Your stage:** Stage 0 — Foundations: before the Transformer
-**Next action:** Today, spend 20 minutes seeing what an average hides. In numpy, make 4,000 random sequences of 10 numbers, `X`, and label each by the sign of its last three numbers added together, plus one random normal number as noise. Run them through a tiny RNN, `h = tanh(x * W_x + h @ W_h)`, with a hidden size of 8 (scale random `W_x` by 0.5 and `W_h` by 0.3), and fit `np.linalg.lstsq` from the final `h` to the labels on the first half. Now round both weight matrices to the nearest 0.1, rerun with the same fitted readout, and compare the two versions on the second half. Accuracy usually moves by only about a point, yet around 90 of the 2,000 answers typically change between right and wrong, in both directions. Results vary with the random seed, so try a few. In two sentences, write down why one accuracy number was not enough. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
+**Next action:** Happy New Year! Today, spend 20 minutes testing whether an RNN remembers what happened or how it happened. In numpy, make 4,000 random sequences of 11 steps, `X = np.random.choice([-1, 1], size=(4000, 11))`, and label each by the sign of its sum. Run them through a tiny RNN, `h = tanh(x * W_x + h @ W_h)`, with a hidden size of 8 (scale random `W_x` by 0.5 and `W_h` by 0.3), and fit `np.linalg.lstsq` from the final `h` to the labels on the first half. Now score the second half twice: once as is, and once with every sequence reversed. Reversing never changes the sum, so the right answer stays the same. In ten test runs, the two accuracies stayed within about 3 points of each other, yet between 14% and 56% of the individual answers changed. In two sentences, write down what the hidden state is really storing. When the foundations feel solid, set `current_stage: 1` in `PROGRESS.md`.
 
 ---
 
 ## Today's highlights
 
-The three papers today share a lesson: a good score can hide what changed underneath. Quantised models keep their accuracy but may give in to pressure differently, edited models can still hold what they seem to have forgotten, and agents trained behind a safety shield may not have learned the rules. The news side brings a large open-weight video model, an unverified maths claim, a break-in at Google and a privacy apology from Anthropic. Nothing met the Frontier-log bar: the papers are a day old, and the Langlands claim still needs expert review.
+The year opens with a useful overview: Sebastian Raschka's review of 2026, in which recurrence, your Stage 0 topic, is making a comeback. Two papers use the same testing idea, which is to ask an equivalent question in a different form and see whether the model stays consistent. There is also a very large open base model, a faster computer-use agent, new state AI laws and a lawsuit against Anthropic. Nothing met the Frontier-log bar: the papers are days old, and River's cost and benchmark claims have not been independently checked.
 
-### Quantisation Preserves Accuracy, Not Resistance to Pressure: A Four-Check Audit of Quantised Language Models (arXiv 2612.47715)
+### Sebastian Raschka: The State of LLMs 2026
+- **Type:** blog
+- **Link:** https://magazine.sebastianraschka.com/p/the-state-of-llms-2026
+- **Why it matters:** Published Dec 31. This yearly review is a good map of where the field stands. Raschka counts 98 major open-weight releases in 2026, with December the busiest month. Summaries say designs that mix recurrence with attention more than doubled their share, to 40% of second-half releases, and that he expects these and looped transformers to keep growing in 2027. He puts the best open models about 3 to 6 months behind proprietary ones. For a Stage 0 learner the recurrence trend is encouraging: ideas from RNNs are back in new models. (via web search; page not fetched)
+- **Relates to:** Stage 8 — staying current; Stage 0 — recurrence; Stage 4 — attention variants
+
+### Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning (arXiv 2612.51117)
 - **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.47715
-- **Why it matters:** Posted Dec 30. Quantising a model means storing its weights with fewer bits so it runs on smaller hardware. The authors tested 61 quantised versions of seven Llama and Qwen models and found that quantising can change how often a model gives in to a user's wrong suggestion, even when accuracy looks unchanged. Accuracy misses this because answers flip in both directions and cancel out. They recommend testing a quantised model under pressure before deploying it, and note that the official quantised release is not always the best choice. (via web search; page not fetched)
-- **Relates to:** Stage 4 — efficiency; Stage 5 — sycophancy and reliability
+- **Link:** https://arxiv.org/abs/2612.51117
+- **Why it matters:** Posted around Dec 31. If two sequences of edits end in the same graph, a model that really tracks the graph should be equally sure of its answer either way. The authors swap the order of the last two edits and measure the margin, meaning how strongly the model prefers the right answer over the best wrong one. On a complete four-node graph, all seven models tested gave margins that depended on the order. In a closer look at two models, accuracy was perfect under both orders in four of eight setups, yet the margin still shifted in three of those four. They advise comparing margins as well as accuracy. (via web search; page not fetched)
+- **Relates to:** Stage 0 — hidden states as memory; Stage 6 — vision-language models
 
-### Language Models Remember What They Are Trained to Hide (arXiv 2612.48449)
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.48449
-- **Why it matters:** Submitted Dec 30. If two models give identical answers after an edit, have they forgotten the same things? The author trained pairs of models on opposite made-up facts, then trained both to refuse or to give a replacement answer. After a further local replacement, both models in a pair went back to their own earlier answers in 41.5% of tests for Llama-3.1-8B and 21.0% for Qwen3-4B. When the tested facts were left out of that step, there were no full recoveries (0 of 576). Matching outputs therefore do not prove that knowledge is gone. The facts were synthetic, and this is a single-author preprint. (via web search; page not fetched)
-- **Relates to:** Stage 5 — post-training, refusals and unlearning
-
-### Shield-in-the-Loop Training of LLM Agents: Learning the Rules or Leaning on the Shield? (arXiv 2612.48328)
-- **Type:** paper
-- **Link:** https://arxiv.org/abs/2612.48328
-- **Why it matters:** Submitted Dec 30. A runtime shield blocks an agent's rule-breaking tool calls, such as issuing a refund before verifying the customer. If the agent trains with the shield on, does it learn the rules? In a synthetic order desk with Qwen3-1.7B, agents that paid no penalty for blocked calls did worse once the shield was removed, in all six seeds. The average drop in success was 0.38, against 0.29 for the untrained model. The practical advice is to also test such agents with the shield off. The main result comes from a small model in a synthetic setting. (via web search; page not fetched)
-- **Relates to:** Stage 7 — agents and tool use; Stage 5 — RL post-training
-
-### Sand.ai releases the weights of MAGI-2, a 482B model that generates video and sound together
+### River AI releases River-1-Base, a 2.66T-parameter open-weight base model
 - **Type:** model release
-- **Link:** https://github.com/SandAI-org/MAGI-2
-- **Why it matters:** Weights appeared around Dec 28-29. MAGI-2 is a mixture-of-experts model that turns text, images or reference material into video with sound. It has 482B parameters in total, but only about 27B are active per token. Two limits matter: the license allows non-commercial use only, and the reference setup needs eight GPUs with about 240 GB of memory each. A full technical report is still to come, and coverage found no independent evaluation of the downloadable weights. (via web search; page not fetched)
-- **Relates to:** Stage 6 — video and audio generation; Stage 4 — MoE
+- **Link:** https://river.ai/river-1-base
+- **Why it matters:** Released Dec 31. This is a raw pretrained model, not a chatbot. It is a mixture-of-experts design with 2.66 trillion parameters, of which 52.8B are active per token, and a 1M-token context. River says four people trained it in about 60 days on 2,304 GPUs for an estimated $7.5M, excluding post-training and recovery. It reports beating DeepSeek-V4-Pro-Base on several coding, maths and long-context tests while trailing it on trivia recall. The cost and scores are River's own, and the searches found no independent evaluation. The license allows commercial use but sets naming rules for derived models. (via web search; page not fetched)
+- **Relates to:** Stage 4 — MoE; Stage 3 — scaling and training cost
 
-### Anonymous 18-million-line Lean repository claims proofs across the Langlands program; not verified
-- **Type:** blog
-- **Link:** https://thenextweb.com/news/anonymous-langlands-proof-github-18-million-lines-lean
-- **Why it matters:** An anonymous GitHub account posted about 18 million lines of Lean, a language for machine-checked proofs, claiming major Langlands results for GL(n) over number fields and a form of the Riemann hypothesis. Coverage suspects AI help, but the README names no model. MIT's Andrew Sutherland is running automated checks: reports range from four to six of eight passed, with none rejected. Those checks show only that the proofs follow from the author's definitions. Experts still have to confirm that the definitions mean what they should, so treat this as an unconfirmed claim. (via web search; page not fetched)
-- **Relates to:** Stage 7 — reasoning models and verification
+### SkyCUA: Towards Real-Time Computer-Use Agents (arXiv 2612.48821)
+- **Type:** paper
+- **Link:** https://huggingface.co/papers/2612.48821
+- **Why it matters:** Posted Dec 30 and near the top of a Jan 1 listing of Hugging Face's daily papers. Agents that operate a computer are slow because they write out reasoning before every click. SkyCUA predicts easy clicks in a single pass and reasons at length only on hard steps, using one shared vision-language model for both. The authors report model time about 4.56 times faster at 9B and 4.33 times faster at 27B, with average scores slightly above their comparison models (66.9% against 63.3% for the 27B version). (via web search; page not fetched)
+- **Relates to:** Stage 7 — computer-use agents; Stage 4 — efficient inference
 
-### Google tells the SEC that an attacker copied code from two Gemini 4 models
-- **Type:** blog
-- **Link:** https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html
-- **Why it matters:** In a Dec 29 filing, Alphabet says an outside attacker got into a standalone cloud testing environment on Dec 24-25 and copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. It reports no sign of access to customer, user or training data, or to unreleased models. The filing does not say whether trained weights were taken. That is the key open question, because weights are what let someone run a model without its owner's safeguards. (via web search; page not fetched)
-- **Relates to:** Stage 5 — safety and security; Stage 7 — deployed systems
+### Can We Catch Silent Handoff Failures in Agent Teams Before Code Exists? A Metamorphic Testing Approach (arXiv 2612.51150)
+- **Type:** paper
+- **Link:** https://arxiv.org/abs/2612.51150
+- **Why it matters:** Posted around Dec 31. When one agent hands work to another, a misread instruction may surface only later as broken code. GraphMeta gives the same agent several equivalent versions of a handoff and flags cases where its interpretations disagree. In the authors' tests it predicted 51 of 152 later SQL failures, against 8 for simply repeating the same question. That still misses about two thirds of them. More reasoning effort reduced the problem but did not remove it. (via web search; page not fetched)
+- **Relates to:** Stage 7 — multi-agent systems and evaluation
 
-### Anthropic apologizes for a hidden device check in Claude Desktop
+### New York's RAISE Act and a wave of state AI laws take effect
 - **Type:** blog
-- **Link:** https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/
-- **Why it matters:** Worth knowing if you use Claude Desktop. A hidden module called "Umber Finch" collected device details from Dec 15 to 27 on what Anthropic says was fewer than 10% of consumer accounts. Anthropic says it was a test to catch account farms and resellers, that it is now off, and that the data is being deleted except where the law requires keeping it. Outside researchers say the code could do more than Anthropic disclosed, including counting keystrokes and mouse movements. Coverage says version 20.3155.2 removes the inactive code. (via web search; page not fetched)
+- **Link:** https://labs.cloudsecurityalliance.org/research/csa-research-note-raise-act-effective-state-ai-laws-jan2027/
+- **Why it matters:** In force from Jan 1. New York's law covers developers of models trained with more than 10^26 operations and requires them to report critical safety incidents within 72 hours. Illinois has a similar law; most summaries say its disclosure and whistleblower duties start now and its audit duties in 2028. Separate rules for companion chatbots also begin in about six or seven states, generally requiring the bot to say it is a machine. Sources disagree on the exact counts and dates, so check the statutes before relying on them. (via web search; page not fetched)
+- **Relates to:** Stage 5 — safety and governance; Stage 3 — compute thresholds
+
+### Follow-up: Anthropic faces a proposed class action over the Claude Desktop device check
+- **Type:** blog
+- **Link:** https://www.digitaltrends.com/computing/anthropic-claude-desktop-class-action-lawsuit/
+- **Why it matters:** This follows the item logged Dec 31. Two paying subscribers sued in federal court in San Francisco on Dec 30, with 11 claims including invasion of privacy and fraudulent concealment. They say the hidden "Umber Finch" module could inspect customers' computers without asking and was missing from the release notes. Anthropic calls it a fraud-prevention test that ran Dec 15 to 27, and has said the code was broader than the test required. These are allegations, and no court has ruled on them. (via web search; page not fetched)
 - **Relates to:** Stage 7 — deployed systems, privacy and trust
 
 ---
 
 ## If you read one thing today
 
-Read the abstract and introduction of *Quantisation Preserves Accuracy, Not Resistance to Pressure* (https://arxiv.org/abs/2612.47715). It is the full-size version of today's exercise: answers flip in both directions, cancel out, and leave the average looking fine. As you read, ask which other single-number scores you have been taking at face value.
+Read Sebastian Raschka's *The State of LLMs 2026* (https://magazine.sebastianraschka.com/p/the-state-of-llms-2026). Skim it as a map and don't worry about unfamiliar terms. List three you don't know yet, then find which stage of your plan covers each one. Look out for the part on recurrent hybrid attention, where the RNN ideas you are studying now show up in current models.
 <!-- LATEST_DIGEST_END -->
       </script>
       <div class="dig-pane md" id="digpane" style="margin-top:18px"></div>
